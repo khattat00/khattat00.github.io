@@ -1197,13 +1197,12 @@ html.friends-chat-mode .db-main > section.card {
 .wa-bubble {
   position: relative;
   max-width: 100%;
-  min-width: 0;
   padding: 8px 12px 6px;
   border-radius: 16px;
   font-size: 13.5px;
   line-height: 1.5;
   word-break: break-word;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   white-space: pre-wrap;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
   transition: background-color var(--fr-fast) ease;
@@ -3205,4 +3204,4 @@ html[data-preview-theme="pine-ceramic"] {
   --pr: #477A59 !important; --prh: #3D694D !important; --on-pr: #FFFFFF !important;
   --prs: rgba(71, 122, 89, 0.15) !important; --lv: rgba(71, 122, 89, 0.34) !important; --ac: #A8C3A9 !important;
   --glass: rgba(240, 244, 239, 0.84) !important; --glass-bd: rgba(29, 53, 43, 0.13) !important;
-  --side-bg: linear-gradient(180deg, #2B4138 0%, #1D352B 100%) !important; --side-bd: rgba(29, 5
+  --side-bg: linear-gradient(180deg, #2B4138 0%, #1D352B 100%) !important; --side-bd: rgba(29, 53, 43, 0.18) !
