@@ -5,7 +5,7 @@
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
-1. ROOT TOKENS, MOTION CURVES & SEMANTIC SURFACES
+   01. ROOT TOKENS, MOTION CURVES & SEMANTIC SURFACES
    --------------------------------------------------------------------- */
 :root {
   --fr-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -28,7 +28,7 @@
 }
 
 /* ---------------------------------------------------------------------
-02. LUCIDE SVG ICON NORMALIZATION & VERIFIED BADGE SYSTEM
+   02. LUCIDE SVG ICON NORMALIZATION & VERIFIED BADGE SYSTEM
    --------------------------------------------------------------------- */
 svg.ico,
 .ico svg {
@@ -146,7 +146,7 @@ svg.ico,
 }
 
 /* ---------------------------------------------------------------------
-03. TOPBAR, NOTIFICATIONS POPOVER & HUB CONTROLS
+   03. TOPBAR, NOTIFICATIONS POPOVER & HUB CONTROLS
    --------------------------------------------------------------------- */
 .me-tx strong {
   display: inline-flex;
@@ -222,7 +222,7 @@ svg.ico,
 }
 
 /* ---------------------------------------------------------------------
-04. DISCOVER SEARCH BAR & SECTION HEADINGS
+   04. DISCOVER SEARCH BAR & SECTION HEADINGS
    --------------------------------------------------------------------- */
 .fr-discover-bar {
   display: flex;
@@ -289,7 +289,7 @@ svg.ico,
 }
 
 /* ---------------------------------------------------------------------
-05. BENTO FRIENDS GRID & STUDENT PROFILE CARDS
+   05. BENTO FRIENDS GRID & STUDENT PROFILE CARDS
    --------------------------------------------------------------------- */
 .fr-grid {
   display: grid;
@@ -440,7 +440,7 @@ svg.ico,
 }
 
 /* ---------------------------------------------------------------------
-06. FULL-SCREEN WHATSAPP WORKSPACE MODE (SITE-THEME ADAPTIVE)
+   06. FULL-SCREEN WHATSAPP WORKSPACE MODE (SITE-THEME ADAPTIVE)
    --------------------------------------------------------------------- */
 html.friends-chat-mode .page-title-row,
 html.friends-chat-mode .bento-kpi-strip,
@@ -451,9 +451,6 @@ html.friends-chat-mode #discoverForm {
 
 html.friends-chat-mode .db-main {
   padding-bottom: 14px;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
 }
 
 html.friends-chat-mode .db-main > section.card {
@@ -461,10 +458,6 @@ html.friends-chat-mode .db-main > section.card {
   border: 0;
   background: transparent;
   box-shadow: none;
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
 }
 
 .wa-shell {
@@ -500,12 +493,8 @@ html.friends-chat-mode .db-main > section.card {
   --wa-danger: var(--er, #ef4444);
 
   display: grid;
-  grid-template-columns: clamp(260px, 26%, 320px) minmax(0, 1fr) clamp(240px, 24%, 292px);
-  grid-template-rows: minmax(0, 1fr);
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  height: calc(100dvh - 110px);
+  grid-template-columns: 320px minmax(0, 1fr) 292px;
+  height: calc(100vh - 110px);
   min-height: 540px;
   max-height: 880px;
   border-radius: var(--r-xl, 22px);
@@ -529,7 +518,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 .wa-shell[data-info-open="false"] {
-  grid-template-columns: clamp(260px, 26%, 320px) minmax(0, 1fr) 0px;
+  grid-template-columns: 320px minmax(0, 1fr) 0px;
 }
 
 .wa-shell[data-info-open="false"] .wa-info-pane {
@@ -602,7 +591,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-07. LEFT PANE: WHATSAPP CHATS LIST, SEARCH & FILTER PILLS
+   07. LEFT PANE: WHATSAPP CHATS LIST, SEARCH & FILTER PILLS
    --------------------------------------------------------------------- */
 .wa-list-pane {
   display: flex;
@@ -944,7 +933,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-08. CENTER PANE: THREAD HEADER, IN-CHAT SEARCH & PINNED BANNER
+   08. CENTER PANE: THREAD HEADER, IN-CHAT SEARCH & PINNED BANNER
    --------------------------------------------------------------------- */
 .wa-thread-pane {
   display: flex;
@@ -995,7 +984,6 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 .wa-peer-tx {
-  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -1107,7 +1095,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-09. MESSAGES WALLPAPER, BUBBLES, QUOTES, STUDY CARDS & REACTIONS
+   09. MESSAGES WALLPAPER, BUBBLES, QUOTES, STUDY CARDS & REACTIONS
    --------------------------------------------------------------------- */
 .wa-messages-wrap {
   flex: 1;
@@ -1186,8 +1174,6 @@ html.friends-chat-mode .db-main > section.card {
   display: flex;
   align-items: flex-end;
   gap: 6px;
-  max-width: 100%;
-  min-width: 0;
 }
 
 .wa-msg-row.out .wa-bubble-wrap {
@@ -1196,13 +1182,11 @@ html.friends-chat-mode .db-main > section.card {
 
 .wa-bubble {
   position: relative;
-  max-width: 100%;
   padding: 8px 12px 6px;
   border-radius: 16px;
   font-size: 13.5px;
   line-height: 1.5;
   word-break: break-word;
-  overflow-wrap: break-word;
   white-space: pre-wrap;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
   transition: background-color var(--fr-fast) ease;
@@ -1263,8 +1247,7 @@ html.friends-chat-mode .db-main > section.card {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  min-width: min(215px, 100%);
-  max-width: 100%;
+  min-width: 215px;
   padding: 10px 12px;
   margin-bottom: 4px;
   border-radius: 12px;
@@ -1319,8 +1302,6 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 .wa-code-block {
-  max-width: 100%;
-  min-width: 0;
   margin: 4px 0;
   padding: 9px 11px;
   border-radius: 10px;
@@ -1469,7 +1450,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-10. COMPOSER, REPLY BAR, EMOJI PICKER & STUDY SHARE MENU
+   10. COMPOSER, REPLY BAR, EMOJI PICKER & STUDY SHARE MENU
    --------------------------------------------------------------------- */
 .wa-composer-wrap {
   position: relative;
@@ -1679,7 +1660,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-11. RIGHT PANE: WHATSAPP CONTACT INFO DRAWER & EMPTY STATES
+   11. RIGHT PANE: WHATSAPP CONTACT INFO DRAWER & EMPTY STATES
    --------------------------------------------------------------------- */
 .wa-info-pane {
   display: flex;
@@ -1833,7 +1814,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-12. SKELETON LOADERS, TYPING INDICATOR & STATUS BADGES
+   12. SKELETON LOADERS, TYPING INDICATOR & STATUS BADGES
    --------------------------------------------------------------------- */
 .wa-skeleton-row {
   display: flex;
@@ -1912,7 +1893,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-13. RTL MIRRORING, ARABIC TYPOGRAPHY & ACCESSIBLE FOCUS
+   13. RTL MIRRORING, ARABIC TYPOGRAPHY & ACCESSIBLE FOCUS
    --------------------------------------------------------------------- */
 html[dir="rtl"] .wa-back-btn svg.ico,
 html[dir="rtl"] .wa-exit-chat svg.ico,
@@ -1950,7 +1931,7 @@ html[lang="ar"] .wa-bubble {
 }
 
 /* ---------------------------------------------------------------------
-14. RESPONSIVE BREAKPOINTS (1440px -> 320px), COMPACT DENSITY & PRINT
+   14. RESPONSIVE BREAKPOINTS (1440px -> 320px), COMPACT DENSITY & PRINT
    --------------------------------------------------------------------- */
 @media (min-width: 1440px) {
   .wa-shell {
@@ -2109,7 +2090,7 @@ html[data-motion="reduce"] .wa-typing-dots i {
   }
 }
 /* ---------------------------------------------------------------------
-15. WHATSAPP SPEECH-BUBBLE TAILS & CONSECUTIVE MESSAGE GROUPING
+   15. WHATSAPP SPEECH-BUBBLE TAILS & CONSECUTIVE MESSAGE GROUPING
    --------------------------------------------------------------------- */
 .wa-msg-row.in:not(.same-sender) .wa-bubble::before {
   content: "";
@@ -2173,7 +2154,7 @@ html[dir="rtl"] .wa-msg-row.out:not(.same-sender) .wa-bubble::before {
 }
 
 /* ---------------------------------------------------------------------
-16. AVATAR HUE VARIANTS & SIZE TOKENS
+   16. AVATAR HUE VARIANTS & SIZE TOKENS
    --------------------------------------------------------------------- */
 .fr-av.av-hue-01, .wa-av.av-hue-01 { background: linear-gradient(135deg, hsl(29 78% 58%), hsl(57 78% 48%)); }
 .fr-av.av-hue-02, .wa-av.av-hue-02 { background: linear-gradient(135deg, hsl(58 78% 58%), hsl(86 78% 48%)); }
@@ -2195,7 +2176,7 @@ html[dir="rtl"] .wa-msg-row.out:not(.same-sender) .wa-bubble::before {
 .wa-av-xl { width: 68px; height: 68px; font-size: 24px; }
 
 /* ---------------------------------------------------------------------
-17. MENTIONS, LINK PREVIEWS, SEARCH HIGHLIGHTS & CONTEXT MENU
+   17. MENTIONS, LINK PREVIEWS, SEARCH HIGHLIGHTS & CONTEXT MENU
    --------------------------------------------------------------------- */
 .wa-mention {
   display: inline-block;
@@ -2256,7 +2237,6 @@ html[dir="rtl"] .wa-msg-row.out:not(.same-sender) .wa-bubble::before {
   position: fixed;
   z-index: 120;
   min-width: 176px;
-  max-width: calc(100vw - 24px);
   padding: 6px;
   border-radius: 14px;
   border: 1px solid var(--wa-bd-strong);
@@ -2298,7 +2278,7 @@ html[dir="rtl"] .wa-msg-row.out:not(.same-sender) .wa-bubble::before {
 }
 
 /* ---------------------------------------------------------------------
-18. STATUS PILLS, TAGS & DARK/THEME-AWARE ELEVATION REFINEMENTS
+   18. STATUS PILLS, TAGS & DARK/THEME-AWARE ELEVATION REFINEMENTS
    --------------------------------------------------------------------- */
 .wa-status-pill {
   display: inline-flex;
@@ -2386,7 +2366,7 @@ html[data-theme="dark"] .wa-popover {
   }
 }
 /* ---------------------------------------------------------------------
-19. AUTHENTIC WHATSAPP WALLPAPER, BUBBLE CLEARFIX & ICON GUARDRAILS
+   19. AUTHENTIC WHATSAPP WALLPAPER, BUBBLE CLEARFIX & ICON GUARDRAILS
    --------------------------------------------------------------------- */
 .db-nav svg.ico,
 .db-side svg.ico,
@@ -2453,11 +2433,10 @@ html[data-theme="dark"] .wa-messages-wrap::before {
   margin-bottom: -2px;
   margin-inline-start: 10px;
   line-height: 1;
-  white-space: nowrap;
 }
 
 /* ---------------------------------------------------------------------
-20. SITE-WIDE SHOP THEMES (ALL 59+ EQUIPPED THEMES)
+   20. SITE-WIDE SHOP THEMES (ALL 59+ EQUIPPED THEMES)
    --------------------------------------------------------------------- */
 /* ==================== 10 MORE SHOP THEMES (20-29, 60-30-10) ==================== */
 html[data-shop-theme="carbon-mint-gold"],
@@ -3204,4 +3183,951 @@ html[data-preview-theme="pine-ceramic"] {
   --pr: #477A59 !important; --prh: #3D694D !important; --on-pr: #FFFFFF !important;
   --prs: rgba(71, 122, 89, 0.15) !important; --lv: rgba(71, 122, 89, 0.34) !important; --ac: #A8C3A9 !important;
   --glass: rgba(240, 244, 239, 0.84) !important; --glass-bd: rgba(29, 53, 43, 0.13) !important;
-  --side-bg: linear-gradient(180deg, #2B4138 0%, #1D352B 100%) !important; --side-bd: rgba(29, 53, 43, 0.18) !
+  --side-bg: linear-gradient(180deg, #2B4138 0%, #1D352B 100%) !important; --side-bd: rgba(29, 53, 43, 0.18) !important;
+  --side-tx: #F7F7F5 !important; --side-tx-muted: #C6CCCA !important; --side-grp: #99A4A0 !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(71, 122, 89, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #1D352B !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Premium theme: Electric Indigo */
+html[data-shop-theme="electric-indigo"],
+html[data-preview-theme="electric-indigo"] {
+  color-scheme: dark !important;
+  --bg: #12162B !important; --bg2: #1D2035 !important; --surface: #24273B !important;
+  --surface-2: #2C3042 !important; --sub: #36394B !important;
+  --bd: #3F4253 !important; --bd-strong: #545766 !important;
+  --tx: #F2F4F7 !important; --tx2: #C5CBD3 !important; --tx3: #929BA7 !important;
+  --pr: #7185FF !important; --prh: #6172DB !important; --on-pr: #111318 !important;
+  --prs: rgba(113, 133, 255, 0.15) !important; --lv: rgba(113, 133, 255, 0.34) !important; --ac: #AEB8FF !important;
+  --glass: rgba(36, 39, 59, 0.82) !important; --glass-bd: rgba(255, 255, 255, 0.13) !important;
+  --side-bg: linear-gradient(180deg, #1D202F 0%, #090D1D 100%) !important; --side-bd: rgba(255, 255, 255, 0.12) !important;
+  --side-tx: #F3F5F7 !important; --side-tx-muted: #B7C0CC !important; --side-grp: #84909F !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(113, 133, 255, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #090D1D !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Premium theme: Warm Latte */
+html[data-shop-theme="warm-latte"],
+html[data-preview-theme="warm-latte"] {
+  color-scheme: light !important;
+  --bg: #F5EFE7 !important; --bg2: #ECE6DE !important; --surface: #FCFBF8 !important;
+  --surface-2: #FAF6F2 !important; --sub: #E4DDD5 !important;
+  --bd: #D5CDC5 !important; --bd-strong: #C2BAB1 !important;
+  --tx: #38291F !important; --tx2: #5C5047 !important; --tx3: #847A74 !important;
+  --pr: #A56D48 !important; --prh: #8E5E3E !important; --on-pr: #FFFFFF !important;
+  --prs: rgba(165, 109, 72, 0.15) !important; --lv: rgba(165, 109, 72, 0.34) !important; --ac: #D1A17C !important;
+  --glass: rgba(245, 239, 231, 0.84) !important; --glass-bd: rgba(56, 41, 31, 0.13) !important;
+  --side-bg: linear-gradient(180deg, #44362C 0%, #38291F 100%) !important; --side-bd: rgba(56, 41, 31, 0.18) !important;
+  --side-tx: #F7F7F5 !important; --side-tx-muted: #CDCAC7 !important; --side-grp: #A59F9A !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(165, 109, 72, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #38291F !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Premium theme: Carbon Berry */
+html[data-shop-theme="carbon-berry"],
+html[data-preview-theme="carbon-berry"] {
+  color-scheme: dark !important;
+  --bg: #19151B !important; --bg2: #232025 !important; --surface: #2A272C !important;
+  --surface-2: #322F34 !important; --sub: #3C383D !important;
+  --bd: #454146 !important; --bd-strong: #59575B !important;
+  --tx: #F2F4F7 !important; --tx2: #C5CBD3 !important; --tx3: #929BA7 !important;
+  --pr: #D66B9B !important; --prh: #B85C85 !important; --on-pr: #111318 !important;
+  --prs: rgba(214, 107, 155, 0.15) !important; --lv: rgba(214, 107, 155, 0.34) !important; --ac: #E9A8C3 !important;
+  --glass: rgba(42, 39, 44, 0.82) !important; --glass-bd: rgba(255, 255, 255, 0.13) !important;
+  --side-bg: linear-gradient(180deg, #211F24 0%, #0E0B11 100%) !important; --side-bd: rgba(255, 255, 255, 0.12) !important;
+  --side-tx: #F3F5F7 !important; --side-tx-muted: #B7C0CC !important; --side-grp: #84909F !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(214, 107, 155, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #0E0B11 !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Premium theme: Coastal Mineral */
+html[data-shop-theme="coastal-mineral"],
+html[data-preview-theme="coastal-mineral"] {
+  color-scheme: light !important;
+  --bg: #EEF4F3 !important; --bg2: #E5EBEB !important; --surface: #FAFCFC !important;
+  --surface-2: #F6F9F9 !important; --sub: #DBE3E2 !important;
+  --bd: #CBD4D3 !important; --bd-strong: #B6C1C1 !important;
+  --tx: #203638 !important; --tx2: #485A5C !important; --tx3: #758284 !important;
+  --pr: #3D8C88 !important; --prh: #347875 !important; --on-pr: #FFFFFF !important;
+  --prs: rgba(61, 140, 136, 0.15) !important; --lv: rgba(61, 140, 136, 0.34) !important; --ac: #93C3BE !important;
+  --glass: rgba(238, 244, 243, 0.84) !important; --glass-bd: rgba(32, 54, 56, 0.13) !important;
+  --side-bg: linear-gradient(180deg, #2D4244 0%, #203638 100%) !important; --side-bd: rgba(32, 54, 56, 0.18) !important;
+  --side-tx: #F7F7F5 !important; --side-tx-muted: #C7CDCD !important; --side-grp: #9BA5A5 !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(61, 140, 136, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #203638 !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Premium theme: Royal Sapphire */
+html[data-shop-theme="royal-sapphire"],
+html[data-preview-theme="royal-sapphire"] {
+  color-scheme: dark !important;
+  --bg: #111A2B !important; --bg2: #1C2435 !important; --surface: #232B3B !important;
+  --surface-2: #2B3342 !important; --sub: #353C4B !important;
+  --bd: #3E4653 !important; --bd-strong: #545A66 !important;
+  --tx: #F2F4F7 !important; --tx2: #C5CBD3 !important; --tx3: #929BA7 !important;
+  --pr: #5D91E8 !important; --prh: #507DC8 !important; --on-pr: #111318 !important;
+  --prs: rgba(93, 145, 232, 0.15) !important; --lv: rgba(93, 145, 232, 0.34) !important; --ac: #A9C6F4 !important;
+  --glass: rgba(35, 43, 59, 0.82) !important; --glass-bd: rgba(255, 255, 255, 0.13) !important;
+  --side-bg: linear-gradient(180deg, #1C222E 0%, #080F1C 100%) !important; --side-bd: rgba(255, 255, 255, 0.12) !important;
+  --side-tx: #F3F5F7 !important; --side-tx-muted: #B7C0CC !important; --side-grp: #84909F !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(93, 145, 232, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #080F1C !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Premium theme: Olive Heritage */
+html[data-shop-theme="olive-heritage"],
+html[data-preview-theme="olive-heritage"] {
+  color-scheme: light !important;
+  --bg: #F3F1E7 !important; --bg2: #EAE9DE !important; --surface: #FCFBF8 !important;
+  --surface-2: #F9F7F2 !important; --sub: #E1E0D6 !important;
+  --bd: #D2D1C6 !important; --bd-strong: #BEBEB3 !important;
+  --tx: #303526 !important; --tx2: #55594D !important; --tx3: #7F8278 !important;
+  --pr: #78834A !important; --prh: #677140 !important; --on-pr: #FFFFFF !important;
+  --prs: rgba(120, 131, 74, 0.15) !important; --lv: rgba(120, 131, 74, 0.34) !important; --ac: #B6B98A !important;
+  --glass: rgba(243, 241, 231, 0.84) !important; --glass-bd: rgba(48, 53, 38, 0.13) !important;
+  --side-bg: linear-gradient(180deg, #3C4133 0%, #303526 100%) !important; --side-bd: rgba(48, 53, 38, 0.18) !important;
+  --side-tx: #F7F7F5 !important; --side-tx-muted: #CBCCC9 !important; --side-grp: #A2A49D !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(120, 131, 74, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #303526 !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Premium theme: Plum Champagne */
+html[data-shop-theme="plum-champagne"],
+html[data-preview-theme="plum-champagne"] {
+  color-scheme: dark !important;
+  --bg: #211923 !important; --bg2: #2B232D !important; --surface: #322A34 !important;
+  --surface-2: #39323B !important; --sub: #423C44 !important;
+  --bd: #4B454D !important; --bd-strong: #5F5961 !important;
+  --tx: #F2F4F7 !important; --tx2: #C5CBD3 !important; --tx3: #929BA7 !important;
+  --pr: #D2B18C !important; --prh: #B59878 !important; --on-pr: #111318 !important;
+  --prs: rgba(210, 177, 140, 0.15) !important; --lv: rgba(210, 177, 140, 0.34) !important; --ac: #EAD9C5 !important;
+  --glass: rgba(50, 42, 52, 0.82) !important; --glass-bd: rgba(255, 255, 255, 0.13) !important;
+  --side-bg: linear-gradient(180deg, #252027 0%, #120D14 100%) !important; --side-bd: rgba(255, 255, 255, 0.12) !important;
+  --side-tx: #F3F5F7 !important; --side-tx-muted: #B7C0CC !important; --side-grp: #84909F !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(210, 177, 140, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #120D14 !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Premium theme: Frosted Lilac */
+html[data-shop-theme="frosted-lilac"],
+html[data-preview-theme="frosted-lilac"] {
+  color-scheme: light !important;
+  --bg: #F3F1F8 !important; --bg2: #EAE8F0 !important; --surface: #FCFBFD !important;
+  --surface-2: #F9F7FB !important; --sub: #E1DFE8 !important;
+  --bd: #D2CFD9 !important; --bd-strong: #BEBBC7 !important;
+  --tx: #302A42 !important; --tx2: #555064 !important; --tx3: #7F7B8A !important;
+  --pr: #8870B8 !important; --prh: #75609E !important; --on-pr: #17191C !important;
+  --prs: rgba(136, 112, 184, 0.15) !important; --lv: rgba(136, 112, 184, 0.34) !important; --ac: #B9A9D9 !important;
+  --glass: rgba(243, 241, 248, 0.84) !important; --glass-bd: rgba(48, 42, 66, 0.13) !important;
+  --side-bg: linear-gradient(180deg, #3C374D 0%, #302A42 100%) !important; --side-bd: rgba(48, 42, 66, 0.18) !important;
+  --side-tx: #F7F7F5 !important; --side-tx-muted: #CBCAD0 !important; --side-grp: #A29FAA !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(136, 112, 184, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #302A42 !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Premium theme: Volcanic Ember */
+html[data-shop-theme="volcanic-ember"],
+html[data-preview-theme="volcanic-ember"] {
+  color-scheme: dark !important;
+  --bg: #1D1716 !important; --bg2: #272120 !important; --surface: #2E2827 !important;
+  --surface-2: #363130 !important; --sub: #3F3A39 !important;
+  --bd: #484342 !important; --bd-strong: #5C5857 !important;
+  --tx: #F2F4F7 !important; --tx2: #C5CBD3 !important; --tx3: #929BA7 !important;
+  --pr: #E0784E !important; --prh: #C16743 !important; --on-pr: #111318 !important;
+  --prs: rgba(224, 120, 78, 0.15) !important; --lv: rgba(224, 120, 78, 0.34) !important; --ac: #F0B08F !important;
+  --glass: rgba(46, 40, 39, 0.82) !important; --glass-bd: rgba(255, 255, 255, 0.13) !important;
+  --side-bg: linear-gradient(180deg, #231F1F 0%, #100C0B 100%) !important; --side-bd: rgba(255, 255, 255, 0.12) !important;
+  --side-tx: #F3F5F7 !important; --side-tx-muted: #B7C0CC !important; --side-grp: #84909F !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(224, 120, 78, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #100C0B !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Premium theme: Celadon Mist */
+html[data-shop-theme="celadon-mist"],
+html[data-preview-theme="celadon-mist"] {
+  color-scheme: light !important;
+  --bg: #EEF4F1 !important; --bg2: #E5ECE9 !important; --surface: #FAFCFB !important;
+  --surface-2: #F6F9F7 !important; --sub: #DCE3E0 !important;
+  --bd: #CCD4D1 !important; --bd-strong: #B8C2BE !important;
+  --tx: #263A35 !important; --tx2: #4D5D59 !important; --tx3: #788582 !important;
+  --pr: #5B9B86 !important; --prh: #4E8573 !important; --on-pr: #FFFFFF !important;
+  --prs: rgba(91, 155, 134, 0.15) !important; --lv: rgba(91, 155, 134, 0.34) !important; --ac: #A9CDBD !important;
+  --glass: rgba(238, 244, 241, 0.84) !important; --glass-bd: rgba(38, 58, 53, 0.13) !important;
+  --side-bg: linear-gradient(180deg, #334641 0%, #263A35 100%) !important; --side-bd: rgba(38, 58, 53, 0.18) !important;
+  --side-tx: #F7F7F5 !important; --side-tx-muted: #C9CECC !important; --side-grp: #9DA6A4 !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(91, 155, 134, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #263A35 !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Premium theme: Ink & Saffron */
+html[data-shop-theme="ink-saffron"],
+html[data-preview-theme="ink-saffron"] {
+  color-scheme: dark !important;
+  --bg: #171A20 !important; --bg2: #21242A !important; --surface: #282B31 !important;
+  --surface-2: #313339 !important; --sub: #3A3C41 !important;
+  --bd: #43464A !important; --bd-strong: #585A5E !important;
+  --tx: #F2F4F7 !important; --tx2: #C5CBD3 !important; --tx3: #929BA7 !important;
+  --pr: #D5A642 !important; --prh: #B78F39 !important; --on-pr: #111318 !important;
+  --prs: rgba(213, 166, 66, 0.15) !important; --lv: rgba(213, 166, 66, 0.34) !important; --ac: #F0D28C !important;
+  --glass: rgba(40, 43, 49, 0.82) !important; --glass-bd: rgba(255, 255, 255, 0.13) !important;
+  --side-bg: linear-gradient(180deg, #1F2126 0%, #0B0E13 100%) !important; --side-bd: rgba(255, 255, 255, 0.12) !important;
+  --side-tx: #F3F5F7 !important; --side-tx-muted: #B7C0CC !important; --side-grp: #84909F !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(213, 166, 66, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #0B0E13 !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Premium theme: Museum Ivory */
+html[data-shop-theme="museum-ivory"],
+html[data-preview-theme="museum-ivory"] {
+  color-scheme: light !important;
+  --bg: #F7F4EC !important; --bg2: #EEEBE3 !important; --surface: #FDFCFA !important;
+  --surface-2: #FBF9F5 !important; --sub: #E5E2DB !important;
+  --bd: #D6D3CB !important; --bd-strong: #C2BFB8 !important;
+  --tx: #33302A !important; --tx2: #585550 !important; --tx3: #817F7B !important;
+  --pr: #9A7950 !important; --prh: #846845 !important; --on-pr: #FFFFFF !important;
+  --prs: rgba(154, 121, 80, 0.15) !important; --lv: rgba(154, 121, 80, 0.34) !important; --ac: #C9B18D !important;
+  --glass: rgba(247, 244, 236, 0.84) !important; --glass-bd: rgba(51, 48, 42, 0.13) !important;
+  --side-bg: linear-gradient(180deg, #3F3C37 0%, #33302A 100%) !important; --side-bd: rgba(51, 48, 42, 0.18) !important;
+  --side-tx: #F7F7F5 !important; --side-tx-muted: #CCCBCA !important; --side-grp: #A3A29F !important;
+  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
+  --side-hover: rgba(154, 121, 80, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
+  --side-ring-inner: #33302A !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
+}
+
+
+/* إخفاء السكرول بار في كل الموقع مع بقاء السكرول شغال */
+* {
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* Edge القديم و IE */
+}
+
+*::-webkit-scrollbar {
+  display: none;              /* Chrome و Safari و Edge و Opera */
+}
+
+/* ---------------------------------------------------------------------
+   21. NAVBAR SPACING, SIDEBAR DRAWER & MOBILE RESPONSIVE FIXES
+   --------------------------------------------------------------------- */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.db-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.db-shell,
+.db-main {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+section.card {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Navbar layout & spacing (single-row integrated search bar) */
+.db-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 8px 16px;
+  min-height: 60px;
+  height: 60px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.db-nav .nav-brand-zone {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+}
+
+.db-nav .nav-brand-zone .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.db-nav .nav-brand-zone .logo img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex: none;
+}
+
+.db-nav #searchBox.db-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 240px;
+  max-width: 380px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--surface-2, var(--bg2, #f1f5f9));
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.28));
+  box-sizing: border-box;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.db-nav #searchBox.db-search:focus-within {
+  border-color: var(--pr, #2d4bff);
+  background: var(--surface, #ffffff);
+  box-shadow: 0 0 0 3px var(--prs, rgba(45, 75, 255, 0.14));
+}
+
+.db-nav #searchBox.db-search input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 4px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--tx, #0f172a);
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: 0;
+}
+
+.db-nav #searchBox.db-search input[type="search"]::placeholder {
+  color: var(--tx3, #94a3b8);
+}
+
+.db-nav #searchBox.db-search input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+#dbNav #searchBox #searchIco,
+.db-nav #searchBox.db-search .db-search-btn,
+.db-nav #searchBox.db-search button.db-search-btn {
+  position: static !important;
+  inset: auto !important;
+  inset-block: auto !important;
+  inset-inline: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  float: none !important;
+  align-self: center !important;
+  flex: 0 0 auto !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--tx2, #475569) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+#dbNav #searchBox #friendSearchTop {
+  padding-inline-end: 34px !important;
+}
+
+#dbNav #searchBox #qClear,
+.db-nav #searchBox.db-search .q-clear,
+.db-nav #searchBox.db-search button.q-clear {
+  position: absolute !important;
+  top: 50% !important;
+  inset-inline-end: 40px !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--tx2, #475569) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  line-height: 1 !important;
+  z-index: 5 !important;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.db-nav #searchBox.db-search .q-clear svg.ico,
+.db-nav #searchBox.db-search .db-search-btn svg.ico {
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  display: block !important;
+  flex: none !important;
+}
+
+#dbNav #searchBox #qClear[hidden],
+.db-nav #searchBox.db-search .q-clear[hidden],
+.db-nav #searchBox.db-search button.q-clear[hidden] {
+  display: none !important;
+}
+
+.db-nav #searchBox.db-search .q-clear:hover,
+.db-nav #searchBox.db-search .db-search-btn:hover {
+  background: color-mix(in srgb, var(--pr, #2d4bff) 12%, transparent) !important;
+  color: var(--pr, #2d4bff);
+}
+
+.db-nav #searchBox.db-search kbd#qKbd {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  inset: auto !important;
+  transform: none !important;
+  flex: none !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  margin: 0 !important;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--tx3, #94a3b8);
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--bd, rgba(148, 163, 184, 0.28));
+}
+
+.db-nav .fl {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.db-nav .coins-pill,
+.db-nav .db-ib-dark,
+.db-nav .me {
+  flex: none;
+}
+
+.db-nav .me {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 230px;
+  min-width: 0;
+}
+
+.db-nav .me-tx {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.db-nav .me-tx strong,
+#userSubLine {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#userSubLine {
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+
+#userSubLine > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mobile Sidebar Backdrop */
+.db-side-backdrop {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .wa-shell,
+  .wa-shell[data-info-open="false"],
+  .wa-shell[data-info-open="true"] {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+  .wa-shell .wa-info-pane,
+  .wa-shell[data-info-open="false"] .wa-info-pane {
+    display: none;
+  }
+  .wa-shell[data-info-open="true"] .wa-info-pane {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: min(300px, 88vw);
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+    border-inline-start-width: 1px;
+    z-index: 9;
+    box-shadow: -8px 0 24px rgba(15, 23, 42, 0.16);
+  }
+}
+
+@media (max-width: 1024px) {
+  .db-shell {
+    display: block !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .db-nav .burger {
+    display: inline-grid !important;
+    place-items: center;
+    flex: none;
+  }
+
+  .db-side-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 1190;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 220ms ease, visibility 220ms ease;
+  }
+
+  html.side-open .db-side-backdrop,
+  body.side-open .db-side-backdrop,
+  .db-side-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .db-side {
+    position: fixed !important;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: min(280px, 84vw) !important;
+    max-width: 84vw;
+    height: 100dvh !important;
+    z-index: 1200 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 240ms var(--fr-ease), visibility 240ms ease;
+  }
+
+  html[dir="rtl"] .db-side {
+    transform: translateX(105%);
+  }
+
+  html.side-open .db-side,
+  body.side-open .db-side,
+  .db-side.open {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  html.side-open,
+  body.side-open {
+    overflow: hidden;
+  }
+
+  /* Prevent desktop collapsed state from shrinking mobile drawer */
+  html.side-collapsed .db-side .n-lbl,
+  html.side-collapsed .db-side .grp,
+  html.side-collapsed .db-side .db-lvl-tx {
+    display: flex !important;
+    opacity: 1 !important;
+  }
+
+  #sideCollapseBtn {
+    display: none !important;
+  }
+
+  .db-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline-start: 0 !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .db-nav .db-search {
+    max-width: 260px;
+  }
+  .db-nav .me {
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 780px) {
+  .wa-shell,
+  .wa-shell[data-info-open="false"],
+  .wa-shell[data-info-open="true"] {
+    grid-template-columns: 1fr;
+    height: calc(100dvh - 82px);
+    min-height: 380px;
+    max-height: none;
+  }
+
+  html.friends-chat-mode .db-main {
+    padding: 8px;
+  }
+
+  .db-main {
+    padding: 12px;
+  }
+
+  section.card {
+    padding: 12px;
+  }
+
+  .page-title-row {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .page-title-row h1 {
+    font-size: 20px;
+  }
+
+  .bento-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .bal-card {
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .db-ch {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .seg#friendsTabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    width: 100%;
+    gap: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .seg#friendsTabs button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .db-nav {
+    flex-wrap: wrap;
+    padding: 6px 10px;
+    gap: 6px;
+    min-height: 54px;
+    height: auto;
+  }
+
+  .db-nav .fl {
+    flex: 1 1 0;
+  }
+
+  .db-nav .me-tx {
+    display: flex;
+  }
+
+  .db-nav .coins-pill {
+    padding: 5px 10px;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .db-nav .coins-pill span[data-i18n="coins"] {
+    display: inline;
+  }
+
+  .db-nav #qKbd {
+    display: inline-flex;
+  }
+
+  .db-nav .db-search {
+    flex: 1 1 0%;
+    max-width: none;
+    min-width: 0;
+    height: 36px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  .db-nav .db-search input[type="search"] {
+    font-size: 12.5px;
+  }
+
+  .db-nav .db-search .q-clear,
+  .db-nav .db-search .db-search-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .db-nav .db-search svg.ico {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    min-height: 15px;
+  }
+
+  .db-pop {
+    position: fixed;
+    top: 60px;
+    inset-inline: 10px;
+    width: auto;
+    max-width: none;
+    max-height: 70dvh;
+    overflow-y: auto;
+    z-index: 1100;
+  }
+}
+
+@media (max-width: 520px) {
+  .db-nav .nav-brand-zone #brandName {
+    display: inline;
+    font-size: 15px;
+  }
+  .db-nav .nav-brand-zone .logo img {
+    width: 28px;
+    height: 28px;
+  }
+  .wa-composer .wa-icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .wa-send-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 380px) {
+  .bento-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   22. TOP NAV SEARCH CLEAR BUTTON — RTL POSITION FIX
+   Fix: in RTL, inline-end maps to the left side. Keep the clear (×)
+   control on the right side of the field and reserve room for it.
+   --------------------------------------------------------------------- */
+@supports (inset-inline-start: 1px) {
+  html:dir(rtl) #dbNav #searchBox #qClear,
+  html:dir(rtl) .db-nav #searchBox.db-search .q-clear,
+  html:dir(rtl) .db-nav #searchBox.db-search button.q-clear {
+    inset-inline-start: 40px !important;
+    inset-inline-end: auto !important;
+  }
+
+  html:dir(rtl) #dbNav #searchBox #friendSearchTop {
+    padding-inline-start: 70px !important;
+    padding-inline-end: 4px !important;
+  }
+}
+
+/* Fallback for pages that set direction on the navbar instead of <html>. */
+body[dir="rtl"] .db-nav #searchBox,
+.db-nav[dir="rtl"] #searchBox #qClear,
+body[dir="rtl"] .db-nav #searchBox,
+.db-nav[dir="rtl"] #searchBox .q-clear,
+body[dir="rtl"] .db-nav #searchBox,
+.db-nav[dir="rtl"] #searchBox button.q-clear {
+  inset-inline-start: 40px !important;
+  inset-inline-end: auto !important;
+}
+
+body[dir="rtl"] .db-nav #searchBox,
+.db-nav[dir="rtl"] #searchBox #friendSearchTop {
+  padding-inline-start: 70px !important;
+  padding-inline-end: 4px !important;
+}
+
+/* KHATAT: remove the global navbar search completely */
+#dbNav #searchBox,
+.db-nav #searchBox,
+.db-nav .db-search {
+  display: none !important;
+}
+
+/* Contact info drawer header & close button */
+.wa-info-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--wa-bd);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--wa-tx);
+}
+
+/* ---------------------------------------------------------------------
+   23. MOBILE CHAT FIX — vertical one-letter bubbles + ghost white column
+   Root cause 1: .wa-msg-actions (opacity:0 but still in flex flow) sat
+   next to the bubble inside .wa-bubble-wrap and stole its width, and
+   `word-break: break-word` lets min-content collapse to ONE character,
+   so the bubble shrank to a single letter wide.
+   Root cause 2: the shell stayed a multi-column grid on phones, leaving
+   an empty column beside the thread pane.
+   --------------------------------------------------------------------- */
+
+/* 1) Bubble sizing: normal word wrapping, never collapse below a word */
+.wa-shell .wa-msg-row {
+  min-width: 0;
+}
+
+.wa-shell .wa-bubble-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.wa-shell .wa-bubble {
+  min-width: 0;
+  max-width: 100%;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* 2) Hover toolbar leaves the flex flow (overlays above the bubble) */
+.wa-shell .wa-msg-actions {
+  position: absolute;
+  top: -16px;
+  z-index: 5;
+}
+
+.wa-shell .wa-msg-row.in .wa-msg-actions {
+  inset-inline-end: 8px;
+}
+
+.wa-shell .wa-msg-row.out .wa-msg-actions {
+  inset-inline-start: 8px;
+}
+
+/* 3) Phones: one pane at a time, full width, no ghost column */
+@media (max-width: 780px) {
+  .wa-shell,
+  .wa-shell[data-info-open="true"],
+  .wa-shell[data-info-open="false"] {
+    display: block;
+    grid-template-columns: none;
+  }
+
+  .wa-shell .wa-list-pane,
+  .wa-shell .wa-thread-pane {
+    width: 100%;
+    height: 100%;
+  }
+
+  .wa-shell:not(.mobile-thread) .wa-thread-pane {
+    display: none;
+  }
+
+  .wa-shell.mobile-thread .wa-list-pane {
+    display: none;
+  }
+
+  .wa-shell.mobile-thread .wa-thread-pane {
+    display: flex;
+  }
+
+  .wa-shell .wa-info-pane,
+  .wa-shell[data-info-open="false"] .wa-info-pane {
+    display: none;
+  }
+
+  .wa-shell[data-info-open="true"] .wa-info-pane {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    z-index: 20;
+    opacity: 1;
+    pointer-events: auto;
+    box-shadow: none;
+  }
+
+  .wa-shell .wa-msg-row {
+    max-width: 88%;
+  }
+
+  .wa-composer textarea {
+    min-width: 90px;
+  }
+}
