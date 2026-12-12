@@ -4037,3 +4037,264 @@ body[dir="rtl"] .db-nav #searchBox,
   font-weight: 800;
   color: var(--wa-tx);
 }
+
+
+/* =====================================================================
+   23. CHAT RESPONSIVE ENGINE (authoritative — loaded last on purpose)
+   Fixes: one-letter vertical bubbles, ghost white column, cramped
+   composer, clipped popovers, touch-less message actions, tiny screens,
+   short/landscape screens, and the floating support button in chat.
+   Breakpoints: >1180 3-pane | 781-1180 2-pane + info overlay | <=780 1-pane
+   ===================================================================== */
+
+/* ---------- 23.1 BUBBLES: never collapse, wrap like normal text ---------- */
+.wa-shell .wa-msg-row {
+  min-width: 0;
+  max-width: min(82%, 560px);
+}
+
+.wa-shell .wa-bubble-wrap {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.wa-shell .wa-bubble {
+  min-width: 0;
+  max-width: 100%;
+  /* `break-word` as a word-break VALUE behaves like overflow-wrap:anywhere and
+     lets min-content shrink to 1 character — that was the vertical-text bug. */
+  word-break: normal;
+  overflow-wrap: break-word;
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/* Rich content must never push the bubble wider than the screen */
+.wa-shell .wa-study-card {
+  min-width: 0;
+  width: 230px;
+  max-width: 100%;
+}
+
+.wa-shell .wa-code-block {
+  max-width: 100%;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: normal;
+}
+
+.wa-shell .wa-link-preview,
+.wa-shell .wa-quote-block {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ---------- 23.2 MESSAGE ACTIONS: overlay, not part of the flex flow ----- */
+.wa-shell .wa-msg-actions {
+  position: absolute;
+  top: -15px;
+  z-index: 6;
+  max-width: calc(100vw - 32px);
+}
+
+.wa-shell .wa-msg-row.in .wa-msg-actions {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
+.wa-shell .wa-msg-row.out .wa-msg-actions {
+  inset-inline-end: 0;
+  inset-inline-start: auto;
+}
+
+.wa-shell .wa-msg-row:hover,
+.wa-shell .wa-msg-row:focus-within,
+.wa-shell .wa-msg-row.actions-open {
+  z-index: 7;
+}
+
+.wa-shell .wa-msg-row.actions-open .wa-msg-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  /* touch: hover is "sticky", so only the explicit tap state opens the toolbar */
+  .wa-shell .wa-msg-row:hover .wa-msg-actions {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .wa-shell .wa-msg-row.actions-open .wa-msg-actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .wa-shell .wa-act-btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ---------- 23.3 MESSAGES SCROLLER ---------------------------------------- */
+.wa-shell .wa-messages {
+  padding-top: 28px;
+  scroll-behavior: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- 23.4 COMPOSER ------------------------------------------------- */
+.wa-shell .wa-composer {
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.wa-shell .wa-composer textarea {
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.wa-shell .wa-composer-wrap {
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+}
+
+.wa-shell .wa-popover {
+  max-width: calc(100% - 24px);
+}
+
+.wa-shell .wa-emoji-pop {
+  grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+  width: min(262px, calc(100% - 24px));
+}
+
+.wa-shell .wa-attach-pop {
+  min-width: 0;
+  width: min(260px, calc(100% - 24px));
+}
+
+.wa-shell .wa-quick-chips {
+  max-height: 96px;
+  overflow-y: auto;
+}
+
+@media (pointer: coarse) {
+  /* 16px stops iOS from zooming the page when an input is focused */
+  .wa-shell .wa-composer textarea,
+  .wa-shell .wa-search-box input,
+  .wa-shell .wa-inchat-search input {
+    font-size: 16px;
+  }
+  .wa-shell .wa-icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ---------- 23.5 TABLET (781–1180): 2 panes + info overlay ---------------- */
+@media (min-width: 781px) and (max-width: 1180px) {
+  .wa-shell,
+  .wa-shell[data-info-open="true"],
+  .wa-shell[data-info-open="false"] {
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  }
+  .wa-shell .wa-msg-row {
+    max-width: min(78%, 560px);
+  }
+}
+
+/* ---------- 23.6 PHONE (<=780): ONE pane at a time, no ghost column ------- */
+@media (max-width: 780px) {
+  .wa-shell,
+  .wa-shell[data-info-open="true"],
+  .wa-shell[data-info-open="false"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: calc(100vh - 82px);
+    height: calc(100dvh - 82px);
+    min-height: 0;
+    max-height: none;
+    border-radius: 16px;
+  }
+
+  .wa-shell .wa-list-pane,
+  .wa-shell .wa-thread-pane {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    border-inline-end: 0;
+  }
+
+  .wa-shell:not(.mobile-thread) .wa-thread-pane { display: none; }
+  .wa-shell.mobile-thread .wa-list-pane { display: none; }
+  .wa-shell.mobile-thread .wa-thread-pane { display: flex; }
+  .wa-shell .wa-back-btn { display: grid; }
+
+  /* Info pane = full-screen sheet, only inside an open thread */
+  .wa-shell .wa-info-pane,
+  .wa-shell[data-info-open="false"] .wa-info-pane,
+  .wa-shell:not(.mobile-thread)[data-info-open="true"] .wa-info-pane {
+    display: none;
+  }
+
+  .wa-shell.mobile-thread[data-info-open="true"] .wa-info-pane {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    z-index: 30;
+    opacity: 1;
+    pointer-events: auto;
+    border-inline-start: 0;
+    box-shadow: none;
+  }
+
+  .wa-shell .wa-msg-row { max-width: 88%; }
+  .wa-shell .wa-messages { padding: 26px 10px 14px; }
+  .wa-shell .wa-thread-head,
+  .wa-shell .wa-list-header { padding: 0 8px; }
+}
+
+/* ---------- 23.7 SMALL PHONES --------------------------------------------- */
+@media (max-width: 400px) {
+  .wa-shell .wa-msg-row { max-width: 92%; }
+  .wa-shell .wa-composer-wrap { padding-inline: 8px; }
+  .wa-shell .wa-composer { gap: 2px; }
+  .wa-shell .wa-composer .wa-icon-btn { width: 34px; height: 34px; }
+  .wa-shell .wa-send-btn { width: 38px; height: 38px; }
+  .wa-shell .wa-bubble { font-size: 13px; }
+}
+
+@media (max-width: 340px) {
+  #chatToggleChips { display: none; }
+  .wa-shell .wa-peer-status { display: none; }
+}
+
+/* ---------- 23.8 SHORT SCREENS / LANDSCAPE PHONES ------------------------ */
+@media (max-height: 520px) {
+  .wa-shell,
+  .wa-shell[data-info-open="true"],
+  .wa-shell[data-info-open="false"] {
+    min-height: 0;
+    height: calc(100vh - 64px);
+    height: calc(100dvh - 64px);
+  }
+  .wa-shell .wa-list-header,
+  .wa-shell .wa-thread-head { height: 46px; }
+  .wa-shell .wa-quick-chips { display: none; }
+  .wa-shell .wa-composer-wrap { padding-top: 6px; padding-bottom: 6px; }
+}
+
+/* ---------- 23.9 FLOATING SUPPORT BUTTON (tagged by friends.js) ----------- */
+html.friends-chat-mode [data-khatat-support-fab],
+html.friends-chat-mode #supportFab,
+html.friends-chat-mode #support-fab,
+html.friends-chat-mode #helpFab,
+html.friends-chat-mode .support-fab,
+html.friends-chat-mode .help-fab,
+html.friends-chat-mode .cs-fab,
+html.friends-chat-mode [data-support-fab] {
+  display: none !important;
+}
