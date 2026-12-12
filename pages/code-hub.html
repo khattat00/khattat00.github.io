@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="دليل منظم لمحررات الأكواد والقنوات والمواقع التعليمية لأكثر من ١٣ لغة برمجة." />
+<meta name="theme-color" content="#5B5FEF" />
+<title>Code Hub | {{BRAND}}</title>
+<link rel="icon" href="../logo/logo.jpg" />
+<script src="../js/prefs.js"></script>
+<script src="../js/brand.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fonts.css" />
+<link rel="stylesheet" href="../css/dashboard.css" />
+<link rel="stylesheet" href="../css/code-hub.css" />
+<script src="../js/auth-guard.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+</svg>
+
+<div class="sp" id="sp" aria-hidden="true"></div>
+
+<div class="db-frame">
+  <header class="db-nav" id="nav">
+    <button class="burger" id="burger" type="button" aria-label="Menu">
+      <svg class="ico"><use href="#i-menu"/></svg>
+    </button>
+
+    <div class="nav-brand-zone">
+      <a class="logo" id="sideLogo" href="dashboard.html">
+        <img data-brand-logo="icon" src="../logo/logo2.jpg" alt="KHATAT" />
+        <span id="brandName" data-brand-name>KHATAT</span>
+      </a>
+    </div>
+
+    <div class="db-search" id="searchBox">
+      <input type="search" id="q" data-i18n-ph="searchPh" placeholder="دور على لغة برمجة أو قناة أو محرر…" aria-label="Search" autocomplete="off" />
+      <button type="button" class="q-clear" id="qClear" aria-label="Clear" hidden>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <kbd id="qKbd">/</kbd>
+      <button type="button" class="db-search-btn" aria-label="Search">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+    </div>
+
+    <span class="fl"></span>
+
+    <button class="lang" id="langBtn" type="button">
+      <svg class="ico"><use href="#i-globe"/></svg>
+      <span id="langLbl">English</span>
+    </button>
+
+    <button class="db-ib-dark" id="theme" aria-label="Toggle theme">
+      <svg class="ico" id="theme-ico" viewBox="0 0 24 24"></svg>
+    </button>
+  </header>
+
+  <div class="db-shell">
+    <aside class="db-side" id="side" aria-label="Main navigation">
+      <span class="grp" data-i18n="nav.main">القائمة</span>
+      <a class="n" href="dashboard.html" data-label="Dashboard">
+        <span class="n-ic"><svg class="ico"><use href="#i-home"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.dashboard">الرئيسية</span></span>
+      </a>
+      <a class="n" href="notes.html" data-label="Notes">
+        <span class="n-ic"><svg class="ico"><use href="#i-note"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.notes">الملاحظات</span></span>
+      </a>
+      <a class="n on" href="code-hub.html" data-label="Coding Space" aria-current="page">
+        <span class="n-ic"><svg class="ico"><use href="#i-code"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.code">مساحة البرمجة</span></span>
+      </a>
+      <a class="n" href="profile.html" data-label="Profile">
+        <span class="n-ic"><svg class="ico"><use href="#i-user"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.profile">ملفي الشخصي</span></span>
+      </a>
+
+      <span class="grp" data-i18n="nav.community">المجتمع</span>
+      <a class="n" href="friends.html" data-label="Friends">
+        <span class="n-ic"><svg class="ico"><use href="#i-users"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.friends">الأصدقاء</span></span>
+      </a>
+      <a class="n" href="leaderboards.html" data-label="Leaderboards">
+        <span class="n-ic"><svg class="ico"><use href="#i-award"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.leaderboards">لوحة المتصدرين</span></span>
+      </a>
+      <a class="n" href="shop.html" data-label="Shop">
+        <span class="n-ic"><svg class="ico"><use href="#i-shop"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.shop">المتجر</span></span>
+      </a>
+
+      <span class="sp-flex"></span>
+
+      <button class="n collapse-btn" id="sideCollapseBtn" type="button" data-label="Collapse">
+        <span class="n-ic"><svg class="ico"><use href="#i-chev-left"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.collapse">تصغير القائمة</span></span>
+      </button>
+
+      <div class="side-dock-footer">
+        <a class="n dock-item" href="settings.html" data-label="Settings">
+          <span class="n-ic"><svg class="ico"><use href="#i-cog"/></svg></span>
+          <span class="n-lbl"><span data-i18n="nav.settings">الإعدادات</span></span>
+        </a>
+        <a class="n dock-item logout-btn" href="login.html" data-label="Sign out">
+          <span class="n-ic"><svg class="ico"><use href="#i-logout"/></svg></span>
+          <span class="n-lbl"><span data-i18n="nav.logout">تسجيل الخروج</span></span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="db-main" id="main">
+      <section class="cmd-hero enter" id="cmdHero" style="--d:0">
+        <div class="cmd-hero-in">
+          <span class="pill"><i></i><span data-i18n="hero.pill">مساحة البرمجة · مصادر وأدوات لأكثر من 12 مسار برمجي</span></span>
+          <h1 data-i18n="hero.title">محررات الأكواد ومصادر التعلّم</h1>
+          <p data-i18n="hero.desc">كل اللي يساعدك تتعلم أي لغة في مكان واحد: محررات تشتغل مباشرة، وقنوات عربية وأجنبية، ومراجع رسمية ترجع لها وقت ما تحتاج.</p>
+        </div>
+        <dl class="stats enter" id="stats" style="--d:1"></dl>
+      </section>
+
+      <div class="filters enter" style="--d:2">
+        <div class="tabs" id="tabs" role="group" aria-label="Resource type"><span class="ind" id="ind"></span></div>
+        <div class="chips" id="chips" role="group" aria-label="Programming language"></div>
+      </div>
+
+      <section class="sections" id="sections"></section>
+
+      <div class="empty" id="empty" hidden role="status">
+        <strong data-i18n="empty.title">ملقيناش نتائج مطابقة</strong>
+        <span data-i18n="empty.sub">جرّب تكتب اسم لغة زي Python أو C++، أو اسم قناة زي الزيرو أو Traversy.</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="db-toast" id="toast" role="status" aria-live="polite">
+  <span class="t-ic"><svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+  <span id="toastMsg"></span>
+</div>
+
+<script src="../js/code-hub.js" defer></script>
+</body>
+</html>

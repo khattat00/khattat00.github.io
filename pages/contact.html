@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../js/prefs.js"></script>
+<title>Feedback &amp; Contact | {{BRAND}}</title>
+<script src="../js/brand.js" defer></script>
+<script src="../js/shop-cosmetics.js" defer></script>
+<script src="../js/auth-guard.js"></script>
+<script>
+(function(){
+  var r = document.documentElement;
+  r.classList.add('js');
+  try {
+    var th = localStorage.getItem('theme') || localStorage.getItem('db_theme') || localStorage.getItem('brand-dashboard-theme') || 'light';
+    r.setAttribute('data-theme', th);
+    var lg = localStorage.getItem('lang') || localStorage.getItem('brand-lang');
+    if (lg === 'ar' || lg === 'en') { r.lang = lg; r.dir = lg === 'ar' ? 'rtl' : 'ltr'; }
+    if (localStorage.getItem('khatat_density') === 'compact') r.setAttribute('data-density', 'compact');
+    if (localStorage.getItem('khatat_motion') === 'reduce') r.setAttribute('data-motion', 'reduce');
+    if (localStorage.getItem('brand_sidebar_collapsed') === '1' || localStorage.getItem('brand_side_collapsed') === '1') {
+      r.classList.add('side-collapsed');
+    }
+    var uid = localStorage.getItem('brand_last_uid') || '';
+    var raw = uid ? localStorage.getItem('brand_shop_state_v1_' + uid) : null;
+    if (!raw) {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('brand_shop_state_v1_') === 0) { raw = localStorage.getItem(k); break; }
+      }
+    }
+    if (raw) {
+      var st = JSON.parse(raw);
+      if (st && st.equipped && st.equipped.theme) {
+        r.setAttribute('data-shop-theme', st.equipped.theme);
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+<meta name="theme-color" content="#5B5FEF">
+<link rel="icon" href="../logo/logo.png" type="image/png">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/contact.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+
+<div class="sp" id="sp" aria-hidden="true"></div>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<div class="db-frame">
+  <!-- Frosted Command Topbar -->
+  <header class="db-nav" id="dbNav" aria-label="Workspace controls">
+    <button class="burger" id="burger" type="button" data-i18n-aria="a.menu" aria-label="Open menu">
+      <i data-lucide="menu" class="ico"></i>
+    </button>
+
+    <div class="nav-brand-zone">
+      <a class="logo" id="sideLogo" href="dashboard.html">
+        <img data-brand-logo="icon" src="../logo/logo2.png" onerror="this.src='../logo/logo.png'" alt="KHATAT">
+        <span id="brandName" data-brand-name>KHATAT</span>
+      </a>
+    </div>
+
+    <div class="contact-top-pill">
+      <i data-lucide="message-square-heart" class="ico"></i>
+      <span data-i18n="top.pill">Beta v1.0 Feedback</span>
+    </div>
+
+    <span class="fl"></span>
+
+    <button class="db-ib-dark" id="notifBtn" type="button" data-i18n-aria="a.notif" aria-label="Notifications">
+      <i data-lucide="bell" class="ico"></i>
+      <b id="notifCount">0</b>
+    </button>
+
+    <a class="me" id="mePill" href="profile.html">
+      <i id="userAvatar">S</i>
+      <div class="me-tx">
+        <strong id="userDisplayName">Student</strong>
+        <small id="userSubLine" data-i18n="me">Student</small>
+      </div>
+    </a>
+
+    <!-- Notifications Popover -->
+    <div class="db-pop" id="notifPop" role="dialog" aria-label="Notifications">
+      <h3><span data-i18n="a.notif">Notifications</span><button class="btn btn-sm btn-ghost" id="closeNotif" type="button" aria-label="Close"><i data-lucide="x" class="ico"></i></button></h3>
+      <div id="notifList"></div>
+    </div>
+  </header>
+
+  <div class="db-shell">
+    <!-- Floating Translucent Dock Sidebar -->
+    <aside class="db-side" id="side" aria-label="Main navigation">
+      <span class="grp" data-i18n="nav.command">Main Menu</span>
+      <div class="side-group-box">
+        <a class="n" href="dashboard.html#overview" data-label="Dashboard">
+          <span class="n-ic"><i data-lucide="layout-dashboard" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.dash">Dashboard</span></span>
+        </a>
+        <a class="n" href="dashboard.html#planner" data-label="Smart Planner">
+          <span class="n-ic"><i data-lucide="calendar-days" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.planner">Smart Planner</span></span>
+        </a>
+        <a class="n" href="dashboard.html#goals" data-label="SMART Goals">
+          <span class="n-ic"><i data-lucide="target" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.goals">SMART Goals</span></span>
+        </a>
+        <a class="n" href="dashboard.html#habits" data-label="Habits">
+          <span class="n-ic"><i data-lucide="repeat" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.habits">Habits</span></span>
+        </a>
+        <a class="n" href="dashboard.html#focus" data-label="Focus Mode">
+          <span class="n-ic"><i data-lucide="timer" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.focus">Focus Mode</span></span>
+        </a>
+        <a class="n" href="dashboard.html#analytics" data-label="Analytics">
+          <span class="n-ic"><i data-lucide="bar-chart-3" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.analytics">Analytics</span></span>
+        </a>
+        <a class="n" href="dashboard.html#reviews" data-label="Reviews">
+          <span class="n-ic"><i data-lucide="book-open" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.reviews">Reviews</span></span>
+        </a>
+      </div>
+
+      <span class="grp" data-i18n="nav.workspace">Workspace</span>
+      <a class="n" href="notes.html" data-label="Notes">
+        <span class="n-ic"><i data-lucide="file-text" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.notes">Notes</span></span>
+      </a>
+      <a class="n" href="code-hub.html" data-label="Coding Space">
+        <span class="n-ic"><i data-lucide="code-2" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.code">Code Hub</span></span>
+      </a>
+
+      <span class="grp" data-i18n="nav.community">Community</span>
+      <a class="n" href="friends.html" data-label="Friends">
+        <span class="n-ic"><i data-lucide="users" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.friends">Friends</span></span>
+      </a>
+      <a class="n" href="leaderboards.html" data-label="Leaderboards">
+        <span class="n-ic"><i data-lucide="trophy" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.leaderboards">Leaderboards</span></span>
+      </a>
+      <a class="n" href="shop.html" data-label="Shop">
+        <span class="n-ic"><i data-lucide="shopping-bag" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.shop">Shop</span></span>
+      </a>
+      <a class="n on" href="contact.html" data-label="Feedback" aria-current="page">
+        <span class="n-ic"><i data-lucide="message-square-plus" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.contact">Feedback</span></span>
+      </a>
+
+      <span class="sp-flex"></span>
+
+      <!-- Level Ring Card -->
+      <div class="db-lvl">
+        <div class="db-lvl-in">
+          <div class="ring" id="lvlRing"><b id="lvlNum" class="num-tab">1</b></div>
+          <div class="db-lvl-tx">
+            <strong id="lvlTxt">Level 1</strong>
+            <small id="xpSub" class="num-tab">0 / 50 XP</small>
+          </div>
+        </div>
+      </div>
+
+      <button class="n collapse-btn" id="sideCollapseBtn" type="button" data-label="Collapse">
+        <span class="n-ic"><i data-lucide="panel-left-close" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.collapse">Collapse</span></span>
+      </button>
+
+      <div class="side-dock-footer">
+        <a class="n dock-item" href="settings.html" data-label="Settings" data-i18n-aria="nav.settings" aria-label="Settings">
+          <span class="n-ic"><i data-lucide="settings" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.settings">Settings</span></span>
+        </a>
+        <button class="n dock-item logout-btn" id="logoutBtn" type="button" data-label="Sign out" data-i18n-aria="nav.logout" aria-label="Sign out">
+          <span class="n-ic"><i data-lucide="log-out" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.logout">Sign out</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="db-main" id="main">
+      <section class="contact-hero">
+        <div class="contact-hero-copy">
+          <span class="contact-badge">
+            <i data-lucide="sparkles" class="ico"></i>
+            <span data-i18n="hero.badge">KHATAT Beta v1.0</span>
+          </span>
+          <h1 data-i18n="hero.title">Send Us Your Feedback</h1>
+          <p data-i18n="hero.sub">Have a feature idea, found a bug, or want to share your experience? Every message helps us make KHATAT better.</p>
+        </div>
+        <a href="dashboard.html" class="btn-back-dash">
+          <i data-lucide="arrow-left" class="ico dir-arrow"></i>
+          <span data-i18n="hero.back">Back to Dashboard</span>
+        </a>
+      </section>
+
+      <div class="contact-grid">
+        <!-- Formspree Form Card -->
+        <section class="contact-card">
+          <div class="card-head">
+            <h2 data-i18n="form.heading">Write a Message</h2>
+            <span class="card-hint" data-i18n="form.hint">Delivered directly via Formspree</span>
+          </div>
+
+          <!-- IMPORTANT: Replace YOUR_FORMSPREE_ID with your real Formspree form ID (e.g. https://formspree.io/f/xabcdefg) -->
+          <form id="contactForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" novalidate>
+            <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="category" id="catInput" value="suggestion">
+            <input type="hidden" name="platform_version" value="KHATAT Beta v1.0">
+
+            <div class="field-group">
+              <label data-i18n="form.catLabel">Message Type</label>
+              <div class="cat-chips" id="catChips" role="radiogroup" aria-label="Message Type">
+                <button type="button" class="cat-chip active" data-cat="suggestion">
+                  <i data-lucide="lightbulb" class="ico"></i>
+                  <span data-i18n="cat.suggestion">Suggestion</span>
+                </button>
+                <button type="button" class="cat-chip" data-cat="bug">
+                  <i data-lucide="bug" class="ico"></i>
+                  <span data-i18n="cat.bug">Bug Report</span>
+                </button>
+                <button type="button" class="cat-chip" data-cat="performance">
+                  <i data-lucide="gauge" class="ico"></i>
+                  <span data-i18n="cat.performance">Performance</span>
+                </button>
+                <button type="button" class="cat-chip" data-cat="general">
+                  <i data-lucide="message-circle" class="ico"></i>
+                  <span data-i18n="cat.general">General</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="two-cols">
+              <div class="field-group">
+                <label for="cName" data-i18n="form.name">Your Name</label>
+                <input id="cName" name="name" type="text" required data-i18n-ph="ph.name" placeholder="Youssef Mahmoud">
+              </div>
+              <div class="field-group">
+                <label for="cEmail" data-i18n="form.email">Email Address</label>
+                <input id="cEmail" name="email" type="email" required data-i18n-ph="ph.email" placeholder="you@example.com">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="cSubject" data-i18n="form.subject">Subject</label>
+              <input id="cSubject" name="subject" type="text" required data-i18n-ph="ph.subject" placeholder="Short summary of your message">
+            </div>
+
+            <div class="field-group">
+              <div class="lbl-row">
+                <label for="cMessage" data-i18n="form.message">Message</label>
+                <span class="char-count num-tab" id="charCount">0 / 1500</span>
+              </div>
+              <textarea id="cMessage" name="message" rows="6" maxlength="1500" required data-i18n-ph="ph.message" placeholder="Tell us what you noticed, what worked well, or what we should improve..."></textarea>
+            </div>
+
+            <div class="form-status" id="formStatus" hidden role="status" aria-live="polite"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-send" id="sendBtn">
+                <i data-lucide="send" class="ico"></i>
+                <span id="sendBtnTxt" data-i18n="form.send">Send Message</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Info & Tips Column -->
+        <aside class="contact-side-col">
+          <div class="info-card">
+            <div class="info-ico"><i data-lucide="clipboard-check" class="ico"></i></div>
+            <h3 data-i18n="tips.title">Tips for Fast Help</h3>
+            <ul class="tips-list">
+              <li data-i18n="tips.t1">Mention the page name (e.g., Planner, Shop, Friends, Code Hub).</li>
+              <li data-i18n="tips.t2">Describe the steps that caused the issue if you are reporting a bug.</li>
+              <li data-i18n="tips.t3">Share your device or browser if it is a layout or display issue.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <div class="info-ico accent"><i data-lucide="history" class="ico"></i></div>
+            <h3 data-i18n="hist.title">Your Recent Messages</h3>
+            <p class="hist-sub" data-i18n="hist.sub">Messages sent from this browser appear here for your reference.</p>
+            <div class="sent-history" id="sentHistory">
+              <div class="hist-empty" data-i18n="hist.empty">No messages sent yet.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/contact.js" defer></script>
+</body>
+</html>

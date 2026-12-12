@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Notes & Journal | {{BRAND}}</title>
+  <link rel="icon" href="../logo/logo.jpg">
+  <script src="../js/brand.js" defer></script>
+  <script src="../js/prefs.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem('lang');
+        if (l === 'ar' || l === 'en') {
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- Bilingual Handwriting, Editorial & Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/notes.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.6-1.8"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-7 7"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="15" height="12" rx="2"/><polygon points="23 8 17 12 23 16 23 8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+</svg>
+
+<div class="db-frame">
+  <header class="db-nav" id="dbNav">
+    <button class="burger" id="burger" type="button" aria-label="Menu">
+      <svg class="ico"><use href="#i-menu"/></svg>
+    </button>
+
+    <div class="nav-brand-zone">
+      <a class="logo" id="sideLogo" href="dashboard.html">
+        <img data-brand-logo="icon" src="../logo/logo2.jpg" alt="KHATAT">
+        <span id="brandName" data-brand-name>KHATAT</span>
+      </a>
+    </div>
+
+    <span class="fl"></span>
+
+    <span class="badge b-g" id="notesSyncStatus" data-i18n="sync.ready">Saved</span>
+
+    <button class="lang" id="langBtn" type="button">
+      <svg class="ico"><use href="#i-globe"/></svg>
+      <span id="langLbl">العربية</span>
+    </button>
+
+    <a class="me" href="profile.html">
+      <i id="navAvatar">S</i>
+      <div class="me-tx">
+        <strong id="navName">Student</strong>
+        <small data-i18n="nav.profile">Profile</small>
+      </div>
+    </a>
+  </header>
+
+  <div class="db-shell">
+    <aside class="db-side" id="side" aria-label="Main navigation">
+      <span class="grp" data-i18n="nav.main">Main Menu</span>
+      <a class="n" href="dashboard.html" data-label="Dashboard">
+        <span class="n-ic"><svg class="ico"><use href="#i-home"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.dashboard">Dashboard</span></span>
+      </a>
+      <a class="n on" href="notes.html" data-label="Notes" aria-current="page">
+        <span class="n-ic"><svg class="ico"><use href="#i-note"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.notes">Notes</span></span>
+      </a>
+      <a class="n" href="code-hub.html" data-label="Coding Space">
+        <span class="n-ic"><svg class="ico"><use href="#i-code"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.code">Coding Space</span></span>
+      </a>
+      <a class="n" href="profile.html" data-label="Profile">
+        <span class="n-ic"><svg class="ico"><use href="#i-user"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.profile">Profile</span></span>
+      </a>
+
+      <span class="grp" data-i18n="nav.community">Community</span>
+      <a class="n" href="friends.html" data-label="Friends">
+        <span class="n-ic"><svg class="ico"><use href="#i-users"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.friends">Friends</span></span>
+      </a>
+      <a class="n" href="leaderboards.html" data-label="Leaderboards">
+        <span class="n-ic"><svg class="ico"><use href="#i-award"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.leaderboards">Leaderboards</span></span>
+      </a>
+      <a class="n" href="shop.html" data-label="Shop">
+        <span class="n-ic"><svg class="ico"><use href="#i-shop"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.shop">Shop</span></span>
+      </a>
+
+      <span class="sp-flex"></span>
+
+      <button class="n collapse-btn" id="sideCollapseBtn" type="button" data-label="Collapse">
+        <span class="n-ic"><svg class="ico"><use href="#i-chev-left"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.collapse">Collapse</span></span>
+      </button>
+
+      <div class="side-dock-footer">
+        <a class="n dock-item" href="settings.html" data-label="Settings">
+          <span class="n-ic"><svg class="ico"><use href="#i-cog"/></svg></span>
+          <span class="n-lbl"><span data-i18n="nav.settings">Settings</span></span>
+        </a>
+        <button class="n dock-item logout-btn" id="logoutBtn" type="button" data-label="Sign out">
+          <span class="n-ic"><svg class="ico"><use href="#i-logout"/></svg></span>
+          <span class="n-lbl"><span data-i18n="nav.logout">Sign out</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="db-main notes-main" id="main">
+      <div class="notes-workspace">
+        <!-- Left Sidebar: Entries List -->
+        <section class="card notes-list-pane" id="notesListPane">
+          <div class="notes-list-head">
+            <div>
+              <h1 data-i18n="notes.title">My Journal</h1>
+              <small id="notesCount" class="num-tab">0 entries</small>
+            </div>
+            <button type="button" class="btn btn-p btn-sm" id="newNoteBtn">
+              <svg class="ico"><use href="#i-plus"/></svg>
+              <span data-i18n="notes.new">New Entry</span>
+            </button>
+          </div>
+
+          <div class="notes-search">
+            <svg class="ico"><use href="#i-search"/></svg>
+            <input type="search" id="notesSearch" data-i18n-ph="notes.searchPh" placeholder="Search your journal…">
+          </div>
+
+          <div class="notes-entries" id="notesEntries"></div>
+        </section>
+
+        <!-- Right Canvas: Calm Writing Space -->
+        <section class="card notes-editor-pane paper-plain" id="editorPane">
+          <!-- Top Formatting & Comfort Toolbar -->
+          <div class="notes-toolbar">
+            <button type="button" class="nt-back" id="backToListBtn" aria-label="Back">
+              <svg class="ico"><use href="#i-chev-left"/></svg>
+            </button>
+            <div class="nt-group">
+              <label class="nt-label" for="fontSelect" data-i18n="tb.font">Font</label>
+              <select id="fontSelect" class="nt-select" aria-label="Writing font">
+                <option value="default" data-i18n="font.default">Calm Serif (Default)</option>
+                <option value="handwriting" data-i18n="font.handwriting">Handwriting (AR/EN)</option>
+                <option value="classic" data-i18n="font.classic">Classic Editorial</option>
+                <option value="modern" data-i18n="font.modern">Modern Clean</option>
+              </select>
+
+              <select id="sizeSelect" class="nt-select nt-size" aria-label="Font size">
+                <option value="sm" data-i18n="sz.sm">S</option>
+                <option value="md" selected data-i18n="sz.md">M</option>
+                <option value="lg" data-i18n="sz.lg">L</option>
+              </select>
+            </div>
+
+            <div class="nt-group">
+              <span class="nt-label" data-i18n="tb.paper">Paper</span>
+              <div class="paper-swatches" id="paperSwatches" role="group" aria-label="Paper background">
+                <button type="button" class="pw-btn on" data-paper="paper-plain" title="Pure White" style="background:#FFFFFF"></button>
+                <button type="button" class="pw-btn" data-paper="paper-warm" title="Warm Cream" style="background:#FBF6EA"></button>
+                <button type="button" class="pw-btn" data-paper="paper-lined" title="Lined Notebook" style="background:repeating-linear-gradient(#fff 0 6px,#DDE3F5 7px)"></button>
+                <button type="button" class="pw-btn" data-paper="paper-dots" title="Dot Journal" style="background:radial-gradient(#B5BCE0 1.2px,#FFFFFF 1.2px);background-size:6px 6px"></button>
+                <button type="button" class="pw-btn" data-paper="paper-lavender" title="Soft Lavender" style="background:#F2F3FF"></button>
+                <button type="button" class="pw-btn" data-paper="paper-night" title="Midnight Calm" style="background:#171A2E"></button>
+              </div>
+            </div>
+
+            <div class="nt-group nt-actions">
+              <button type="button" class="btn btn-p btn-sm nt-save" id="saveNoteBtn">
+                <svg class="ico"><use href="#i-check"/></svg>
+                <span data-i18n="tb.save">Save</span>
+              </button>
+              <label class="btn btn-sm" for="mediaUploadInput" style="cursor:pointer">
+                <svg class="ico"><use href="#i-image"/></svg>
+                <span data-i18n="tb.media">Photo / Video</span>
+              </label>
+              <input type="file" id="mediaUploadInput" accept="image/*,video/*" multiple hidden>
+
+              <button type="button" class="btn btn-sm" id="lockToggleBtn">
+                <svg class="ico"><use href="#i-lock"/></svg>
+                <span data-i18n="tb.lock">Lock</span>
+              </button>
+
+              <button type="button" class="btn btn-sm btn-danger" id="deleteNoteBtn" aria-label="Delete note">
+                <svg class="ico"><use href="#i-trash"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Writing Canvas -->
+          <div class="notes-canvas" id="notesCanvas">
+            <div class="note-meta-bar">
+              <input type="date" id="noteDateInput" class="note-date-input">
+              <span class="note-word-count num-tab" id="wordCount">0 words</span>
+            </div>
+
+            <input type="text" id="noteTitleInput" class="note-title-input" data-i18n-ph="notes.titlePh" placeholder="Give today's entry a title…">
+
+            <textarea id="noteBodyInput" class="note-body-input" data-i18n-ph="notes.bodyPh" placeholder="Write freely about your day, thoughts, wins, or anything on your mind…"></textarea>
+
+            <!-- Media Gallery -->
+            <div class="note-media-grid" id="noteMediaGrid"></div>
+          </div>
+
+          <!-- Lock Overlay (shown when selected note is locked) -->
+          <div class="note-lock-overlay" id="lockOverlay" hidden>
+            <div class="lock-card">
+              <div class="lock-ic"><svg class="ico"><use href="#i-lock"/></svg></div>
+              <h2 data-i18n="lock.title">This entry is locked</h2>
+              <p data-i18n="lock.sub">Enter your password to read or edit this note.</p>
+              <form id="unlockForm" class="lock-form">
+                <input type="password" id="unlockPassInput" data-i18n-ph="lock.ph" placeholder="Enter password" required>
+                <button type="submit" class="btn btn-p" data-i18n="lock.btn">Unlock</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Set Password Modal -->
+<div class="db-modal-back" id="lockModalBack" role="dialog" aria-modal="true">
+  <div class="db-modal">
+    <h3>
+      <span id="lockModalTitle" data-i18n="lock.setTitle">Lock Entry with Password</span>
+      <button type="button" class="btn btn-sm btn-ghost" id="closeLockModal" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+    </h3>
+    <form id="setLockForm" class="prof-form">
+      <div class="f-grp">
+        <label for="newLockPass" data-i18n="lock.newPass">Password</label>
+        <input type="password" id="newLockPass" minlength="3" required>
+      </div>
+      <div class="f-grp">
+        <label for="confirmLockPass" data-i18n="lock.confirmPass">Confirm Password</label>
+        <input type="password" id="confirmLockPass" minlength="3" required>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+        <button type="button" class="btn" id="cancelLockModal" data-i18n="act.cancel">Cancel</button>
+        <button type="submit" class="btn btn-p" data-i18n="lock.save">Lock Entry</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="db-toast" id="toast" role="status" aria-live="polite">
+  <span class="t-ic"><svg class="ico"><use href="#i-zap"/></svg></span>
+  <span id="toastMsg"></span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/notes.js" defer></script>
+</body>
+</html>

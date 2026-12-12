@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="../js/prefs.js"></script>
+<title>Friends | {{BRAND}}</title>
+<script src="../js/brand.js" defer></script>
+<script src="../js/shop-cosmetics.js" defer></script>
+<script src="../js/auth-guard.js"></script>
+<script>
+(function(){
+  var r = document.documentElement;
+  r.classList.add('js');
+  try {
+    var th = localStorage.getItem('theme') || localStorage.getItem('db_theme') || localStorage.getItem('brand-dashboard-theme') || 'light';
+    r.setAttribute('data-theme', th);
+    var lg = localStorage.getItem('lang') || localStorage.getItem('brand-lang');
+    if (lg === 'ar' || lg === 'en') { r.lang = lg; r.dir = lg === 'ar' ? 'rtl' : 'ltr'; }
+    if (localStorage.getItem('khatat_density') === 'compact') r.setAttribute('data-density', 'compact');
+    if (localStorage.getItem('khatat_motion') === 'reduce') r.setAttribute('data-motion', 'reduce');
+    if (localStorage.getItem('brand_sidebar_collapsed') === '1' || localStorage.getItem('brand_side_collapsed') === '1') {
+      r.classList.add('side-collapsed');
+    }
+    var uid = localStorage.getItem('brand_last_uid') || '';
+    var raw = uid ? localStorage.getItem('brand_shop_state_v1_' + uid) : null;
+    if (!raw) {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('brand_shop_state_v1_') === 0) { raw = localStorage.getItem(k); break; }
+      }
+    }
+    if (raw) {
+      var st = JSON.parse(raw);
+      if (st && st.equipped && st.equipped.theme) {
+        r.setAttribute('data-shop-theme', st.equipped.theme);
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+<meta name="theme-color" content="#2D4BFF">
+<link rel="icon" href="../logo/logo.png" type="image/png">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/friends.css">
+<!-- Professional Lucide Icons from CDN -->
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+
+<div class="sp" id="sp" aria-hidden="true"></div>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<div class="db-frame">
+  <!-- Frosted Command Topbar -->
+  <header class="db-nav" id="dbNav" aria-label="Workspace controls">
+    <button class="burger" id="burger" type="button" data-i18n-aria="a.menu" aria-label="Open menu" aria-controls="side" aria-expanded="false">
+      <i data-lucide="menu" class="ico"></i>
+    </button>
+
+    <div class="nav-brand-zone">
+      <a class="logo" id="sideLogo" href="dashboard.html">
+        <img data-brand-logo="icon" src="../logo/logo2.png" onerror="this.src='../logo/logo.png'" alt="KHATAT">
+        <span id="brandName" data-brand-name>KHATAT</span>
+      </a>
+    </div>
+
+    <div class="db-search" id="searchBox">
+      <input type="search" id="friendSearchTop" data-i18n-ph="fr.searchPh" placeholder="Search students by name or ID…" aria-label="Search students" autocomplete="off">
+      <button type="button" class="q-clear" id="qClear" aria-label="Clear" hidden><i data-lucide="x" class="ico"></i></button>
+      <button type="button" class="db-search-btn" id="searchIco" aria-label="Search">
+        <i data-lucide="search" class="ico"></i>
+      </button>
+    </div>
+
+    <span class="fl"></span>
+
+    <a class="coins-pill" href="shop.html" title="Go to Shop">
+      <i data-lucide="coins" class="ico"></i>
+      <strong id="coinsVal" class="num-tab">0</strong>
+      <span data-i18n="coins">Coins</span>
+    </a>
+
+    <button class="db-ib-dark" id="notifBtn" type="button" data-i18n-aria="a.notif" aria-label="Notifications">
+      <i data-lucide="bell" class="ico"></i>
+      <b id="notifCount">0</b>
+    </button>
+
+    <a class="me" id="mePill" href="profile.html">
+      <i id="userAvatar">S</i>
+      <div class="me-tx">
+        <strong id="userDisplayName">Student</strong>
+        <small id="userSubLine" data-i18n="me">Student</small>
+      </div>
+    </a>
+
+    <!-- Notifications Popover -->
+    <div class="db-pop" id="notifPop" role="dialog" aria-label="Notifications">
+      <h3><span data-i18n="a.notif">Notifications</span><button class="btn btn-sm btn-ghost" id="closeNotif" aria-label="Close"><i data-lucide="x" class="ico"></i></button></h3>
+      <div id="notifList"></div>
+    </div>
+  </header>
+
+  <div class="db-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="db-side-backdrop" id="sideBackdrop" aria-hidden="true"></div>
+
+    <!-- Floating Translucent Dock Sidebar -->
+    <aside class="db-side" id="side" aria-label="Main navigation">
+      <span class="grp" data-i18n="nav.command">Main Menu</span>
+      <div class="side-group-box">
+        <a class="n" href="dashboard.html#overview" data-label="Dashboard">
+          <span class="n-ic"><i data-lucide="layout-dashboard" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.dashboard">Dashboard</span></span>
+        </a>
+        <a class="n" href="dashboard.html#planner" data-label="Smart Planner">
+          <span class="n-ic"><i data-lucide="calendar-days" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.planner">Smart Planner</span></span>
+        </a>
+        <a class="n" href="dashboard.html#goals" data-label="SMART Goals">
+          <span class="n-ic"><i data-lucide="target" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.goals">SMART Goals</span></span>
+        </a>
+        <a class="n" href="dashboard.html#habits" data-label="Habits">
+          <span class="n-ic"><i data-lucide="repeat" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.habits">Habits</span></span>
+        </a>
+        <a class="n" href="dashboard.html#focus" data-label="Focus Mode">
+          <span class="n-ic"><i data-lucide="timer" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.focus">Focus Mode</span></span>
+        </a>
+        <a class="n" href="dashboard.html#analytics" data-label="Analytics">
+          <span class="n-ic"><i data-lucide="bar-chart-3" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.analytics">Analytics</span></span>
+        </a>
+        <a class="n" href="dashboard.html#reviews" data-label="Reviews">
+          <span class="n-ic"><i data-lucide="book-open" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.reviews">Reviews</span></span>
+        </a>
+      </div>
+
+      <span class="grp" data-i18n="nav.workspace">Workspace</span>
+      <a class="n" href="notes.html" data-label="Notes">
+        <span class="n-ic"><i data-lucide="file-text" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.notes">Notes</span></span>
+      </a>
+      <a class="n" href="code-hub.html" data-label="Coding Space">
+        <span class="n-ic"><i data-lucide="code-2" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.code">Coding Space</span></span>
+      </a>
+
+      <span class="grp" data-i18n="nav.community">Community</span>
+      <a class="n on" href="friends.html" data-label="Friends" aria-current="page">
+        <span class="n-ic"><i data-lucide="users" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.friends">Friends</span><span class="cnt num-tab" id="navReqBadge">0</span></span>
+      </a>
+      <a class="n" href="leaderboards.html" data-label="Leaderboards">
+        <span class="n-ic"><i data-lucide="trophy" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.leaderboards">Leaderboards</span></span>
+      </a>
+      <a class="n" href="shop.html" data-label="Shop">
+        <span class="n-ic"><i data-lucide="shopping-bag" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.shop">Shop</span></span>
+      </a>
+
+      <span class="sp-flex"></span>
+
+      <!-- Level Ring Card -->
+      <div class="db-lvl">
+        <div class="db-lvl-in">
+          <div class="ring" id="lvlRing"><b id="lvlNum" class="num-tab">1</b></div>
+          <div class="db-lvl-tx">
+            <strong id="lvlTxt">Level 1</strong>
+            <small id="xpSub" class="num-tab">0 / 500 XP</small>
+          </div>
+        </div>
+      </div>
+
+      <button class="n collapse-btn" id="sideCollapseBtn" type="button" data-label="Collapse">
+        <span class="n-ic"><i data-lucide="panel-left-close" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.collapse">Collapse</span></span>
+      </button>
+
+      <div class="side-dock-footer">
+        <a class="n dock-item" href="settings.html" data-label="Settings" data-i18n-aria="nav.settings" aria-label="Settings">
+          <span class="n-ic"><i data-lucide="settings" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.settings">Settings</span></span>
+        </a>
+        <button class="n dock-item logout-btn" id="logoutBtn" type="button" data-label="Sign out" data-i18n-aria="nav.logout" aria-label="Sign out">
+          <span class="n-ic"><i data-lucide="log-out" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.logout">Sign out</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="db-main" id="main">
+      <!-- Page Title & Actions -->
+      <div class="page-title-row">
+        <h1 id="pageTitle" data-i18n="nav.friends">Friends</h1>
+        <div class="page-title-acts">
+          <button class="btn btn-sm" id="copyIdBtn" type="button" hidden>
+            <i data-lucide="copy" class="ico"></i>
+            <span id="copyIdTxt">Copy ID</span>
+          </button>
+          <button class="btn btn-sm btn-p" id="goDiscoverBtn" type="button">
+            <i data-lucide="user-plus" class="ico"></i>
+            <span data-i18n="fr.addBtn">Add Friend</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Column Bento KPI Strip -->
+      <div class="bento-kpi-strip" aria-label="Friends summary">
+        <div class="bal-card">
+          <div class="bal-icon"><i data-lucide="users" class="ico"></i></div>
+          <div class="bal-info">
+            <span data-i18n="fr.kpiFriends">My Friends</span>
+            <strong id="kpiFriends" class="num-tab">0</strong>
+            <small data-i18n="fr.kpiFriendsSub">Study circle</small>
+          </div>
+        </div>
+        <div class="bal-card">
+          <div class="bal-icon"><i data-lucide="user-plus" class="ico"></i></div>
+          <div class="bal-info">
+            <span data-i18n="fr.kpiPending">Pending Requests</span>
+            <strong id="kpiPending" class="num-tab">0</strong>
+            <small data-i18n="fr.kpiPendingSub">Incoming & sent</small>
+          </div>
+        </div>
+        <div class="bal-card">
+          <div class="bal-icon"><i data-lucide="flame" class="ico"></i></div>
+          <div class="bal-info">
+            <span data-i18n="fr.kpiStreaks">Active Streaks</span>
+            <strong id="kpiStreaks" class="num-tab">0</strong>
+            <small data-i18n="fr.kpiStreaksSub">Committed friends</small>
+          </div>
+        </div>
+        <div class="bal-card hl">
+          <div class="bal-icon"><i data-lucide="zap" class="ico"></i></div>
+          <div class="bal-info">
+            <span data-i18n="fr.kpiSquadXp">Squad XP</span>
+            <strong id="kpiSquadXp" class="num-tab">0</strong>
+            <small data-i18n="fr.kpiSquadXpSub">Combined progress</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Friends Card -->
+      <section class="card">
+        <div class="db-ch">
+          <div>
+            <h2 data-i18n="fr.hubTitle">Study Circle & Connections</h2>
+            <small data-i18n="fr.hubSub">Connect with classmates, track streaks together, and stay accountable</small>
+          </div>
+          <div class="seg" id="friendsTabs" role="tablist">
+            <button class="on" data-ftab="friends" type="button" role="tab" aria-selected="true">
+              <i data-lucide="users" class="ico"></i>
+              <span data-i18n="fr.tabFriends">Friends</span>
+              <span class="tab-cnt num-tab" id="tabCntFriends">0</span>
+            </button>
+            <button data-ftab="requests" type="button" role="tab" aria-selected="false">
+              <i data-lucide="bell" class="ico"></i>
+              <span data-i18n="fr.tabRequests">Requests</span>
+              <span class="tab-cnt num-tab" id="tabCntReqs">0</span>
+            </button>
+            <button data-ftab="discover" type="button" role="tab" aria-selected="false">
+              <i data-lucide="compass" class="ico"></i>
+              <span data-i18n="fr.tabDiscover">Find Students</span>
+            </button>
+            <button data-ftab="chat" type="button" role="tab" aria-selected="false">
+              <i data-lucide="message-circle" class="ico"></i>
+              <span data-i18n="fr.tabChat">Chat</span>
+              <span class="tab-cnt num-tab" id="tabCntChat" hidden>0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Discover Search Bar -->
+        <form class="fr-discover-bar" id="discoverForm" hidden>
+          <input type="search" id="discoverInput" data-i18n-ph="fr.discoverPh" placeholder="Search by name, major, or ID number (e.g. 1)…" autocomplete="off">
+          <button type="submit" class="btn btn-p">
+            <i data-lucide="search" class="ico"></i>
+            <span data-i18n="fr.searchBtn">Search</span>
+          </button>
+        </form>
+
+        <!-- WhatsApp-Style Premium 3-Pane Chat Workspace (Site-Theme Adaptive) -->
+        <div class="wa-shell" id="chatWorkspace" hidden>
+          <!-- Left: WhatsApp Chats List -->
+          <aside class="wa-list-pane" aria-label="Conversations">
+            <header class="wa-list-header">
+              <div class="wa-list-title">
+                <button type="button" class="wa-icon-btn wa-exit-chat" id="waExitChatBtn" title="Back to Friends" aria-label="Back to Friends">
+                  <i data-lucide="arrow-left" class="ico"></i>
+                </button>
+                <strong data-i18n="chat.all">Chats</strong>
+              </div>
+              <div class="wa-list-actions">
+                <button type="button" class="wa-icon-btn" id="chatNewBtn" title="New message" aria-label="New message">
+                  <i data-lucide="square-pen" class="ico"></i>
+                </button>
+              </div>
+            </header>
+
+            <div class="wa-search-wrap">
+              <div class="wa-search-box">
+                <i data-lucide="search" class="ico"></i>
+                <input type="search" id="chatFilterInput" data-i18n-ph="chat.searchPh" placeholder="Search or start new chat…" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="wa-filter-pills" role="tablist" aria-label="Chat filters">
+              <button type="button" class="wa-pill on" data-ctab="all" aria-selected="true">
+                <span data-i18n="chat.filterAll">All</span>
+                <span class="num-tab" id="chatCountBadge">0</span>
+              </button>
+              <button type="button" class="wa-pill" data-ctab="pinned" aria-selected="false">
+                <i data-lucide="pin" class="ico"></i>
+                <span data-i18n="chat.filterPinned">Pinned</span>
+                <span class="num-tab" id="chatPinCnt">0</span>
+              </button>
+              <button type="button" class="wa-pill" data-ctab="streaks" aria-selected="false">
+                <i data-lucide="flame" class="ico"></i>
+                <span data-i18n="chat.filterStreaks">Streaks</span>
+                <span class="num-tab" id="chatStreakCnt">0</span>
+              </button>
+              <button type="button" class="wa-pill" data-ctab="verified" aria-selected="false">
+                <i data-lucide="badge-check" class="ico"></i>
+                <span data-i18n="chat.filterVerified">Verified</span>
+                <span class="num-tab" id="chatVerCnt">0</span>
+              </button>
+            </div>
+
+            <div class="wa-conv-list" id="chatConvList"></div>
+          </aside>
+
+          <!-- Center: WhatsApp Active Thread -->
+          <section class="wa-thread-pane" aria-label="Active conversation">
+            <header class="wa-thread-head" id="chatThreadHead">
+              <button type="button" class="wa-icon-btn wa-back-btn" id="chatBackBtn" aria-label="Back to chats">
+                <i data-lucide="arrow-left" class="ico"></i>
+              </button>
+              <div class="wa-peer" id="chatPeerHeader"></div>
+              <div class="wa-thread-acts">
+                <button type="button" class="wa-icon-btn" id="waThreadSearchBtn" title="Search in chat" aria-label="Search in chat">
+                  <i data-lucide="search" class="ico"></i>
+                </button>
+                <button type="button" class="wa-icon-btn" id="chatInfoToggle" title="Contact info" aria-label="Toggle friend info" aria-expanded="true">
+                  <i data-lucide="panel-right" class="ico"></i>
+                </button>
+              </div>
+            </header>
+
+            <!-- In-Thread Search Bar -->
+            <div class="wa-inchat-search" id="waInChatSearch" hidden>
+              <i data-lucide="search" class="ico"></i>
+              <input type="search" id="waInChatSearchInput" data-i18n-ph="chat.searchInChat" placeholder="Search messages in this chat…">
+              <span class="wa-search-count num-tab" id="waSearchCount"></span>
+              <button type="button" class="wa-icon-btn" id="waInChatSearchClose" aria-label="Close search"><i data-lucide="x" class="ico"></i></button>
+            </div>
+
+            <!-- Pinned Message Banner -->
+            <div class="wa-pinned-bar" id="waPinnedBar" hidden>
+              <div class="wa-pinned-left">
+                <i data-lucide="pin" class="ico"></i>
+                <span id="waPinnedText"></span>
+              </div>
+              <button type="button" class="wa-icon-btn" id="waUnpinBtn" title="Unpin"><i data-lucide="x" class="ico"></i></button>
+            </div>
+
+            <!-- Messages Wallpaper Container -->
+            <div class="wa-messages-wrap">
+              <div class="wa-messages" id="chatMessages"></div>
+              <button type="button" class="wa-scroll-bottom" id="waScrollBottomBtn" hidden aria-label="Scroll to bottom">
+                <i data-lucide="chevron-down" class="ico"></i>
+              </button>
+            </div>
+
+            <!-- WhatsApp Composer Area -->
+            <div class="wa-composer-wrap" id="chatComposerWrap">
+              <!-- Reply Preview Bar -->
+              <div class="wa-reply-bar" id="waReplyBar" hidden>
+                <div class="wa-reply-preview">
+                  <strong id="waReplyAuthor"></strong>
+                  <small id="waReplySnippet"></small>
+                </div>
+                <button type="button" class="wa-icon-btn" id="waCancelReply" aria-label="Cancel reply"><i data-lucide="x" class="ico"></i></button>
+              </div>
+
+              <!-- Quick Study Prompts -->
+              <div class="wa-quick-chips" id="chatQuickChips" hidden>
+                <button type="button" class="wa-qchip" data-quick-msg="1" data-i18n="chat.q1">Let's start a 25m focus session!</button>
+                <button type="button" class="wa-qchip" data-quick-msg="2" data-i18n="chat.q2">What are you studying today?</button>
+                <button type="button" class="wa-qchip" data-quick-msg="3" data-i18n="chat.q3">Finished today's goals!</button>
+              </div>
+
+              <!-- Emoji Popover -->
+              <div class="wa-popover wa-emoji-pop" id="waEmojiPop" hidden></div>
+
+              <!-- Study Share Menu -->
+              <div class="wa-popover wa-attach-pop" id="waAttachPop" hidden>
+                <button type="button" class="wa-attach-opt" data-share-type="pomodoro">
+                  <i data-lucide="timer" class="ico"></i>
+                  <span data-i18n="chat.shareFocus">Invite to 25m Focus Session</span>
+                </button>
+                <button type="button" class="wa-attach-opt" data-share-type="streak">
+                  <i data-lucide="flame" class="ico"></i>
+                  <span data-i18n="chat.shareStreak">Share My Streak & XP</span>
+                </button>
+                <button type="button" class="wa-attach-opt" data-share-type="code">
+                  <i data-lucide="code-2" class="ico"></i>
+                  <span data-i18n="chat.shareCode">Insert Code Snippet</span>
+                </button>
+              </div>
+
+              <form class="wa-composer" id="chatForm">
+                <button type="button" class="wa-icon-btn" id="waEmojiBtn" title="Emoji" aria-label="Emoji">
+                  <i data-lucide="smile" class="ico"></i>
+                </button>
+                <button type="button" class="wa-icon-btn" id="waAttachBtn" title="Share Study Card" aria-label="Share Study Card">
+                  <i data-lucide="paperclip" class="ico"></i>
+                </button>
+                <button type="button" class="wa-icon-btn" id="chatToggleChips" title="Quick prompts" aria-label="Quick prompts">
+                  <i data-lucide="sparkles" class="ico"></i>
+                </button>
+                <textarea id="chatInput" rows="1" maxlength="2000" data-i18n-ph="chat.inputPh" placeholder="Type a message…"></textarea>
+                <button type="submit" class="wa-send-btn" id="chatSendBtn" aria-label="Send message">
+                  <i data-lucide="send-horizontal" class="ico"></i>
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <!-- Right: WhatsApp Contact Info Drawer -->
+          <aside class="wa-info-pane" id="chatInfoPane" aria-label="Friend details"></aside>
+        </div>
+
+        <!-- Dynamic Content Container (Friends / Requests / Discover) -->
+        <div id="friendsContent">
+          <div class="db-empty" data-i18n="fr.loading">Loading your study circle…</div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="db-toast" id="toast" role="status" aria-live="polite">
+  <span class="t-ic"><i data-lucide="zap" class="ico"></i></span>
+  <span id="toastMsg"></span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/friends.js" defer></script>
+</body>
+</html>

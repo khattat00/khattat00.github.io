@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../js/prefs.js"></script>
+<title>Leaderboards | {{BRAND}}</title>
+<script src="../js/brand.js" defer></script>
+<script src="../js/shop-cosmetics.js" defer></script>
+<script src="../js/auth-guard.js"></script>
+<script>
+(function(){
+  var r = document.documentElement;
+  r.classList.add('js');
+  try {
+    var th = localStorage.getItem('theme') || localStorage.getItem('db_theme') || localStorage.getItem('brand-dashboard-theme') || 'light';
+    r.setAttribute('data-theme', th);
+    var lg = localStorage.getItem('lang') || localStorage.getItem('brand-lang');
+    if (lg === 'ar' || lg === 'en') { r.lang = lg; r.dir = lg === 'ar' ? 'rtl' : 'ltr'; }
+    if (localStorage.getItem('khatat_density') === 'compact') r.setAttribute('data-density', 'compact');
+    if (localStorage.getItem('khatat_motion') === 'reduce') r.setAttribute('data-motion', 'reduce');
+    if (localStorage.getItem('brand_sidebar_collapsed') === '1' || localStorage.getItem('brand_side_collapsed') === '1') {
+      r.classList.add('side-collapsed');
+    }
+    var uid = localStorage.getItem('brand_last_uid') || '';
+    var raw = uid ? localStorage.getItem('brand_shop_state_v1_' + uid) : null;
+    if (!raw) {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('brand_shop_state_v1_') === 0) { raw = localStorage.getItem(k); break; }
+      }
+    }
+    if (raw) {
+      var st = JSON.parse(raw);
+      if (st && st.equipped && st.equipped.theme) {
+        r.setAttribute('data-shop-theme', st.equipped.theme);
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+<meta name="theme-color" content="#2D4BFF">
+<link rel="icon" href="../logo/logo.png" type="image/png">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/leaderboards.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+
+<div class="sp" id="sp" aria-hidden="true"></div>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<div class="db-frame">
+  <!-- Frosted Command Topbar -->
+  <header class="db-nav" id="dbNav" aria-label="Workspace controls">
+    <button class="burger" id="burger" type="button" data-i18n-aria="a.menu" aria-label="Open menu">
+      <i data-lucide="menu" class="ico"></i>
+    </button>
+
+    <div class="nav-brand-zone">
+      <a class="logo" id="sideLogo" href="dashboard.html">
+        <img data-brand-logo="icon" src="../logo/logo2.png" onerror="this.src='../logo/logo.png'" alt="KHATAT">
+        <span id="brandName" data-brand-name>KHATAT</span>
+      </a>
+    </div>
+
+    <div class="db-search" id="searchBox">
+      <input type="search" id="lbSearchTop" data-i18n-ph="lb.searchPh" placeholder="Search students by name, major, or ID…" aria-label="Search students" autocomplete="off">
+      <button type="button" class="q-clear" id="qClear" aria-label="Clear" hidden><i data-lucide="x" class="ico"></i></button>
+      <kbd id="qKbd">/</kbd>
+      <button type="button" class="db-search-btn" id="searchIco" aria-label="Search">
+        <i data-lucide="search" class="ico"></i>
+      </button>
+    </div>
+
+    <span class="fl"></span>
+
+    <a class="coins-pill" href="shop.html" title="Go to Shop">
+      <i data-lucide="coins" class="ico"></i>
+      <strong id="coinsVal" class="num-tab">0</strong>
+      <span data-i18n="coins">Coins</span>
+    </a>
+
+    <button class="db-ib-dark" id="notifBtn" type="button" data-i18n-aria="a.notif" aria-label="Notifications">
+      <i data-lucide="bell" class="ico"></i>
+      <b id="notifCount">0</b>
+    </button>
+
+    <a class="me" id="mePill" href="profile.html">
+      <i id="userAvatar">S</i>
+      <div class="me-tx">
+        <strong id="userDisplayName">Student</strong>
+        <small id="userSubLine" data-i18n="me">Student</small>
+      </div>
+    </a>
+
+    <!-- Notifications Popover -->
+    <div class="db-pop" id="notifPop" role="dialog" aria-label="Notifications">
+      <h3><span data-i18n="a.notif">Notifications</span><button class="btn btn-sm btn-ghost" id="closeNotif" aria-label="Close"><i data-lucide="x" class="ico"></i></button></h3>
+      <div id="notifList"></div>
+    </div>
+  </header>
+
+  <div class="db-shell">
+    <!-- Floating Translucent Dock Sidebar -->
+    <aside class="db-side" id="side" aria-label="Main navigation">
+      <span class="grp" data-i18n="nav.command">Main Menu</span>
+      <div class="side-group-box">
+        <a class="n" href="dashboard.html#overview" data-label="Dashboard">
+          <span class="n-ic"><i data-lucide="layout-dashboard" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.dashboard">Dashboard</span></span>
+        </a>
+        <a class="n" href="dashboard.html#planner" data-label="Smart Planner">
+          <span class="n-ic"><i data-lucide="calendar-days" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.planner">Smart Planner</span></span>
+        </a>
+        <a class="n" href="dashboard.html#goals" data-label="SMART Goals">
+          <span class="n-ic"><i data-lucide="target" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.goals">SMART Goals</span></span>
+        </a>
+        <a class="n" href="dashboard.html#habits" data-label="Habits">
+          <span class="n-ic"><i data-lucide="repeat" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.habits">Habits</span></span>
+        </a>
+        <a class="n" href="dashboard.html#focus" data-label="Focus Mode">
+          <span class="n-ic"><i data-lucide="timer" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.focus">Focus Mode</span></span>
+        </a>
+        <a class="n" href="dashboard.html#analytics" data-label="Analytics">
+          <span class="n-ic"><i data-lucide="bar-chart-3" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.analytics">Analytics</span></span>
+        </a>
+        <a class="n" href="dashboard.html#reviews" data-label="Reviews">
+          <span class="n-ic"><i data-lucide="book-open" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.reviews">Reviews</span></span>
+        </a>
+      </div>
+
+      <span class="grp" data-i18n="nav.workspace">Workspace</span>
+      <a class="n" href="notes.html" data-label="Notes">
+        <span class="n-ic"><i data-lucide="file-text" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.notes">Notes</span></span>
+      </a>
+      <a class="n" href="code-hub.html" data-label="Coding Space">
+        <span class="n-ic"><i data-lucide="code-2" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.code">Coding Space</span></span>
+      </a>
+
+      <span class="grp" data-i18n="nav.community">Community</span>
+      <a class="n" href="friends.html" data-label="Friends">
+        <span class="n-ic"><i data-lucide="users" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.friends">Friends</span></span>
+      </a>
+      <a class="n on" href="leaderboards.html" data-label="Leaderboards" aria-current="page">
+        <span class="n-ic"><i data-lucide="trophy" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.leaderboards">Leaderboards</span></span>
+      </a>
+      <a class="n" href="shop.html" data-label="Shop">
+        <span class="n-ic"><i data-lucide="shopping-bag" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.shop">Shop</span></span>
+      </a>
+
+      <span class="sp-flex"></span>
+
+      <!-- Level Ring Card -->
+      <div class="db-lvl">
+        <div class="db-lvl-in">
+          <div class="ring" id="lvlRing"><b id="lvlNum" class="num-tab">1</b></div>
+          <div class="db-lvl-tx">
+            <strong id="lvlTxt">Level 1</strong>
+            <small id="xpSub" class="num-tab">0 / 500 XP</small>
+          </div>
+        </div>
+      </div>
+
+      <button class="n collapse-btn" id="sideCollapseBtn" type="button" data-label="Collapse">
+        <span class="n-ic"><i data-lucide="panel-left-close" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.collapse">Collapse</span></span>
+      </button>
+
+      <div class="side-dock-footer">
+        <a class="n dock-item" href="settings.html" data-label="Settings" data-i18n-aria="nav.settings" aria-label="Settings">
+          <span class="n-ic"><i data-lucide="settings" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.settings">Settings</span></span>
+        </a>
+        <button class="n dock-item logout-btn" id="logoutBtn" type="button" data-label="Sign out" data-i18n-aria="nav.logout" aria-label="Sign out">
+          <span class="n-ic"><i data-lucide="log-out" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.logout">Sign out</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="db-main" id="main">
+      <!-- Page Title & Actions -->
+      <div class="page-title-row">
+        <h1 id="pageTitle" data-i18n="nav.leaderboards">Leaderboards</h1>
+        <div class="page-title-acts">
+          <button class="btn btn-sm" id="refreshLbBtn" type="button">
+            <i data-lucide="refresh-cw" class="ico"></i>
+            <span data-i18n="lb.refresh">Refresh</span>
+          </button>
+          <a class="btn btn-sm btn-p" href="friends.html">
+            <i data-lucide="users" class="ico"></i>
+            <span data-i18n="lb.friendsLink">Study Circle</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4-Column Bento KPI Strip -->
+      <div class="bento-kpi-strip" aria-label="Leaderboard summary">
+        <div class="bal-card">
+          <div class="bal-icon"><i data-lucide="trophy" class="ico"></i></div>
+          <div class="bal-info">
+            <span data-i18n="lb.kpiRank">My Global Rank</span>
+            <strong id="kpiMyRank" class="num-tab">#—</strong>
+            <small id="kpiMyRankSub">—</small>
+          </div>
+        </div>
+        <div class="bal-card">
+          <div class="bal-icon"><i data-lucide="zap" class="ico"></i></div>
+          <div class="bal-info">
+            <span data-i18n="lb.kpiXp">Total XP</span>
+            <strong id="kpiMyXp" class="num-tab">0</strong>
+            <small id="kpiMyLvlSub">—</small>
+          </div>
+        </div>
+        <div class="bal-card">
+          <div class="bal-icon"><i data-lucide="flame" class="ico"></i></div>
+          <div class="bal-info">
+            <span data-i18n="lb.kpiStreak">Current Streak</span>
+            <strong id="kpiMyStreak" class="num-tab">0d</strong>
+            <small data-i18n="lb.kpiStreakSub">Daily consistency</small>
+          </div>
+        </div>
+        <div class="bal-card hl">
+          <div class="bal-icon"><i data-lucide="trending-up" class="ico"></i></div>
+          <div class="bal-info">
+            <span data-i18n="lb.kpiGap">Next Milestone</span>
+            <strong id="kpiNextGap" class="num-tab">—</strong>
+            <small id="kpiNextGapSub">—</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top 3 Podium Showcase -->
+      <section class="lb-podium-wrap" id="podiumSection" aria-label="Top 3 students" hidden>
+        <div class="lb-podium" id="lbPodium"></div>
+      </section>
+
+      <!-- Main Leaderboard Card -->
+      <section class="card">
+        <div class="db-ch">
+          <div>
+            <h2 data-i18n="lb.hubTitle">Student Rankings</h2>
+            <small data-i18n="lb.hubSub">Live rankings synced with Supabase across XP, streaks, levels, and coins</small>
+          </div>
+          <div class="seg" id="scopeTabs" role="tablist">
+            <button class="on" data-scope="global" type="button" role="tab" aria-selected="true">
+              <i data-lucide="globe" class="ico"></i>
+              <span data-i18n="lb.scopeGlobal">Global</span>
+            </button>
+            <button data-scope="friends" type="button" role="tab" aria-selected="false">
+              <i data-lucide="users" class="ico"></i>
+              <span data-i18n="lb.scopeFriends">Friends</span>
+              <span class="tab-cnt num-tab" id="tabCntFriends">0</span>
+            </button>
+            <button data-scope="college" type="button" role="tab" aria-selected="false">
+              <i data-lucide="graduation-cap" class="ico"></i>
+              <span data-i18n="lb.scopeCollege">My College</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Toolbar: Metric Tabs + College Filter + Jump to Me -->
+        <div class="lb-toolbar">
+          <div class="lb-metrics" id="metricTabs" role="tablist" aria-label="Ranking metric">
+            <button class="lb-mpill on" data-metric="xp" type="button" role="tab" aria-selected="true">
+              <i data-lucide="zap" class="ico"></i>
+              <span data-i18n="lb.metricXp">XP Points</span>
+            </button>
+            <button class="lb-mpill" data-metric="streak" type="button" role="tab" aria-selected="false">
+              <i data-lucide="flame" class="ico"></i>
+              <span data-i18n="lb.metricStreak">Streak</span>
+            </button>
+            <button class="lb-mpill" data-metric="level" type="button" role="tab" aria-selected="false">
+              <i data-lucide="award" class="ico"></i>
+              <span data-i18n="lb.metricLevel">Level</span>
+            </button>
+            <button class="lb-mpill" data-metric="coins" type="button" role="tab" aria-selected="false">
+              <i data-lucide="coins" class="ico"></i>
+              <span data-i18n="lb.metricCoins">Coins</span>
+            </button>
+          </div>
+
+          <div class="lb-toolbar-right">
+            <select id="collegeFilter" class="lb-select" aria-label="Filter by college">
+              <option value="" data-i18n="lb.allColleges">All Colleges</option>
+            </select>
+            <button class="btn btn-sm" id="jumpToMeBtn" type="button" hidden>
+              <i data-lucide="crosshair" class="ico"></i>
+              <span data-i18n="lb.jumpMe">My Rank</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sticky/Highlighted Current User Rank Banner -->
+        <div class="lb-my-banner" id="myRankBanner" hidden></div>
+
+        <!-- Rankings List -->
+        <div class="lb-list" id="lbList">
+          <div class="db-empty" data-i18n="lb.loading">Loading live rankings…</div>
+        </div>
+
+        <!-- Load More -->
+        <div class="lb-more-wrap" id="lbMoreWrap" hidden>
+          <button class="btn btn-sm" id="lbMoreBtn" type="button">
+            <i data-lucide="chevrons-down" class="ico"></i>
+            <span data-i18n="lb.loadMore">Show More</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="db-toast" id="toast" role="status" aria-live="polite">
+  <span class="t-ic"><i data-lucide="zap" class="ico"></i></span>
+  <span id="toastMsg"></span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/leaderboards.js" defer></script>
+</body>
+</html>

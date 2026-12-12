@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Settings | {{BRAND}}</title>
+  <link rel="icon" href="../logo/logo.jpg">
+  <script src="../js/brand.js" defer></script>
+  <script src="../js/prefs.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem('lang');
+        if (l === 'ar' || l === 'en') {
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+        }
+        var th = localStorage.getItem('theme') || localStorage.getItem('db_theme');
+        if (th === 'dark' || th === 'light' || th === 'auto') {
+          document.documentElement.setAttribute('data-theme', th);
+        }
+        var den = localStorage.getItem('khatat_density');
+        if (den === 'compact') document.documentElement.setAttribute('data-density', 'compact');
+        var mot = localStorage.getItem('khatat_motion');
+        if (mot === 'reduce') document.documentElement.setAttribute('data-motion', 'reduce');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/settings.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+</svg>
+
+<div class="db-frame">
+  <header class="db-nav" id="dbNav">
+    <button class="burger" id="burger" type="button" aria-label="Menu">
+      <svg class="ico"><use href="#i-menu"/></svg>
+    </button>
+
+    <div class="nav-brand-zone">
+      <a class="logo" id="sideLogo" href="dashboard.html">
+        <img data-brand-logo="icon" src="../logo/logo2.jpg" alt="KHATAT">
+        <span id="brandName" data-brand-name>KHATAT</span>
+      </a>
+    </div>
+
+    <span class="fl"></span>
+
+    <span class="badge b-g" id="syncBadge" data-i18n="sync.ready">Supabase Synced</span>
+
+    <button class="lang" id="langBtn" type="button">
+      <svg class="ico"><use href="#i-globe"/></svg>
+      <span id="langLbl">العربية</span>
+    </button>
+
+    <a class="me" href="profile.html">
+      <i id="navAvatar">S</i>
+      <div class="me-tx">
+        <strong id="navName">Student</strong>
+        <small data-i18n="nav.profile">Profile</small>
+      </div>
+    </a>
+  </header>
+
+  <div class="db-shell">
+    <aside class="db-side" id="side" aria-label="Main navigation">
+      <span class="grp" data-i18n="nav.main">Main Menu</span>
+      <a class="n" href="dashboard.html" data-label="Dashboard">
+        <span class="n-ic"><svg class="ico"><use href="#i-home"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.dashboard">Dashboard</span></span>
+      </a>
+      <a class="n" href="notes.html" data-label="Notes">
+        <span class="n-ic"><svg class="ico"><use href="#i-note"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.notes">Notes</span></span>
+      </a>
+      <a class="n" href="code-hub.html" data-label="Coding Space">
+        <span class="n-ic"><svg class="ico"><use href="#i-code"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.code">Coding Space</span></span>
+      </a>
+      <a class="n" href="profile.html" data-label="Profile">
+        <span class="n-ic"><svg class="ico"><use href="#i-user"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.profile">Profile</span></span>
+      </a>
+
+      <span class="grp" data-i18n="nav.community">Community</span>
+      <a class="n" href="friends.html" data-label="Friends">
+        <span class="n-ic"><svg class="ico"><use href="#i-users"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.friends">Friends</span></span>
+      </a>
+      <a class="n" href="leaderboards.html" data-label="Leaderboards">
+        <span class="n-ic"><svg class="ico"><use href="#i-award"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.leaderboards">Leaderboards</span></span>
+      </a>
+      <a class="n" href="shop.html" data-label="Shop">
+        <span class="n-ic"><svg class="ico"><use href="#i-shop"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.shop">Shop</span></span>
+      </a>
+
+      <span class="sp-flex"></span>
+
+      <button class="n collapse-btn" id="sideCollapseBtn" type="button" data-label="Collapse">
+        <span class="n-ic"><svg class="ico"><use href="#i-chev-left"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.collapse">Collapse</span></span>
+      </button>
+
+      <div class="side-dock-footer">
+        <a class="n on dock-item" href="settings.html" data-label="Settings" aria-current="page">
+          <span class="n-ic"><svg class="ico"><use href="#i-cog"/></svg></span>
+          <span class="n-lbl"><span data-i18n="nav.settings">Settings</span></span>
+        </a>
+        <button class="n dock-item logout-btn" id="logoutBtn" type="button" data-label="Sign out">
+          <span class="n-ic"><svg class="ico"><use href="#i-logout"/></svg></span>
+          <span class="n-lbl"><span data-i18n="nav.logout">Sign out</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="db-main" id="main">
+      <div class="page-title-row">
+        <div>
+          <h1 data-i18n="set.title">Settings</h1>
+          <p class="set-sub" data-i18n="set.sub">Customize your workspace, study planner, security, and data backups.</p>
+        </div>
+        <button type="button" class="btn btn-p btn-sm" id="saveAllBtn">
+          <svg class="ico"><use href="#i-check"/></svg>
+          <span data-i18n="set.saveAll">Save Preferences</span>
+        </button>
+      </div>
+
+      <div class="set-grid">
+        <!-- 1. Appearance & Interface -->
+        <section class="card set-card">
+          <div class="set-head">
+            <div class="set-ic"><svg class="ico"><use href="#i-sun"/></svg></div>
+            <div>
+              <h2 data-i18n="app.title">Appearance & Language</h2>
+              <small data-i18n="app.sub">Control theme, layout density, and motion</small>
+            </div>
+          </div>
+
+          <div class="set-row">
+            <div>
+              <strong data-i18n="app.theme">Theme Mode</strong>
+              <small data-i18n="app.themeSub">Switch between Light, Dark, or System</small>
+            </div>
+            <div class="seg" id="themeSeg">
+              <button type="button" data-th="light" data-i18n="th.light">Light</button>
+              <button type="button" data-th="dark" data-i18n="th.dark">Dark</button>
+              <button type="button" data-th="auto" data-i18n="th.auto">Auto</button>
+            </div>
+          </div>
+
+          <div class="set-row">
+            <div>
+              <strong data-i18n="app.lang">Interface Language</strong>
+              <small data-i18n="app.langSub">Applies across all pages immediately</small>
+            </div>
+            <select id="setLang" class="set-select">
+              <option value="en">English (LTR)</option>
+              <option value="ar">العربية (RTL)</option>
+            </select>
+          </div>
+
+          <div class="set-row">
+            <div>
+              <strong data-i18n="app.density">Layout Density</strong>
+              <small data-i18n="app.densitySub">Compact spacing fits more tasks on screen</small>
+            </div>
+            <select id="setDensity" class="set-select">
+              <option value="normal" data-i18n="den.normal">Comfortable</option>
+              <option value="compact" data-i18n="den.compact">Compact</option>
+            </select>
+          </div>
+
+          <label class="set-row set-toggle">
+            <div>
+              <strong data-i18n="app.motion">Reduce Animations</strong>
+              <small data-i18n="app.motionSub">Faster transitions and less visual motion</small>
+            </div>
+            <input type="checkbox" id="setReduceMotion">
+          </label>
+        </section>
+
+        <!-- 2. Study & Smart Planner Defaults -->
+        <section class="card set-card">
+          <div class="set-head">
+            <div class="set-ic"><svg class="ico"><use href="#i-clock"/></svg></div>
+            <div>
+              <h2 data-i18n="study.title">Study & Smart Planner</h2>
+              <small data-i18n="study.sub">Default goals and Operations Research scheduler rules</small>
+            </div>
+          </div>
+
+          <div class="f-grid">
+            <div class="f-grp">
+              <label for="setWeeklyGoal" data-i18n="study.weekly">Weekly Study Goal (Hours)</label>
+              <input type="number" id="setWeeklyGoal" min="1" max="100" value="20">
+            </div>
+            <div class="f-grp">
+              <label for="setDailyHours" data-i18n="study.daily">Daily Available Hours</label>
+              <input type="number" id="setDailyHours" min="1" max="16" step="0.5" value="4">
+            </div>
+            <div class="f-grp">
+              <label for="setDayStart" data-i18n="study.start">Preferred Study Start Time</label>
+              <input type="time" id="setDayStart" value="09:00">
+            </div>
+            <div class="f-grp">
+              <label for="setOrStrat" data-i18n="study.strat">Default Smart Planner Mode</label>
+              <select id="setOrStrat">
+                <option value="balanced" data-i18n="or.balanced">Balanced Load & Difficulty</option>
+                <option value="deadline" data-i18n="or.deadline">Earliest Deadline First</option>
+                <option value="hardest_first" data-i18n="or.hard">Hardest Tasks First</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="set-row set-toggle">
+            <div>
+              <strong data-i18n="study.notif">Browser Study Reminders</strong>
+              <small data-i18n="study.notifSub">Notify when a focus timer finishes</small>
+            </div>
+            <input type="checkbox" id="setNotif">
+          </label>
+        </section>
+
+        <!-- 3. Account & Security -->
+        <section class="card set-card">
+          <div class="set-head">
+            <div class="set-ic"><svg class="ico"><use href="#i-lock"/></svg></div>
+            <div>
+              <h2 data-i18n="sec.title">Account & Security</h2>
+              <small data-i18n="sec.sub">Manage your password and active session</small>
+            </div>
+          </div>
+
+          <div class="set-account-box">
+            <div>
+              <small data-i18n="sec.email">Signed in as</small>
+              <strong id="accEmail" dir="ltr">—</strong>
+            </div>
+            <a href="profile.html" class="btn btn-sm" data-i18n="sec.editProf">Edit Profile Info</a>
+          </div>
+
+          <form id="passwordForm" class="set-pass-form">
+            <div class="f-grid">
+              <div class="f-grp">
+                <label for="newPass" data-i18n="sec.newPass">New Password</label>
+                <input type="password" id="newPass" minlength="8" placeholder="••••••••" required>
+              </div>
+              <div class="f-grp">
+                <label for="confirmPass" data-i18n="sec.confirmPass">Confirm Password</label>
+                <input type="password" id="confirmPass" minlength="8" placeholder="••••••••" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-sm" id="updatePassBtn" data-i18n="sec.updatePass">Update Password</button>
+          </form>
+        </section>
+
+        <!-- 4. Data Backup & Danger Zone -->
+        <section class="card set-card">
+          <div class="set-head">
+            <div class="set-ic"><svg class="ico"><use href="#i-download"/></svg></div>
+            <div>
+              <h2 data-i18n="data.title">Data & Backup</h2>
+              <small data-i18n="data.sub">Export, restore, or reset your study workspace</small>
+            </div>
+          </div>
+
+          <div class="set-data-acts">
+            <button type="button" class="btn btn-sm" id="exportDataBtn">
+              <svg class="ico"><use href="#i-download"/></svg>
+              <span data-i18n="data.export">Export Backup (.json)</span>
+            </button>
+
+            <label class="btn btn-sm" for="importDataInput" style="cursor:pointer">
+              <svg class="ico"><use href="#i-upload"/></svg>
+              <span data-i18n="data.import">Restore Backup</span>
+            </label>
+            <input type="file" id="importDataInput" accept="application/json" hidden>
+          </div>
+
+          <div class="danger-zone">
+            <div>
+              <strong data-i18n="data.resetTitle">Reset Study Data</strong>
+              <small data-i18n="data.resetSub">Clears all tasks, goals, habits, and focus logs. Your account stays safe.</small>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" id="resetDataBtn" data-i18n="data.resetBtn">Reset Data</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="db-toast" id="toast" role="status" aria-live="polite">
+  <span class="t-ic"><svg class="ico"><use href="#i-zap"/></svg></span>
+  <span id="toastMsg"></span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/settings.js" defer></script>
+</body>
+</html>

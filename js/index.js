@@ -1,0 +1,794 @@
+(function () {
+  "use strict";
+
+  function refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons();
+    }
+  }
+  refreshIcons();
+
+  const QUOTES = [
+    {
+      en: {
+        text: "Having my daily study plan, C++ lab notes, and weekly streak in one calm workspace keeps me consistent even during finals.",
+        name: "Youssef M.",
+        role: "Computer Science Student"
+      },
+      ar: {
+        text: "وجود خطة المذاكرة اليومية وملاحظات معمل البرمجة وأيام الالتزام المتتالية في مكان واحد ساعدني أحافظ على انتظامي حتى وقت الامتحانات.",
+        name: "يوسف م.",
+        role: "طالب علوم حاسب"
+      }
+    },
+    {
+      en: {
+        text: "Breaking semester targets into daily tasks and earning XP with friends makes studying feel structured instead of overwhelming.",
+        name: "Salma A.",
+        role: "Software Engineering Student"
+      },
+      ar: {
+        text: "تقسيم أهداف الترم إلى مهام يومية مع نقاط الخبرة ولوحة الأصدقاء جعل المذاكرة منظمة وأسهل بكثير.",
+        name: "سلمى أ.",
+        role: "طالبة هندسة برمجيات"
+      }
+    },
+    {
+      en: {
+        text: "No extra setup needed — I open the browser, check today's schedule, and jump straight into coding practice.",
+        name: "Omar K.",
+        role: "Information Systems Student"
+      },
+      ar: {
+        text: "لا أحتاج لأي برامج إضافية؛ أفتح المتصفح وأتابع جدول اليوم وأبدأ التدريب البرمجي فورًا.",
+        name: "عمر ك.",
+        role: "طالب نظم معلومات"
+      }
+    }
+  ];
+
+  const IDE_FILES = {
+    cpp: {
+      code:
+        '<span class="ln">1</span><span class="kw">#include</span> &lt;iostream&gt;\n' +
+        '<span class="ln">2</span><span class="kw">using namespace</span> std;\n' +
+        '<span class="ln">3</span>\n' +
+        '<span class="ln">4</span><span class="kw">int</span> main() {\n' +
+        '<span class="ln">5</span>  cout &lt;&lt; <span class="str">"KHATAT Ready"</span>;\n' +
+        '<span class="ln">6</span>  <span class="kw">return</span> 0;\n' +
+        '<span class="ln">7</span>}',
+      output: "Passed 4/4 test cases · 12ms"
+    },
+    md: {
+      code:
+        '<span class="ln">1</span><span class="kw">#</span> Binary Search Trees\n' +
+        '<span class="ln">2</span><span class="cm">- Inorder traversal gives sorted order</span>\n' +
+        '<span class="ln">3</span><span class="cm">- Search / Insert: O(log n) avg</span>\n' +
+        '<span class="ln">4</span>\n' +
+        '<span class="ln">5</span><span class="str">Status:</span> Ready for CS101 Lab Quiz',
+      output: "Saved to Study Notes · Synced"
+    },
+    py: {
+      code:
+        '<span class="ln">1</span><span class="kw">def</span> bfs(graph, start):\n' +
+        '<span class="ln">2</span>  visited = {start}\n' +
+        '<span class="ln">3</span>  queue = [start]\n' +
+        '<span class="ln">4</span>  <span class="kw">while</span> queue:\n' +
+        '<span class="ln">5</span>    node = queue.pop(0)\n' +
+        '<span class="ln">6</span>  <span class="kw">return</span> visited',
+      output: "Graph traversal verified · 8ms"
+    }
+  };
+
+  const I18N = {
+    en: {
+      pageTitle: "KHATAT | Plan, Code & Level Up",
+      toggleLabel: "العربية",
+      langToggleAria: "Switch language",
+      themeToggleAria: "Toggle theme",
+      motionToggleAria: "Toggle animations",
+      menuToggleAria: "Toggle navigation menu",
+      skipToContent: "Skip to main content",
+      navAria: "Primary navigation",
+      footerNavAria: "Footer navigation",
+      previewTabsAria: "Workspace preview",
+      prevQuoteAria: "Previous quote",
+      nextQuoteAria: "Next quote",
+      brandName: "KHATAT",
+      navFeatures: "Features",
+      navWorkspace: "Workspace",
+      navSteps: "How It Works",
+      navFaq: "FAQ",
+      fastMode: "Fast Mode",
+      login: "Login",
+
+      heroBadge: "Built for University Students",
+      heroTitle: "Plan your goals, write code, and grow every day.",
+      heroDesc:
+        "One calm workspace that brings together daily and long-term planning, coding practice, notes, XP milestones, and friend leaderboards.",
+      heroCtaPrimary: "Start For Free",
+      heroCtaSecondary: "Explore Features",
+      trustFree: "Free to start",
+      trustSync: "Real-time sync",
+      trustBilingual: "EN / AR",
+
+      tabPlanner: "Planner",
+      tabCode: "Code Hub",
+      tabRanks: "Leaderboard",
+      miniPlannerTitle: "Study Planner",
+      miniPlannerSub: "Yearly to daily goals",
+      rank2Name: "Salma A.",
+      rank3Name: "Omar K.",
+      rank1Meta: "LVL 9 · 14d Streak",
+      rank2Meta: "LVL 8 · 11d Streak",
+      rank3Meta: "LVL 8 · 9d Streak",
+
+      metricsLead: "Empowering students to stay consistent every semester",
+      stat1Lbl: "Daily Focus Rate",
+      stat2Lbl: "Coding Resources",
+      stat3Lbl: "Browser Ready",
+
+      featPill: "Why Choose KHATAT",
+      featHeading: "Core Platform Features",
+      featSub: "Everything structured in one clean place",
+      feat1Title: "Goals & Daily Planner",
+      feat1Desc:
+        "Break yearly and monthly targets into clear weekly and daily tasks with automatic progress tracking.",
+      feat2Title: "Browser Coding Space",
+      feat2Desc:
+        "Practice programming and keep your assignments, notes, and project files organized in one place.",
+      feat3Title: "XP, Streaks & Shop",
+      feat3Desc:
+        "Earn XP and coins for consistency, unlock profile badges and themes, and compare rankings with friends.",
+
+      wsPill: "Workspace",
+      wsHeading: "Inside Your Workspace",
+      wsSub: "Today's Snapshot",
+      orbitTitle: "All Study Tools Connected",
+      orbitDesc: "Link your planner, code editor, notes, and XP milestones into one seamless flow.",
+      snapTitle: "Track Progress in Real Time",
+      snapDesc: "Click any task above to toggle completion and see your live XP update.",
+
+      row1Title: "Data Structures Lab",
+      row1Sub: "CS101 - High Priority",
+      row1Status: "Completed",
+      row2Title: "Calculus Problem Set",
+      row2Sub: "MATH101 - Due Soon",
+      row2Status: "In Progress",
+      row3Title: "Weekly Consistency Streak",
+      row3Sub: "12 Days Active - Level 7",
+      row3Status: "+240 XP",
+
+      wideTitle: "Built for Every Course & Coding Track",
+      wideDesc: "Organize university lectures, lab sheets, and programming practice in one unified hub.",
+      wideCta: "Open Workspace",
+      trk1: "C++ & Algorithms",
+      trk2: "Python & Data",
+      trk3: "Web Development",
+      trk4: "Math & Calculus",
+      trk5: "Smart Notes",
+      trk6: "Friend Leaderboards",
+
+      stepsPill: "How It Works",
+      stepsHeading: "Get Started in 3 Steps",
+      stepsSub: "Simple flow from day one",
+      sum1Title: "Clean Modular Structure",
+      sum1Desc:
+        "Each page is separated cleanly into HTML, CSS, and JavaScript so every feature stays easy to maintain.",
+      sum2Title: "Privacy First",
+      sum2Desc:
+        "Control what appears on your profile and build steady study habits at your own pace.",
+      chk3: "Bilingual EN / AR Support",
+      chk4: "Instant Browser Access",
+
+      step1Title: "Create Your Profile",
+      step1Desc:
+        "Set up your student account, pick your avatar and theme, and get your personal ID.",
+      step2Title: "Organize Your Goals",
+      step2Desc:
+        "Add your courses, milestones, and daily study tasks into a clear schedule.",
+      step3Title: "Stay Consistent",
+      step3Desc:
+        "Complete tasks, earn XP and coins, and track your growth week after week.",
+      panelLabel: "Weekly XP Earned",
+      panelSub: "12-Day Streak Active",
+
+      testiPill: "Student Stories",
+      testiHeading: "Built for Real Study Momentum",
+      q1Text: QUOTES[0].en.text,
+      q1Name: QUOTES[0].en.name,
+      q1Role: QUOTES[0].en.role,
+
+      faqPill: "FAQ",
+      faqHeading: "Frequently Asked Questions",
+      faqSub: "Quick answers",
+      faq1Q: "Is the platform free to start?",
+      faq1A:
+        "Yes, you can start with the core planning and workspace features for free.",
+      faq2Q: "Who is this platform built for?",
+      faq2A:
+        "It is designed for university students who want planning, coding, notes, and progress tracking in one place.",
+      faq3Q: "Do I need to install extra tools to get started?",
+      faq3A:
+        "No, everything runs directly in your browser with a clean interface.",
+
+      footerCopy: "KHATAT Platform",
+      footerDash: "Login",
+      footerFeat: "Features",
+      footerFaq: "FAQ"
+    },
+    ar: {
+      pageTitle: "KHATAT | رتّب دراستك، وركّز، واتقدّم",
+      toggleLabel: "English",
+      langToggleAria: "تغيير اللغة",
+      themeToggleAria: "تغيير المظهر",
+      motionToggleAria: "تبديل وضع الحركة السريع",
+      menuToggleAria: "فتح أو إغلاق قائمة التنقل",
+      skipToContent: "انتقل إلى المحتوى الرئيسي",
+      navAria: "القائمة",
+      footerNavAria: "روابط التذييل",
+      previewTabsAria: "معاينة مساحة العمل",
+      prevQuoteAria: "الاقتباس السابق",
+      nextQuoteAria: "الاقتباس التالي",
+      brandName: "KHATAT",
+      navFeatures: "المميزات",
+      navWorkspace: "مساحة العمل",
+      navSteps: "كيف تبدأ",
+      navFaq: "الأسئلة الشائعة",
+      fastMode: "الوضع السريع",
+      login: "تسجيل الدخول",
+
+      heroBadge: "مساحتك لتنظيم الحياة الجامعية",
+      heroTitle: "لمّ دراستك في مكان واحد… وخلي كل يوم يقرّبك من هدفك.",
+      heroDesc:
+        "مساحة واحدة تساعدك ترتّب يومك، وتخطّط لأهدافك، وتتمرّن على البرمجة، وتحفظ ملاحظاتك، وتتابع تقدّمك مع أصحابك. بدل ما تتوزّع بين أدوات كتير، كل اللي تحتاجه لدراستك هتلاقيه هنا.",
+      heroCtaPrimary: "ابدأ مجانًا",
+      heroCtaSecondary: "اكتشف اللي تقدر تعمله",
+      trustFree: "مجاني للبداية",
+      trustSync: "مزامنة فورية",
+      trustBilingual: "عربي / إنجليزي",
+
+      tabPlanner: "المخطط",
+      tabCode: "البرمجة",
+      tabRanks: "الترتيب",
+      miniPlannerTitle: "مخطط المذاكرة",
+      miniPlannerSub: "من أهداف السنة لمهام النهارده",
+      rank2Name: "سلمى أ.",
+      rank3Name: "عمر ك.",
+      rank1Meta: "المستوى 9 · التزام 14 يوم",
+      rank2Meta: "المستوى 8 · التزام 11 يوم",
+      rank3Meta: "المستوى 8 · التزام 9 أيام",
+
+      metricsLead: "خلّي تنظيمك عادة، وتقدّمك حاجة تقدر تشوفها",
+      stat1Lbl: "تركيزك اليومي",
+      stat2Lbl: "مصدرًا برمجيًا",
+      stat3Lbl: "يعمل من المتصفح",
+
+      featPill: "ليه خطّاط؟",
+      featHeading: "كل اللي تحتاجه علشان تذاكر بنظام",
+      featSub: "بدل التشتت بين كذا تطبيق، اجمع أدواتك في مساحة واحدة",
+      feat1Title: "خطط واضحة من الكبير للصغير",
+      feat1Desc:
+        "حوّل أهدافك الكبيرة لمهام أسبوعية ويومية واضحة، وتابع اللي أنجزته خطوة بخطوة.",
+      feat2Title: "اتدرّب على البرمجة من مكانك",
+      feat2Desc:
+        "جرّب الأكواد واشتغل على تدريباتك، وخلي ملاحظاتك ومصادرك البرمجية مرتبة وسهل ترجع لها.",
+      feat3Title: "إنجازك ليه قيمة",
+      feat3Desc:
+        "كل مهمة تكمّلها وكل جلسة تركيز تنجزها بتقرّبك من هدفك. اجمع نقاط الخبرة والعملات، وافتح مكافآت جديدة، وشارك تقدّمك مع أصحابك.",
+
+      wsPill: "مساحة العمل",
+      wsHeading: "كل تفاصيل يومك قدامك",
+      wsSub: "ملخص يومك",
+      orbitTitle: "كل حاجة مترتبة ومتصلة",
+      orbitDesc: "خطط لمهامك، واشتغل على الكود، وسجّل ملاحظاتك، وتابع إنجازك من نفس المكان.",
+      snapTitle: "شوف تقدّمك بوضوح",
+      snapDesc: "جرّب إكمال أي مهمة وشوف إزاي بيتحدّث تقدّمك ونقاط خبرتك.",
+
+      row1Title: "معمل هياكل البيانات",
+      row1Sub: "CS101 - أولوية عالية",
+      row1Status: "مكتمل",
+      row2Title: "شيت مسائل التفاضل",
+      row2Sub: "MATH101 - قريب التسليم",
+      row2Status: "قيد التنفيذ",
+      row3Title: "أيام الالتزام المتتالية الأسبوعية",
+      row3Sub: "12 يوم نشط - المستوى 7",
+      row3Status: "\u2066+240 XP\u2069",
+
+      wideTitle: "مساحة واحدة لكل موادك واهتماماتك",
+      wideDesc: "رتّب محاضراتك، وشيتاتك، وتدريبات البرمجة في مكان واحد تقدر ترجع له في أي وقت.",
+      wideCta: "ادخل مساحة العمل",
+      trk1: "C++ والخوارزميات",
+      trk2: "Python والبيانات",
+      trk3: "تطوير الويب",
+      trk4: "الرياضيات والتفاضل",
+      trk5: "الملاحظات الذكية",
+      trk6: "ترتيب الأصدقاء",
+
+      stepsPill: "كيف تبدأ",
+      stepsHeading: "ابدأ في 3 خطوات بسيطة",
+      stepsSub: "جهّز مساحتك وابدأ على طول",
+      sum1Title: "كل حاجة في مكانها",
+      sum1Desc:
+        "كل جزء من المنصة منظم بشكل واضح، علشان التجربة تفضل سهلة وسريعة في الاستخدام والتطوير.",
+      sum2Title: "الخصوصية أولًا",
+      sum2Desc:
+        "اختار المعلومات اللي تظهر للآخرين، وابنِ روتين مذاكرة يناسب وقتك وطريقتك.",
+      chk3: "دعم كامل للعربية والإنجليزية",
+      chk4: "استخدمها مباشرة من المتصفح",
+
+      step1Title: "جهّز حسابك الشخصي",
+      step1Desc:
+        "كمّل بياناتك، واختار صورتك والثيم اللي يناسبك، وابدأ تكوّن مساحتك الخاصة.",
+      step2Title: "رتّب موادك وحدد أهدافك",
+      step2Desc:
+        "اجمع موادك ومواعيدك ومهامك اليومية في خطة واضحة تعرف منها تبدأ بإيه.",
+      step3Title: "خليك مستمر وشوف تقدّمك",
+      step3Desc:
+        "كمّل مهامك، واجمع نقاط الخبرة والعملات، وارجع كل أسبوع وشوف وصلت لفين.",
+      panelLabel: "نقاط خبرتك الأسبوعية",
+      panelSub: "12 يوم من الاستمرارية",
+
+      testiPill: "تجارب الطلاب",
+      testiHeading: "علشان تقدر تكمل، مش تبدأ وبس",
+      q1Text: QUOTES[0].ar.text,
+      q1Name: QUOTES[0].ar.name,
+      q1Role: QUOTES[0].ar.role,
+
+      faqPill: "الأسئلة الشائعة",
+      faqHeading: "الأسئلة الشائعة",
+      faqSub: "إجابات سريعة",
+      faq1Q: "هل البدء في المنصة مجاني؟",
+      faq1A:
+        "أيوه، تقدر تبدأ مجانًا وتستخدم أدوات التخطيط ومساحة العمل الأساسية من غير اشتراك.",
+      faq2Q: "لمن صُممت هذه المنصة؟",
+      faq2A:
+        "خطّاط معمول لطلاب الجامعات اللي عايزين ينظموا وقتهم ومذاكرتهم، ويتدرّبوا على البرمجة، ويحفظوا ملاحظاتهم، ويتابعوا تقدّمهم من مكان واحد.",
+      faq3Q: "هل أحتاج لتثبيت برامج إضافية للبدء؟",
+      faq3A:
+        "لأ، مش محتاج تثبّت برامج. افتح المنصة من المتصفح وابدأ استخدام أدواتك مباشرة.",
+
+      footerCopy: "منصة KHATAT",
+      footerDash: "تسجيل الدخول",
+      footerFeat: "المميزات",
+      footerFaq: "الأسئلة الشائعة"
+    }
+  };
+
+  let currentLang = "en";
+  let quoteIndex = 0;
+
+  /* ===================== THEME & MOTION TOGGLES ===================== */
+  const themeToggle = document.getElementById("themeToggle");
+  const motionToggle = document.getElementById("motionToggle");
+
+  function syncThemeButton() {
+    if (!themeToggle) return;
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+  }
+
+  function applyTheme(theme) {
+    const next = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("khatat_landing_theme", next);
+    } catch (e) {}
+    if (window.KHATAT_PREFS && typeof window.KHATAT_PREFS.save === "function") {
+      window.KHATAT_PREFS.save({ theme: next });
+    }
+    syncThemeButton();
+    if (typeof window.applyBrand === "function") window.applyBrand();
+  }
+
+  if (themeToggle) {
+    syncThemeButton();
+    themeToggle.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      applyTheme(cur === "light" ? "dark" : "light");
+    });
+  }
+
+  function syncMotionButton() {
+    if (!motionToggle) return;
+    const isFast = document.documentElement.getAttribute("data-motion") === "reduce";
+    motionToggle.classList.toggle("is-fast", isFast);
+    motionToggle.setAttribute("aria-pressed", String(isFast));
+  }
+
+  if (motionToggle) {
+    syncMotionButton();
+    motionToggle.addEventListener("click", () => {
+      const isFast = document.documentElement.getAttribute("data-motion") === "reduce";
+      const nextMotion = isFast ? "normal" : "reduce";
+      if (nextMotion === "reduce") document.documentElement.setAttribute("data-motion", "reduce");
+      else document.documentElement.removeAttribute("data-motion");
+
+      if (window.KHATAT_PREFS && typeof window.KHATAT_PREFS.save === "function") {
+        window.KHATAT_PREFS.save({ motion: nextMotion });
+      }
+      syncMotionButton();
+    });
+  }
+
+  /* ===================== HERO TABS & INTERACTIVE PREVIEW ===================== */
+  const tabBtns = document.querySelectorAll(".app-tab");
+  const tabPanels = document.querySelectorAll(".app-panel");
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      tabPanels.forEach((p) => {
+        const match = p.getAttribute("data-panel") === target;
+        p.classList.toggle("active", match);
+        p.hidden = !match;
+      });
+    });
+  });
+
+  // Hero Planner interactive schedule rows
+  const heroScheduleStack = document.getElementById("heroScheduleStack");
+  const heroRingFill = document.getElementById("heroRingFill");
+  const heroRingPct = document.getElementById("heroRingPct");
+  const heroChromeXp = document.getElementById("heroChromeXp");
+
+  function syncHeroPlanner() {
+    if (!heroScheduleStack) return;
+    const rows = [...heroScheduleStack.querySelectorAll(".schedule-item")];
+    const doneCount = rows.filter((r) => r.classList.contains("done")).length;
+    const pct = Math.round((doneCount / Math.max(1, rows.length)) * 100);
+    if (heroRingPct) heroRingPct.textContent = pct + "%";
+    if (heroRingFill) {
+      const circ = 113.1;
+      heroRingFill.style.strokeDashoffset = String((circ * (1 - pct / 100)).toFixed(1));
+    }
+    if (heroChromeXp) {
+      let extra = 0;
+      rows.forEach((r) => {
+        if (r.classList.contains("done")) extra += Number(r.getAttribute("data-xp") || 0);
+      });
+      const total = 1120 + extra;
+      heroChromeXp.textContent = `LVL 7 · ${total.toLocaleString("en-US")} XP`;
+    }
+  }
+
+  if (heroScheduleStack) {
+    syncHeroPlanner();
+    heroScheduleStack.addEventListener("click", (e) => {
+      const row = e.target.closest(".schedule-item");
+      if (!row) return;
+      const done = !row.classList.contains("done");
+      row.classList.toggle("done", done);
+      row.setAttribute("aria-pressed", String(done));
+      const tag = row.querySelector(".sch-tag");
+      const dict = I18N[currentLang] || I18N.en;
+      if (tag && !tag.classList.contains("xp")) {
+        tag.classList.toggle("done", done);
+        tag.classList.toggle("pending", !done);
+        tag.textContent = done ? dict.row1Status : dict.row2Status;
+      }
+      syncHeroPlanner();
+    });
+  }
+
+  // Hero Code Hub IDE file switcher
+  const ideFileList = document.getElementById("ideFileList");
+  const ideCodeBox = document.getElementById("ideCodeBox");
+  const ideOutputText = document.getElementById("ideOutputText");
+
+  if (ideFileList && ideCodeBox) {
+    ideFileList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".ide-file");
+      if (!btn) return;
+      const key = btn.getAttribute("data-file");
+      const data = IDE_FILES[key];
+      if (!data) return;
+      ideFileList.querySelectorAll(".ide-file").forEach((b) => b.classList.toggle("active", b === btn));
+      ideCodeBox.innerHTML = "<code>" + data.code + "</code>";
+      if (ideOutputText) ideOutputText.textContent = data.output;
+    });
+  }
+
+  /* ===================== INTERACTIVE TASKS ===================== */
+  const taskContainer = document.getElementById("interactiveTasks");
+  const liveXpBadge = document.getElementById("liveXpBadge");
+
+  function syncInteractiveXp() {
+    if (!taskContainer || !liveXpBadge) return;
+    const base = 120;
+    let earned = 0;
+    taskContainer.querySelectorAll("button.snapshot-row").forEach((row) => {
+      if (row.classList.contains("is-done")) {
+        earned += Number(row.getAttribute("data-xp") || 0);
+      }
+    });
+    const text = `+${base + earned} XP`;
+    liveXpBadge.textContent = currentLang === "ar" ? `\u2066${text}\u2069` : text;
+  }
+
+  if (taskContainer) {
+    taskContainer.addEventListener("click", (e) => {
+      const row = e.target.closest("button.snapshot-row");
+      if (!row) return;
+      const done = !row.classList.contains("is-done");
+      row.classList.toggle("is-done", done);
+      row.setAttribute("aria-pressed", String(done));
+      const tag = row.querySelector(".status-tag");
+      const bar = row.querySelector(".bar");
+      const barFill = row.querySelector(".bar i");
+      const icoWrap = row.querySelector(".row-ico");
+      const dict = I18N[currentLang] || I18N.en;
+      if (tag) {
+        tag.classList.toggle("done", done);
+        tag.classList.toggle("pending", !done);
+        tag.textContent = done ? dict.row1Status : dict.row2Status;
+      }
+      if (icoWrap) {
+        icoWrap.classList.toggle("done", done);
+        icoWrap.classList.toggle("pending", !done);
+        icoWrap.innerHTML = done
+          ? '<i data-lucide="check-circle-2" class="ui-ico" aria-hidden="true"></i>'
+          : '<i data-lucide="clock" class="ui-ico" aria-hidden="true"></i>';
+        refreshIcons();
+      }
+      if (bar) bar.classList.toggle("warm", !done);
+      if (barFill) barFill.style.setProperty("--w", done ? "100%" : "55%");
+      syncInteractiveXp();
+    });
+  }
+
+  /* ===================== MINI CALENDAR ===================== */
+  function renderCal(lang) {
+    const grid = document.getElementById("calGrid");
+    const title = document.getElementById("calTitle");
+    if (!grid) return;
+
+    const isAr = lang === "ar";
+    const loc = isAr ? "ar-EG" : "en-US";
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth();
+
+    if (title) {
+      title.textContent = new Intl.DateTimeFormat(loc, { month: "long", year: "numeric" }).format(now);
+    }
+
+    const startDay = isAr ? 6 : 0;
+    const first = (new Date(y, m, 1).getDay() - startDay + 7) % 7;
+    const days = new Date(y, m + 1, 0).getDate();
+    const ev = [3, 9, 15, 22, 27];
+    const numFmt = new Intl.NumberFormat(loc);
+    const dayFmt = new Intl.DateTimeFormat(loc, { weekday: "narrow" });
+
+    let html = "";
+    for (let i = 0; i < 7; i++) {
+      html += "<b>" + dayFmt.format(new Date(2023, 0, 1 + ((startDay + i) % 7))) + "</b>";
+    }
+    for (let i = 0; i < first; i++) {
+      html += "<span></span>";
+    }
+    for (let d = 1; d <= days; d++) {
+      const cls = d === now.getDate() ? "today" : ev.includes(d) ? "ev" : "";
+      html += `<span class="${cls}">${numFmt.format(d)}</span>`;
+    }
+    grid.innerHTML = html;
+  }
+
+  /* ===================== TESTIMONIALS ===================== */
+  function renderQuote(lang) {
+    const item = QUOTES[quoteIndex][lang] || QUOTES[quoteIndex].en;
+    const qText = document.getElementById("quoteText");
+    const qName = document.getElementById("quoteName");
+    const qRole = document.getElementById("quoteRole");
+    if (qText) qText.textContent = item.text;
+    if (qName) qName.textContent = item.name;
+    if (qRole) qRole.textContent = item.role;
+  }
+
+  const prevQuote = document.getElementById("prevQuote");
+  const nextQuote = document.getElementById("nextQuote");
+  if (prevQuote) {
+    prevQuote.addEventListener("click", () => {
+      quoteIndex = (quoteIndex - 1 + QUOTES.length) % QUOTES.length;
+      renderQuote(currentLang);
+    });
+  }
+  if (nextQuote) {
+    nextQuote.addEventListener("click", () => {
+      quoteIndex = (quoteIndex + 1) % QUOTES.length;
+      renderQuote(currentLang);
+    });
+  }
+
+  /* ===================== I18N ===================== */
+  const langToggle = document.getElementById("langToggle");
+  const langLabel = document.getElementById("langLabel");
+
+  function getBrandName(lang) {
+    if (window.SITE_BRAND && window.SITE_BRAND.name) {
+      return window.SITE_BRAND.name[lang] || window.SITE_BRAND.name.en || "KHATAT";
+    }
+    return "KHATAT";
+  }
+
+  function applyLanguage(lang) {
+    const dict = I18N[lang] || I18N.en;
+    const isAr = lang === "ar";
+    const brand = getBrandName(lang);
+
+    document.documentElement.lang = isAr ? "ar" : "en";
+    document.documentElement.dir = isAr ? "rtl" : "ltr";
+    document.title = dict.pageTitle.replace(/KHATAT/g, brand);
+
+    if (langLabel) langLabel.textContent = dict.toggleLabel;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key].replace(/KHATAT/g, brand);
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      if (dict[key]) el.setAttribute("aria-label", dict[key]);
+    });
+
+    renderCal(lang);
+    renderQuote(lang);
+    syncInteractiveXp();
+    if (typeof window.applyBrand === "function") window.applyBrand();
+
+    try {
+      localStorage.setItem("lang", lang);
+    } catch (e) {}
+    if (window.KHATAT_PREFS && typeof window.KHATAT_PREFS.save === "function") {
+      window.KHATAT_PREFS.save({ lang: isAr ? "ar" : "en" });
+    }
+  }
+
+  try {
+    const saved = localStorage.getItem("lang");
+    if (saved === "ar" || saved === "en") currentLang = saved;
+  } catch (e) {}
+
+  applyLanguage(currentLang);
+
+  if (langToggle) {
+    langToggle.addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "ar" : "en";
+      applyLanguage(currentLang);
+    });
+  }
+
+  /* ===================== MOBILE NAV ===================== */
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const primaryNav = document.getElementById("primaryNav");
+
+  function setMenuOpen(open) {
+    if (!mobileMenuBtn || !primaryNav) return;
+    primaryNav.classList.toggle("open", open);
+    mobileMenuBtn.setAttribute("aria-expanded", String(open));
+  }
+
+  if (mobileMenuBtn && primaryNav) {
+    mobileMenuBtn.addEventListener("click", () => {
+      const isOpen = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+      setMenuOpen(!isOpen);
+    });
+
+    primaryNav.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setMenuOpen(false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    });
+  }
+
+  /* ===================== SCROLL REVEAL & COUNT-UP ===================== */
+  const isReduced = () => document.documentElement.getAttribute("data-motion") === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = isReduced();
+  const revealEls = document.querySelectorAll(".reveal");
+
+  function animateCount(el) {
+    const target = Number(el.getAttribute("data-count"));
+    const suffix = el.getAttribute("data-suffix") || "";
+    if (!target || isReduced()) return;
+    const start = performance.now();
+    const dur = 900;
+    function tick(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  if ("IntersectionObserver" in window && !reduce) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("in");
+        en.target.querySelectorAll("[data-count]").forEach(animateCount);
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -5% 0px" });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("in"));
+  }
+
+  /* ===================== SPOTLIGHT HOVER (rAF) ===================== */
+  if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".spotlight").forEach((el) => {
+      let raf = 0;
+      let rect = null;
+      let mx = "50%";
+      let my = "50%";
+      el.addEventListener("pointerenter", () => { rect = el.getBoundingClientRect(); }, { passive: true });
+      el.addEventListener("pointermove", (e) => {
+        if (!rect) rect = el.getBoundingClientRect();
+        mx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100 + "%";
+        my = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100 + "%";
+        if (!raf) {
+          raf = requestAnimationFrame(() => {
+            el.style.setProperty("--mx", mx);
+            el.style.setProperty("--my", my);
+            raf = 0;
+          });
+        }
+      }, { passive: true });
+      el.addEventListener("pointerleave", () => { rect = null; }, { passive: true });
+    });
+  }
+
+  /* ===================== SCROLL PROGRESS, TOPBAR & NAV ===================== */
+  const topbar = document.getElementById("topbar");
+  const scrollProgress = document.getElementById("scrollProgress");
+  const links = [...document.querySelectorAll(".nav-links a")];
+  const sections = links
+    .map((a) => {
+      const href = a.getAttribute("href") || "";
+      return href.startsWith("#") && href.length > 1 ? document.querySelector(href) : null;
+    })
+    .filter(Boolean);
+
+  let scrollRaf = 0;
+  function updateScroll() {
+    scrollRaf = 0;
+    const y = window.scrollY;
+    if (topbar) topbar.classList.toggle("scrolled", y > 16);
+    if (scrollProgress) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollProgress.style.transform = `scaleX(${Math.min(1, y / max)})`;
+    }
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScroll);
+  }, { passive: true });
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const navIo = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      const activeId = "#" + visible.target.id;
+      links.forEach((link) => {
+        const active = link.getAttribute("href") === activeId;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-22% 0px -58% 0px", threshold: [0, 0.2, 0.5] });
+    sections.forEach((s) => navIo.observe(s));
+  }
+
+  updateScroll();
+})();

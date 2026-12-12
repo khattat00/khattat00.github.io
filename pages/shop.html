@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shop | {{BRAND}}</title>
+  <meta name="theme-color" content="#2D4BFF">
+  <link rel="icon" href="../logo/logo.jpg">
+  <link rel="preload" href="../fonts/thmanyahserifdisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/thmanyahserifdisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script src="../js/prefs.js"></script>
+  <script src="../js/brand.js" defer></script>
+  <script src="../js/shop-cosmetics.js" defer></script>
+  <script src="../js/auth-guard.js"></script>
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js', 'auth-checking');
+      try {
+        var th = localStorage.getItem('theme') || localStorage.getItem('db_theme') || localStorage.getItem('brand-dashboard-theme') || 'light';
+        r.setAttribute('data-theme', th);
+        var lg = localStorage.getItem('lang') || localStorage.getItem('brand-lang');
+        if (lg === 'ar' || lg === 'en') {
+          r.lang = lg;
+          r.dir = lg === 'ar' ? 'rtl' : 'ltr';
+        }
+        if (localStorage.getItem('khatat_density') === 'compact') r.setAttribute('data-density', 'compact');
+        if (localStorage.getItem('khatat_motion') === 'reduce') r.setAttribute('data-motion', 'reduce');
+        if (localStorage.getItem('brand_sidebar_collapsed') === '1' || localStorage.getItem('brand_side_collapsed') === '1') {
+          r.classList.add('side-collapsed');
+        }
+        var uid = localStorage.getItem('brand_last_uid') || '';
+        var raw = uid ? localStorage.getItem('brand_shop_state_v1_' + uid) : null;
+        if (!raw) {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf('brand_shop_state_v1_') === 0) {
+              raw = localStorage.getItem(k);
+              break;
+            }
+          }
+        }
+        if (raw) {
+          var st = JSON.parse(raw);
+          if (st && st.equipped && st.equipped.theme) {
+            r.setAttribute('data-shop-theme', st.equipped.theme);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/shop.css">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+
+<!-- SVG Sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 3 1.1-6.2L3 9.7l6.2-.9z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13.1A8.5 8.5 0 0 1 10.9 3.1 8.7 8.7 0 1 0 20.9 13.1Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 9l-3 3 3 3"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+</svg>
+
+<div class="db-frame">
+  <!-- Topbar -->
+  <header class="db-nav" id="dbNav">
+    <button class="burger" id="burger" type="button" aria-label="Menu">
+      <svg class="ico"><use href="#i-menu"/></svg>
+    </button>
+
+    <div class="nav-brand-zone">
+      <a class="logo" id="sideLogo" href="dashboard.html">
+        <img data-brand-logo="icon" src="../logo/logo2.jpg" alt="KHATAT">
+        <span id="brandName" data-brand-name>KHATAT</span>
+      </a>
+    </div>
+
+    <div class="db-search">
+      <svg class="ico"><use href="#i-search"/></svg>
+      <input type="search" id="shopSearch" data-i18n-ph="search" placeholder="Search themes, frames, badges…">
+    </div>
+
+    <span class="fl"></span>
+
+    <div class="stat-pill coins-pill">
+      <svg class="ico" style="width:16px;height:16px"><use href="#i-bag"/></svg>
+      <strong id="coinsVal" class="num-tab">0</strong>
+      <span class="hide-md" data-i18n="coins">Coins</span>
+      <a href="dashboard.html#planner" class="earn-lk" data-i18n="earn">Earn more +</a>
+    </div>
+
+    <div class="stat-pill hide-md">
+      <svg class="ico" style="width:16px;height:16px;color:var(--pr)"><use href="#i-zap"/></svg>
+      <span id="topLvl" class="num-tab">Lvl 1</span>
+    </div>
+
+    <div class="stat-pill hide-md">
+      <svg class="ico" style="width:16px;height:16px;color:var(--ac)"><use href="#i-flame"/></svg>
+      <span id="topStreak" class="num-tab">0d</span>
+    </div>
+
+    <button class="lang" id="langBtn" type="button">
+      <svg class="ico"><use href="#i-globe"/></svg>
+      <span id="langLbl">العربية</span>
+    </button>
+
+    <a class="me" href="profile.html">
+      <i id="userAvatar">Y</i>
+      <span id="userDisplayName">Student</span>
+    </a>
+  </header>
+
+  <div class="db-shell">
+    <!-- Floating Translucent Dock Sidebar -->
+    <aside class="db-side" id="side" aria-label="Main navigation">
+      <span class="grp" data-i18n="nav.command">Main Menu</span>
+      <div class="side-group-box">
+        <a class="n" href="dashboard.html#overview" data-label="Dashboard">
+          <span class="n-ic"><i data-lucide="layout-dashboard" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.dashboard">Dashboard</span></span>
+        </a>
+        <a class="n" href="dashboard.html#planner" data-label="Smart Planner">
+          <span class="n-ic"><i data-lucide="calendar-days" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.planner">Smart Planner</span></span>
+        </a>
+        <a class="n" href="dashboard.html#goals" data-label="SMART Goals">
+          <span class="n-ic"><i data-lucide="target" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.goals">SMART Goals</span></span>
+        </a>
+        <a class="n" href="dashboard.html#habits" data-label="Habits">
+          <span class="n-ic"><i data-lucide="repeat" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.habits">Habits</span></span>
+        </a>
+        <a class="n" href="dashboard.html#focus" data-label="Focus Mode">
+          <span class="n-ic"><i data-lucide="timer" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.focus">Focus Mode</span></span>
+        </a>
+        <a class="n" href="dashboard.html#analytics" data-label="Analytics">
+          <span class="n-ic"><i data-lucide="bar-chart-3" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.analytics">Analytics</span></span>
+        </a>
+        <a class="n" href="dashboard.html#reviews" data-label="Reviews">
+          <span class="n-ic"><i data-lucide="book-open" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.reviews">Reviews</span></span>
+        </a>
+      </div>
+
+      <span class="grp" data-i18n="nav.workspace">Workspace</span>
+      <a class="n" href="notes.html" data-label="Notes">
+        <span class="n-ic"><i data-lucide="file-text" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.notes">Notes</span></span>
+      </a>
+      <a class="n" href="code-hub.html" data-label="Coding Space">
+        <span class="n-ic"><i data-lucide="code-2" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.code">Coding Space</span></span>
+      </a>
+
+      <span class="grp" data-i18n="nav.community">Community</span>
+      <a class="n" href="friends.html" data-label="Friends">
+        <span class="n-ic"><i data-lucide="users" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.friends">Friends</span></span>
+      </a>
+      <a class="n" href="leaderboards.html" data-label="Leaderboards">
+        <span class="n-ic"><i data-lucide="trophy" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.leaderboards">Leaderboards</span></span>
+      </a>
+      <a class="n on" href="shop.html" aria-current="page" data-label="Shop">
+        <span class="n-ic"><i data-lucide="shopping-bag" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.shop">Shop</span></span>
+      </a>
+
+      <span class="sp-flex"></span>
+
+      <!-- Level Ring Card -->
+      <div class="db-lvl">
+        <div class="db-lvl-in">
+          <div class="ring" id="lvlRing"><b id="lvlNum" class="num-tab">1</b></div>
+          <div class="db-lvl-tx">
+            <strong id="lvlTxt">Level 1</strong>
+            <small id="xpSub" class="num-tab">0 / 500 XP</small>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="n collapse-btn" id="sideCollapseBtn" data-label="Collapse">
+        <span class="n-ic"><i data-lucide="panel-left-close" class="ico"></i></span>
+        <span class="n-lbl"><span data-i18n="nav.collapse">Collapse</span></span>
+      </button>
+
+      <div class="side-dock-footer">
+        <a class="n dock-item" href="settings.html" data-label="Settings" data-i18n-aria="nav.settings" aria-label="Settings">
+          <span class="n-ic"><i data-lucide="settings" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.settings">Settings</span></span>
+        </a>
+        <button type="button" class="n dock-item logout-btn" id="logoutBtn" data-label="Sign out" data-i18n-aria="nav.logout" aria-label="Sign out">
+          <span class="n-ic"><i data-lucide="log-out" class="ico"></i></span>
+          <span class="n-lbl"><span data-i18n="nav.logout">Sign out</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="db-main" id="main">
+      <!-- Live Try-Before-You-Buy Banner -->
+      <div class="preview-bar" id="previewBar" hidden>
+        <span id="previewMsg">Previewing item on your profile...</span>
+        <button class="btn btn-sm btn-w" id="stopPreviewBtn" data-i18n="preview.stop">End Preview</button>
+      </div>
+
+      <!-- Featured Hero + Daily Rotating Deals -->
+      <section class="shop-hero">
+        <div class="feat-card" id="featuredHero"></div>
+
+        <div class="daily-box">
+          <div class="daily-head">
+            <h2><svg class="ico" style="color:var(--ac)"><use href="#i-zap"/></svg><span data-i18n="daily.title">Daily Deals</span></h2>
+            <span class="timer-pill num-tab" id="dailyResetTimer">23:59:59</span>
+          </div>
+          <div id="dailyDealsList"></div>
+        </div>
+      </section>
+
+      <!-- Seasonal Collection Strip -->
+      <section class="season-strip">
+        <div>
+          <span style="font-size:var(--fs-xs);font-weight:900;color:var(--pr);text-transform:uppercase" data-i18n="season.tag">Seasonal Collection · Exam Mode</span>
+          <h2 style="font-size:var(--fs-lg);font-weight:900" data-i18n="season.title">Exam Season Focus Pack</h2>
+          <p style="font-size:var(--fs-xs);color:var(--tx2)" data-i18n="season.sub">Limited-time calm themes &amp; streak shields to protect your study momentum.</p>
+        </div>
+        <button class="btn btn-p btn-sm" id="filterSeasonBtn" data-i18n="season.btn">View Exam Items</button>
+      </section>
+
+      <!-- Category Tabs -->
+      <div class="tabs-bar">
+        <div class="seg" id="catTabs">
+          <button class="on" data-cat="all" data-i18n="cat.all">All</button>
+          <button data-cat="theme" data-i18n="cat.theme">Themes</button>
+          <button data-cat="frame" data-i18n="cat.frame">Avatar Frames</button>
+          <button data-cat="badge" data-i18n="cat.badge">Badges</button>
+          <button data-cat="name" data-i18n="cat.name">Name Styles</button>
+          <button data-cat="boost" data-i18n="cat.boost">Boosts</button>
+          <button data-cat="bundle" data-i18n="cat.bundle">Bundles</button>
+          <button data-cat="wishlist" data-i18n="cat.wish">Wishlist</button>
+          <button data-cat="ledger" data-i18n="cat.ledger">Purchase History</button>
+        </div>
+      </div>
+
+      <!-- Items Grid OR Ledger View -->
+      <section id="shopCatalogSection">
+        <div class="shop-grid" id="shopGrid"></div>
+      </section>
+
+      <section id="ledgerSection" hidden>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div>
+              <h2 style="font-size:var(--fs-lg)" data-i18n="ledger.title">Coin Ledger &amp; Purchase History</h2>
+              <small style="color:var(--tx2)" data-i18n="ledger.sub">Verified atomic transactions from your account ledger</small>
+            </div>
+            <span class="timer-pill num-tab" id="ledgerCount">0</span>
+          </div>
+          <div class="tbl-wrap" id="ledgerTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- Monetization & Support -->
+      <section class="mono-grid">
+        <div class="card pro-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <span class="rarity r-legendary" data-i18n="pro.badge">KHATAT Pro</span>
+              <h2 style="font-size:var(--fs-lg);margin-top:4px" data-i18n="pro.title">Upgrade Your Study Experience</h2>
+            </div>
+            <a href="settings.html" class="btn btn-p btn-sm" data-i18n="pro.cta">Compare Plans</a>
+          </div>
+          <div class="cmp-list">
+            <div class="cmp-col">
+              <strong data-i18n="pro.free">Free Student</strong>
+              <ul>
+                <li data-i18n="pro.free.1">• Standard Cobalt &amp; Dark themes</li>
+                <li data-i18n="pro.free.2">• Up to 2 Streak Freezes / week</li>
+                <li data-i18n="pro.free.3">• Earn coins via tasks &amp; focus</li>
+              </ul>
+            </div>
+            <div class="cmp-col" style="border-color:var(--pr)">
+              <strong style="color:var(--pr)" data-i18n="pro.badge">KHATAT Pro</strong>
+              <ul>
+                <li data-i18n="pro.paid.1">• Ad-free distraction-free workspace</li>
+                <li data-i18n="pro.paid.2">• Exclusive Pro themes &amp; animated frames</li>
+                <li data-i18n="pro.paid.3">• 5 Streak Freezes / week + 1.5x XP</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+          <div>
+            <span class="rarity r-epic" data-i18n="sup.tag">Community Powered</span>
+            <h2 style="font-size:var(--fs-lg);margin-top:4px" data-i18n="sup.title">Support the Platform</h2>
+            <p style="font-size:var(--fs-xs);color:var(--tx2);margin-top:6px" data-i18n="sup.sub">Keep the platform free for students and unlock the permanent Supporter Crown badge on your profile.</p>
+          </div>
+          <a href="settings.html#support" class="btn btn-w" style="width:100%" data-i18n="sup.btn">Support &amp; Claim Supporter Badge</a>
+        </div>
+      </section>
+
+      <div class="sponsor-slot">
+        <span><strong data-i18n="sp.label">Sponsored Study Tip:</strong> <span data-i18n="sp.text">Organize your university lecture notes &amp; GitHub repos in one place.</span></span>
+        <a href="code-hub.html" style="color:var(--pr);font-weight:700" data-i18n="sp.link">Explore Coding Space →</a>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Confirm Purchase Modal -->
+<div class="db-modal-back" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="db-modal" id="confirmBox"></div>
+</div>
+
+<!-- Toast -->
+<div class="db-toast" id="toast" role="status" aria-live="polite">
+  <span id="toastMsg"></span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/shop.js" defer></script>
+</body>
+</html>

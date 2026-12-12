@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Profile | {{BRAND}}</title>
+  <link rel="icon" href="../logo/logo.jpg">
+  <script src="../js/brand.js" defer></script>
+  <script src="../js/prefs.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem('lang');
+        if (l === 'ar' || l === 'en') {
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+        }
+        var uid = localStorage.getItem('brand_last_uid') || '';
+        var raw = uid ? localStorage.getItem('brand_shop_state_v1_' + uid) : null;
+        if (raw) {
+          var st = JSON.parse(raw);
+          if (st && st.equipped && st.equipped.theme) {
+            document.documentElement.setAttribute('data-shop-theme', st.equipped.theme);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-checksq" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 3 1.1-6.2L3 9.7l6.2-.9z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+</svg>
+
+<div class="db-frame">
+  <header class="db-nav" id="dbNav">
+    <button class="burger" id="burger" type="button" aria-label="Menu">
+      <svg class="ico"><use href="#i-menu"/></svg>
+    </button>
+
+    <div class="nav-brand-zone">
+      <a class="logo" id="sideLogo" href="dashboard.html">
+        <img data-brand-logo="icon" src="../logo/logo2.jpg" alt="KHATAT">
+        
+      </a>
+    </div>
+
+    <span class="fl"></span>
+
+    <a class="coins-pill" href="shop.html">
+      <svg class="ico"><use href="#i-bag"/></svg>
+      <strong id="coinsVal" class="num-tab">0</strong>
+      <span data-i18n="coins">Coins</span>
+    </a>
+
+    <button class="lang" id="langBtn" type="button">
+      <svg class="ico"><use href="#i-globe"/></svg>
+      <span id="langLbl">العربية</span>
+    </button>
+
+    <a class="me" href="dashboard.html">
+      <i id="navAvatar">S</i>
+      <div class="me-tx">
+        <strong id="navName">Student</strong>
+        <small data-i18n="backDash">Dashboard</small>
+      </div>
+    </a>
+  </header>
+
+  <div class="db-shell">
+    <aside class="db-side" id="side" aria-label="Main navigation">
+      <span class="grp" data-i18n="nav.main">Main Menu</span>
+      <a class="n" href="dashboard.html" data-label="Dashboard">
+        <span class="n-ic"><svg class="ico"><use href="#i-home"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.dashboard">Dashboard</span></span>
+      </a>
+      <a class="n on" href="profile.html" data-label="Profile" aria-current="page">
+        <span class="n-ic"><svg class="ico"><use href="#i-user"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.profile">Profile</span></span>
+      </a>
+      <a class="n" href="notes.html" data-label="Notes">
+        <span class="n-ic"><svg class="ico"><use href="#i-note"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.notes">Notes</span></span>
+      </a>
+      <a class="n" href="code-hub.html" data-label="Coding Space">
+        <span class="n-ic"><svg class="ico"><use href="#i-code"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.code">Coding Space</span></span>
+      </a>
+
+      <span class="grp" data-i18n="nav.community">Community</span>
+      <a class="n" href="friends.html" data-label="Friends">
+        <span class="n-ic"><svg class="ico"><use href="#i-users"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.friends">Friends</span></span>
+      </a>
+      <a class="n" href="leaderboards.html" data-label="Leaderboards">
+        <span class="n-ic"><svg class="ico"><use href="#i-award"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.leaderboards">Leaderboards</span></span>
+      </a>
+      <a class="n" href="shop.html" data-label="Shop">
+        <span class="n-ic"><svg class="ico"><use href="#i-shop"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.shop">Shop</span></span>
+      </a>
+
+      <span class="sp-flex"></span>
+
+      <div class="db-lvl">
+        <div class="db-lvl-in">
+          <div class="ring" id="lvlRing"><b id="lvlNum" class="num-tab">1</b></div>
+          <div class="db-lvl-tx">
+            <strong id="lvlTxt">Level 1</strong>
+            <small id="xpSub" class="num-tab">0 / 500 XP</small>
+          </div>
+        </div>
+      </div>
+
+      <button class="n collapse-btn" id="sideCollapseBtn" type="button" data-label="Collapse">
+        <span class="n-ic"><svg class="ico"><use href="#i-chev-left"/></svg></span>
+        <span class="n-lbl"><span data-i18n="nav.collapse">Collapse</span></span>
+      </button>
+
+      <div class="side-dock-footer">
+        <a class="n dock-item" href="settings.html" data-label="Settings">
+          <span class="n-ic"><svg class="ico"><use href="#i-cog"/></svg></span>
+          <span class="n-lbl"><span data-i18n="nav.settings">Settings</span></span>
+        </a>
+        <button class="n dock-item logout-btn" id="logoutBtn" type="button" data-label="Sign out">
+          <span class="n-ic"><svg class="ico"><use href="#i-logout"/></svg></span>
+          <span class="n-lbl"><span data-i18n="nav.logout">Sign out</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="db-main" id="main">
+      <!-- Profile Hero Banner -->
+      <section class="card prof-hero">
+        <div class="prof-hero-main">
+          <div class="prof-avatar-wrap">
+            <div class="prof-avatar" id="heroAvatar">S</div>
+            <span class="prof-lvl-badge num-tab" id="heroLvlBadge">Lv 1</span>
+          </div>
+          <div class="prof-identity">
+            <div class="prof-name-row">
+              <h1 id="heroName">Student</h1>
+              <span class="badge" id="heroHandle">@student</span>
+              <button type="button" class="id-copy-pill num-tab" id="copyIdBtn" title="Copy ID"><span id="heroPublicId">ID: ----------</span><svg class="ico"><use href="#i-copy"/></svg></button>
+              <span class="badge b-g" id="syncBadge" data-i18n="sync.ready">Supabase Synced</span>
+            </div>
+            <p class="prof-bio" id="heroBio" data-i18n="bio.empty">Add a short bio about your study goals and interests.</p>
+            <div class="prof-acad" id="heroAcad"></div>
+            <div class="prof-xp-bar">
+              <div class="pb"><i id="heroXpFill" style="--w:0%"></i></div>
+              <span class="num-tab" id="heroXpLabel">0 / 500 XP</span>
+            </div>
+          </div>
+        </div>
+        <div class="prof-hero-acts">
+          <a href="#editProfileCard" class="btn btn-p btn-sm"><svg class="ico"><use href="#i-edit"/></svg><span data-i18n="act.edit">Edit Profile</span></a>
+        </div>
+      </section>
+
+      <!-- 4 Real KPI Cards -->
+      <section class="prof-stats-grid">
+        <div class="bal-card">
+          <div class="bal-icon"><svg class="ico"><use href="#i-clock"/></svg></div>
+          <div class="bal-info">
+            <span data-i18n="st.hours">Total Study Hours</span>
+            <strong id="stHours" class="num-tab">0.0h</strong>
+            <small id="stSessions" class="num-tab">0 sessions</small>
+          </div>
+        </div>
+        <div class="bal-card">
+          <div class="bal-icon"><svg class="ico"><use href="#i-flame"/></svg></div>
+          <div class="bal-info">
+            <span data-i18n="st.streak">Current Streak</span>
+            <strong id="stStreak" class="num-tab">0</strong>
+            <small data-i18n="st.streakSub">Consecutive days</small>
+          </div>
+        </div>
+        <div class="bal-card">
+          <div class="bal-icon"><svg class="ico"><use href="#i-checksq"/></svg></div>
+          <div class="bal-info">
+            <span data-i18n="st.tasks">Tasks Completed</span>
+            <strong id="stTasks" class="num-tab">0</strong>
+            <small id="stGoals" class="num-tab">0 goals</small>
+          </div>
+        </div>
+        <div class="bal-card hl">
+          <div class="bal-icon"><svg class="ico"><use href="#i-zap"/></svg></div>
+          <div class="bal-info">
+            <span data-i18n="st.xp">Total XP</span>
+            <strong id="stXp" class="num-tab">0</strong>
+            <small id="stCoins" class="num-tab">0 Coins</small>
+          </div>
+        </div>
+      </section>
+
+      <div class="prof-grid">
+        <!-- Left Column: Heatmap + Top Subjects + Badges -->
+        <div class="db-col">
+          <section class="card">
+            <div class="db-ch">
+              <div>
+                <h2 data-i18n="heat.title">Study Activity Heatmap</h2>
+                <small data-i18n="heat.sub">Last 16 weeks of logged focus sessions and completed tasks</small>
+              </div>
+              <span class="badge num-tab" id="heatTotal">0h</span>
+            </div>
+            <div class="heatmap-wrap" id="heatmapGrid"></div>
+            <div class="heatmap-legend">
+              <span data-i18n="heat.less">Less</span>
+              <i class="hm-0"></i><i class="hm-1"></i><i class="hm-2"></i><i class="hm-3"></i><i class="hm-4"></i>
+              <span data-i18n="heat.more">More</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="db-ch">
+              <div>
+                <h2 data-i18n="subj.title">Top Subjects & Focus</h2>
+                <small data-i18n="subj.sub">Based on your real tasks and study time</small>
+              </div>
+            </div>
+            <div id="topSubjects"></div>
+          </section>
+
+          <section class="card">
+            <div class="db-ch">
+              <div>
+                <h2 data-i18n="badges.title">Achievements & Badges</h2>
+                <small id="badgesSummary" class="num-tab">0 / 6 unlocked</small>
+              </div>
+            </div>
+            <div class="badges-grid" id="badgesGrid"></div>
+          </section>
+        </div>
+
+        <!-- Right Column: Edit Profile Form (Supabase) + Privacy -->
+        <aside class="db-col">
+          <section class="card" id="editProfileCard">
+            <div class="db-ch">
+              <div>
+                <h2 data-i18n="edit.title">Edit Profile</h2>
+                <small data-i18n="edit.sub">Changes save directly to your Supabase account</small>
+              </div>
+            </div>
+
+            <form id="profileForm" class="prof-form">
+              <div class="f-grp">
+                <label data-i18n="edit.avatar">Choose Avatar</label>
+                <div class="avatar-picker" id="avatarPicker"></div>
+              </div>
+
+              <div class="f-grp">
+                <label for="pfName" data-i18n="edit.name">Full Name</label>
+                <input id="pfName" type="text" maxlength="60" required>
+              </div>
+
+              <div class="f-grp">
+                <label for="pfUsername" data-i18n="edit.username">Username</label>
+                <input id="pfUsername" type="text" maxlength="24" dir="ltr" placeholder="youssef_dev">
+              </div>
+
+              <div class="f-grp">
+                <label for="pfEmail" data-i18n="edit.email">Email</label>
+                <input id="pfEmail" type="email" dir="ltr" disabled>
+              </div>
+
+              <div class="f-grp">
+                <label for="pfBio" data-i18n="edit.bio">Bio</label>
+                <textarea id="pfBio" rows="3" maxlength="200"></textarea>
+              </div>
+
+              <div class="f-grid">
+                <div class="f-grp">
+                  <label for="pfUni" data-i18n="edit.uni">University / College</label>
+                  <input id="pfUni" type="text" maxlength="80">
+                </div>
+                <div class="f-grp">
+                  <label for="pfMajor" data-i18n="edit.major">Major / Track</label>
+                  <input id="pfMajor" type="text" maxlength="80">
+                </div>
+              </div>
+
+              <div class="f-grp">
+                <label for="pfYear" data-i18n="edit.year">Academic Year</label>
+                <select id="pfYear">
+                  <option value="" data-i18n="yr.none">Not specified</option>
+                  <option value="Year 1" data-i18n="yr.1">Year 1</option>
+                  <option value="Year 2" data-i18n="yr.2">Year 2</option>
+                  <option value="Year 3" data-i18n="yr.3">Year 3</option>
+                  <option value="Year 4" data-i18n="yr.4">Year 4</option>
+                  <option value="Graduate" data-i18n="yr.grad">Graduate</option>
+                </select>
+              </div>
+
+              <div class="priv-box">
+                <div class="priv-head">
+                  <svg class="ico"><use href="#i-shield"/></svg>
+                  <strong data-i18n="priv.title">Friend Zone Privacy</strong>
+                </div>
+                <label class="priv-toggle">
+                  <span data-i18n="priv.public">Public profile in Friend Zone</span>
+                  <input type="checkbox" id="pvPublic" checked>
+                </label>
+                <label class="priv-toggle">
+                  <span data-i18n="priv.stats">Show study hours & streak</span>
+                  <input type="checkbox" id="pvStats" checked>
+                </label>
+                <label class="priv-toggle">
+                  <span data-i18n="priv.acad">Show university & major</span>
+                  <input type="checkbox" id="pvAcad" checked>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-p" id="saveProfileBtn">
+                <svg class="ico"><use href="#i-check"/></svg>
+                <span data-i18n="edit.save">Save Changes</span>
+              </button>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="db-toast" id="toast" role="status" aria-live="polite">
+  <span class="t-ic"><svg class="ico"><use href="#i-zap"/></svg></span>
+  <span id="toastMsg"></span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/profile.js" defer></script>
+</body>
+</html>
