@@ -3024,6 +3024,7 @@
     function runSearchAction(idx){
       var item = spItems[idx]; if (!item) return;
       closeSearchPop();
+      if (typeof window.__khatatCollapseSearch === 'function') window.__khatatCollapseSearch();
       if (item.type === 'task') openTaskModal(item.id);
       else if (item.type === 'view') switchView(item.view);
       else if (item.type === 'create') openTaskModal(null, { title: item.title });
