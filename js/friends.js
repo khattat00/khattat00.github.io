@@ -752,12 +752,85 @@
       }
     }
 
+    /* ---- Mobile thread navigation (hardware/browser Back returns to the chat list) ---- */
+    function isPhoneLayout() {
+      return !!(window.matchMedia && window.matchMedia('(max-width: 780px)').matches);
+    }
+
+    function enterMobileThread() {
+      var shell = $('chatWorkspace');
+      if (!shell) return;
+      if (!shell.classList.contains('mobile-thread')) {
+        shell.classList.add('mobile-thread');
+        if (isPhoneLayout()) {
+          try { history.pushState({ khatatThread: 1 }, ''); } catch (e) {}
+        }
+      }
+    }
+
+    function leaveMobileThread() {
+      var shell = $('chatWorkspace');
+      if (!shell) return;
+      if (history.state && history.state.khatatThread) {
+        history.back(); /* popstate handler removes the class */
+      } else {
+        shell.classList.remove('mobile-thread');
+      }
+    }
+
+    window.addEventListener('popstate', function () {
+      var shell = $('chatWorkspace');
+      if (shell && shell.classList.contains('mobile-thread')) shell.classList.remove('mobile-thread');
+    });
+
+    /* ---- Floating customer-support button: hide it inside the chat workspace ----
+       The button is injected by another script (not part of this page), so it is
+       found by behaviour (small fixed element with a headset/support signature)
+       and tagged; friends.css hides tagged elements while html.friends-chat-mode. */
+    var SUPPORT_SIG = /support|help|customer|contact|service|headset|headphone|خدمة|دعم|مساعدة/i;
+
+    function looksLikeSupportFab(el) {
+      if (!el || el.nodeType !== 1 || el.hasAttribute('data-khatat-support-fab')) return false;
+      if (el.closest('#chatWorkspace') || el.id === 'toast' || el.id === 'sp') return false;
+      var cs;
+      try { cs = window.getComputedStyle(el); } catch (e) { return false; }
+      if (!cs || cs.position !== 'fixed') return false;
+      var r = el.getBoundingClientRect();
+      if (r.width < 24 || r.height < 24 || r.width > 96 || r.height > 96) return false;
+      var sig = [el.id, el.className && el.className.baseVal != null ? el.className.baseVal : el.className,
+        el.getAttribute('aria-label'), el.getAttribute('title'), el.getAttribute('href')].join(' ');
+      if (SUPPORT_SIG.test(sig)) return true;
+      return !!el.querySelector(
+        '[data-lucide*="headphone" i],[data-lucide*="headset" i],' +
+        'svg[class*="headphone" i],svg[class*="headset" i],' +
+        '[class*="headphone" i],[class*="headset" i],[class*="support" i]'
+      );
+    }
+
+    function tagSupportFabs() {
+      var list = document.querySelectorAll('body > *, body > * > *');
+      for (var i = 0; i < list.length; i++) {
+        if (looksLikeSupportFab(list[i])) list[i].setAttribute('data-khatat-support-fab', '1');
+      }
+    }
+
+    function guardSupportFab() {
+      tagSupportFabs();
+      [400, 1200, 2800, 6000].forEach(function (ms) { setTimeout(tagSupportFabs, ms); });
+      if (window.MutationObserver && document.body) {
+        var tmr = 0;
+        new MutationObserver(function () {
+          clearTimeout(tmr);
+          tmr = setTimeout(tagSupportFabs, 120);
+        }).observe(document.body, { childList: true }); /* top-level only: cheap */
+      }
+    }
+
     function openChatWith(friendId) {
       activeChatFriendId = friendId;
       window.__KHATAT_ACTIVE_CHAT_FRIEND_ID = friendId;
       switchTab('chat');
-      var shell = $('chatWorkspace');
-      if (shell) shell.classList.add('mobile-thread');
+      enterMobileThread();
       loadConversation(friendId);
     }
 
@@ -1753,16 +1826,14 @@
           var item = e.target.closest('[data-chat-id]');
           if (!item) return;
           activeChatFriendId = item.getAttribute('data-chat-id');
-          var shell = $('chatWorkspace');
-          if (shell) shell.classList.add('mobile-thread');
+          enterMobileThread();
           loadConversation(activeChatFriendId);
         };
       }
 
       if ($('chatBackBtn')) {
         $('chatBackBtn').onclick = function () {
-          var shell = $('chatWorkspace');
-          if (shell) shell.classList.remove('mobile-thread');
+          leaveMobileThread();
         };
       }
 
@@ -1772,6 +1843,41 @@
           e.stopPropagation();
           setInfoDrawerOpen(!infoDrawerOpen);
         };
+      }
+
+      /* Tap the contact header (like WhatsApp) to open / close the details drawer */
+      if ($('chatPeerHeader')) {
+        $('chatPeerHeader').addEventListener('click', function () {
+          if (!activeChatFriendId) return;
+          setInfoDrawerOpen(!infoDrawerOpen);
+        });
+      }
+
+      /* Keep drawer state sane when the window crosses the 1180px breakpoint */
+      var wasWideChat = window.innerWidth > 1180;
+      window.addEventListener('resize', function () {
+        var wide = window.innerWidth > 1180;
+        if (wide !== wasWideChat) {
+          wasWideChat = wide;
+          setInfoDrawerOpen(wide);
+        }
+        if (!isPhoneLayout()) {
+          var sh = $('chatWorkspace');
+          if (sh) sh.classList.remove('mobile-thread');
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && window.innerWidth <= 1180 && infoDrawerOpen && activeTab === 'chat') {
+          setInfoDrawerOpen(false);
+        }
+      });
+
+      /* Keyboard opening on phones: keep the latest message in view */
+      if ($('chatInput')) {
+        $('chatInput').addEventListener('focus', function () {
+          setTimeout(scrollChatToBottom, 300);
+        });
       }
 
       if ($('chatInfoPane')) {
@@ -1846,6 +1952,15 @@
         });
 
         msgBox.onclick = function (e) {
+          /* Touch screens have no hover: tap a bubble to open its action toolbar */
+          if (window.matchMedia && window.matchMedia('(hover: none)').matches && !e.target.closest('.wa-msg-actions')) {
+            var tapBubble = e.target.closest('.wa-bubble');
+            var tapRow = tapBubble && tapBubble.closest('.wa-msg-row');
+            var wasOpen = !!(tapRow && tapRow.classList.contains('actions-open'));
+            msgBox.querySelectorAll('.wa-msg-row.actions-open').forEach(function (r) { r.classList.remove('actions-open'); });
+            if (tapRow && !wasOpen && !e.target.closest('a,button,[data-react-msg]')) tapRow.classList.add('actions-open');
+          }
+
           var rBtn = e.target.closest('[data-react-msg]');
           if (rBtn) {
             var mid = rBtn.getAttribute('data-react-msg');
@@ -1870,6 +1985,7 @@
           var msgs = messagesByFriend[activeChatFriendId] || [];
           var msg = msgs.find(function (m) { return String(m.id) === String(msgId); });
           if (!msg) return;
+          msgBox.querySelectorAll('.wa-msg-row.actions-open').forEach(function (r) { r.classList.remove('actions-open'); });
 
           if (act === 'reply') {
             setReplyTarget(msgId);
@@ -2047,6 +2163,7 @@
       applyI18n();
       refreshIcons();
       bindShellEvents();
+      guardSupportFab();
       if (window.KhatatPrefs) window.KhatatPrefs.ready();
 
       try {
