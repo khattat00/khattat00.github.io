@@ -1078,6 +1078,9 @@
         "}" +
         "@media (max-width: 600px) {" +
           ".db-nav .db-search.is-collapsible:not(.is-expanded) { flex: 0 0 34px !important; width: 34px !important; min-width: 34px !important; max-width: 34px !important; height: 34px !important; }" +
+        "}" +
+        "@media (max-width: 480px) {" +
+          ".db-nav .db-search.is-collapsible:not(.is-expanded) { flex: 0 0 32px !important; width: 32px !important; min-width: 32px !important; max-width: 32px !important; height: 32px !important; }" +
         "}";
       document.head.appendChild(st);
     }
