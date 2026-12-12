@@ -1,0 +1,25 @@
+{
+  "name": "KHATTAT",
+  "short_name": "KHATTAT",
+  "description": "Student productivity, planning, and coding platform",
+  "start_url": "/pages/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F3F0E5",
+  "theme_color": "#2D4BFF",
+  "icons": [
+    {
+      "src": "/logo/app-icon-sm.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo/app-icon-lg.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
