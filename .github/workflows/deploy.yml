@@ -1,4 +1,3 @@
-
 name: Deploy KHATTAT to GitHub Pages
 
 on:
@@ -12,7 +11,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -29,6 +28,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -R assets css fonts js logo pages _site/
+          cp manifest.webmanifest sw.js _site/
           touch _site/.nojekyll
 
           cat > _site/index.html <<'EOF'
