@@ -5,7 +5,7 @@
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
-   01. ROOT TOKENS, MOTION CURVES & SEMANTIC SURFACES
+1. ROOT TOKENS, MOTION CURVES & SEMANTIC SURFACES
    --------------------------------------------------------------------- */
 :root {
   --fr-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -28,7 +28,7 @@
 }
 
 /* ---------------------------------------------------------------------
-   02. LUCIDE SVG ICON NORMALIZATION & VERIFIED BADGE SYSTEM
+02. LUCIDE SVG ICON NORMALIZATION & VERIFIED BADGE SYSTEM
    --------------------------------------------------------------------- */
 svg.ico,
 .ico svg {
@@ -146,7 +146,7 @@ svg.ico,
 }
 
 /* ---------------------------------------------------------------------
-   03. TOPBAR, NOTIFICATIONS POPOVER & HUB CONTROLS
+03. TOPBAR, NOTIFICATIONS POPOVER & HUB CONTROLS
    --------------------------------------------------------------------- */
 .me-tx strong {
   display: inline-flex;
@@ -222,7 +222,7 @@ svg.ico,
 }
 
 /* ---------------------------------------------------------------------
-   04. DISCOVER SEARCH BAR & SECTION HEADINGS
+04. DISCOVER SEARCH BAR & SECTION HEADINGS
    --------------------------------------------------------------------- */
 .fr-discover-bar {
   display: flex;
@@ -289,7 +289,7 @@ svg.ico,
 }
 
 /* ---------------------------------------------------------------------
-   05. BENTO FRIENDS GRID & STUDENT PROFILE CARDS
+05. BENTO FRIENDS GRID & STUDENT PROFILE CARDS
    --------------------------------------------------------------------- */
 .fr-grid {
   display: grid;
@@ -440,7 +440,7 @@ svg.ico,
 }
 
 /* ---------------------------------------------------------------------
-   06. FULL-SCREEN WHATSAPP WORKSPACE MODE (SITE-THEME ADAPTIVE)
+06. FULL-SCREEN WHATSAPP WORKSPACE MODE (SITE-THEME ADAPTIVE)
    --------------------------------------------------------------------- */
 html.friends-chat-mode .page-title-row,
 html.friends-chat-mode .bento-kpi-strip,
@@ -591,7 +591,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-   07. LEFT PANE: WHATSAPP CHATS LIST, SEARCH & FILTER PILLS
+07. LEFT PANE: WHATSAPP CHATS LIST, SEARCH & FILTER PILLS
    --------------------------------------------------------------------- */
 .wa-list-pane {
   display: flex;
@@ -933,7 +933,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-   08. CENTER PANE: THREAD HEADER, IN-CHAT SEARCH & PINNED BANNER
+08. CENTER PANE: THREAD HEADER, IN-CHAT SEARCH & PINNED BANNER
    --------------------------------------------------------------------- */
 .wa-thread-pane {
   display: flex;
@@ -1095,7 +1095,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-   09. MESSAGES WALLPAPER, BUBBLES, QUOTES, STUDY CARDS & REACTIONS
+09. MESSAGES WALLPAPER, BUBBLES, QUOTES, STUDY CARDS & REACTIONS
    --------------------------------------------------------------------- */
 .wa-messages-wrap {
   flex: 1;
@@ -1450,7 +1450,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-   10. COMPOSER, REPLY BAR, EMOJI PICKER & STUDY SHARE MENU
+10. COMPOSER, REPLY BAR, EMOJI PICKER & STUDY SHARE MENU
    --------------------------------------------------------------------- */
 .wa-composer-wrap {
   position: relative;
@@ -1660,7 +1660,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-   11. RIGHT PANE: WHATSAPP CONTACT INFO DRAWER & EMPTY STATES
+11. RIGHT PANE: WHATSAPP CONTACT INFO DRAWER & EMPTY STATES
    --------------------------------------------------------------------- */
 .wa-info-pane {
   display: flex;
@@ -1814,7 +1814,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-   12. SKELETON LOADERS, TYPING INDICATOR & STATUS BADGES
+12. SKELETON LOADERS, TYPING INDICATOR & STATUS BADGES
    --------------------------------------------------------------------- */
 .wa-skeleton-row {
   display: flex;
@@ -1893,7 +1893,7 @@ html.friends-chat-mode .db-main > section.card {
 }
 
 /* ---------------------------------------------------------------------
-   13. RTL MIRRORING, ARABIC TYPOGRAPHY & ACCESSIBLE FOCUS
+13. RTL MIRRORING, ARABIC TYPOGRAPHY & ACCESSIBLE FOCUS
    --------------------------------------------------------------------- */
 html[dir="rtl"] .wa-back-btn svg.ico,
 html[dir="rtl"] .wa-exit-chat svg.ico,
@@ -1931,7 +1931,7 @@ html[lang="ar"] .wa-bubble {
 }
 
 /* ---------------------------------------------------------------------
-   14. RESPONSIVE BREAKPOINTS (1440px -> 320px), COMPACT DENSITY & PRINT
+14. RESPONSIVE BREAKPOINTS (1440px -> 320px), COMPACT DENSITY & PRINT
    --------------------------------------------------------------------- */
 @media (min-width: 1440px) {
   .wa-shell {
@@ -2090,7 +2090,7 @@ html[data-motion="reduce"] .wa-typing-dots i {
   }
 }
 /* ---------------------------------------------------------------------
-   15. WHATSAPP SPEECH-BUBBLE TAILS & CONSECUTIVE MESSAGE GROUPING
+15. WHATSAPP SPEECH-BUBBLE TAILS & CONSECUTIVE MESSAGE GROUPING
    --------------------------------------------------------------------- */
 .wa-msg-row.in:not(.same-sender) .wa-bubble::before {
   content: "";
@@ -2154,7 +2154,7 @@ html[dir="rtl"] .wa-msg-row.out:not(.same-sender) .wa-bubble::before {
 }
 
 /* ---------------------------------------------------------------------
-   16. AVATAR HUE VARIANTS & SIZE TOKENS
+16. AVATAR HUE VARIANTS & SIZE TOKENS
    --------------------------------------------------------------------- */
 .fr-av.av-hue-01, .wa-av.av-hue-01 { background: linear-gradient(135deg, hsl(29 78% 58%), hsl(57 78% 48%)); }
 .fr-av.av-hue-02, .wa-av.av-hue-02 { background: linear-gradient(135deg, hsl(58 78% 58%), hsl(86 78% 48%)); }
@@ -2176,7 +2176,7 @@ html[dir="rtl"] .wa-msg-row.out:not(.same-sender) .wa-bubble::before {
 .wa-av-xl { width: 68px; height: 68px; font-size: 24px; }
 
 /* ---------------------------------------------------------------------
-   17. MENTIONS, LINK PREVIEWS, SEARCH HIGHLIGHTS & CONTEXT MENU
+17. MENTIONS, LINK PREVIEWS, SEARCH HIGHLIGHTS & CONTEXT MENU
    --------------------------------------------------------------------- */
 .wa-mention {
   display: inline-block;
@@ -2278,7 +2278,7 @@ html[dir="rtl"] .wa-msg-row.out:not(.same-sender) .wa-bubble::before {
 }
 
 /* ---------------------------------------------------------------------
-   18. STATUS PILLS, TAGS & DARK/THEME-AWARE ELEVATION REFINEMENTS
+18. STATUS PILLS, TAGS & DARK/THEME-AWARE ELEVATION REFINEMENTS
    --------------------------------------------------------------------- */
 .wa-status-pill {
   display: inline-flex;
@@ -2366,7 +2366,7 @@ html[data-theme="dark"] .wa-popover {
   }
 }
 /* ---------------------------------------------------------------------
-   19. AUTHENTIC WHATSAPP WALLPAPER, BUBBLE CLEARFIX & ICON GUARDRAILS
+19. AUTHENTIC WHATSAPP WALLPAPER, BUBBLE CLEARFIX & ICON GUARDRAILS
    --------------------------------------------------------------------- */
 .db-nav svg.ico,
 .db-side svg.ico,
@@ -2436,7 +2436,7 @@ html[data-theme="dark"] .wa-messages-wrap::before {
 }
 
 /* ---------------------------------------------------------------------
-   20. SITE-WIDE SHOP THEMES (ALL 59+ EQUIPPED THEMES)
+20. SITE-WIDE SHOP THEMES (ALL 59+ EQUIPPED THEMES)
    --------------------------------------------------------------------- */
 /* ==================== 10 MORE SHOP THEMES (20-29, 60-30-10) ==================== */
 html[data-shop-theme="carbon-mint-gold"],
@@ -3408,7 +3408,7 @@ html[data-preview-theme="museum-ivory"] {
 
 
 /* إخفاء السكرول بار في كل الموقع مع بقاء السكرول شغال */
-* {
+- {
   scrollbar-width: none;      /* Firefox */
   -ms-overflow-style: none;   /* Edge القديم و IE */
 }
@@ -3418,7 +3418,7 @@ html[data-preview-theme="museum-ivory"] {
 }
 
 /* ---------------------------------------------------------------------
-   21. NAVBAR SPACING, SIDEBAR DRAWER & MOBILE RESPONSIVE FIXES
+21. NAVBAR SPACING, SIDEBAR DRAWER & MOBILE RESPONSIVE FIXES
    --------------------------------------------------------------------- */
 html, body {
   max-width: 100%;
@@ -3983,7 +3983,7 @@ section.card {
 }
 
 /* ---------------------------------------------------------------------
-   22. TOP NAV SEARCH CLEAR BUTTON — RTL POSITION FIX
+22. TOP NAV SEARCH CLEAR BUTTON — RTL POSITION FIX
    Fix: in RTL, inline-end maps to the left side. Keep the clear (×)
    control on the right side of the field and reserve room for it.
    --------------------------------------------------------------------- */
@@ -4036,4 +4036,17 @@ body[dir="rtl"] .db-nav #searchBox,
   font-size: 13px;
   font-weight: 800;
   color: var(--wa-tx);
+}
+
+/* ---------------------------------------------------------------------
+23. HIDE CUSTOMER SUPPORT ICON COMPLETELY ON FRIENDS PAGE
+   --------------------------------------------------------------------- */
+#supportBtn,
+#supportFab,
+.support-fab,
+.support-btn,
+.customer-support-btn,
+.help-fab,
+[data-support-widget] {
+  display: none !important;
 }
