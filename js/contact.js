@@ -178,16 +178,34 @@
       if (!side) return;
       side.classList.toggle("open", open);
       if (scrim) scrim.classList.toggle("open", open);
+      if (burger) burger.setAttribute("aria-expanded", String(Boolean(open)));
     }
 
     if (burger) {
+      burger.setAttribute("aria-expanded", "false");
       burger.addEventListener("click", function () {
-        setMobileSide(!side.classList.contains("open"));
+        setMobileSide(!side || !side.classList.contains("open"));
       });
     }
     if (scrim) {
       scrim.addEventListener("click", function () { setMobileSide(false); });
     }
+    if (side) {
+      side.addEventListener("click", function (e) {
+        if (e.target.closest("a.n")) setMobileSide(false);
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && side && side.classList.contains("open")) {
+        setMobileSide(false);
+      }
+    });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(min-width: 961px)");
+      var onDesktop = function (ev) { if (ev.matches) setMobileSide(false); };
+      if (typeof mq.addEventListener === "function") mq.addEventListener("change", onDesktop);
+    }
+
     if (collapseBtn) {
       collapseBtn.addEventListener("click", function () {
         var next = !document.documentElement.classList.contains("side-collapsed");
@@ -207,7 +225,7 @@
         notifPop.classList.toggle("open");
       });
       document.addEventListener("click", function (e) {
-        if (notifPop.classList.contains("open") && !notifPop.contains(e.target) && e.target !== notifBtn) {
+        if (notifPop.classList.contains("open") && !notifPop.contains(e.target) && !notifBtn.contains(e.target)) {
           notifPop.classList.remove("open");
         }
       });
