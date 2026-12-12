@@ -12,6 +12,8 @@
 (function () {
   'use strict';
 
+  var DEFAULT_SHOP_THEME = 'navy-orange';
+
   var THEMES_CSS = `
 :root[data-theme][data-shop-theme],
 :root[data-theme][data-preview-theme],
@@ -1013,8 +1015,9 @@ html[dir="rtl"] .khatat-eq-badge{
       var st = overrideEq ? { equipped: overrideEq } : getSavedState();
       var eq = (st && st.equipped) || {};
       var root = document.documentElement;
+      var activeTheme = eq.theme || DEFAULT_SHOP_THEME;
 
-      if (eq.theme) root.setAttribute('data-shop-theme', eq.theme);
+      if (activeTheme) root.setAttribute('data-shop-theme', activeTheme);
       else root.removeAttribute('data-shop-theme');
 
       syncThemePolarity();
