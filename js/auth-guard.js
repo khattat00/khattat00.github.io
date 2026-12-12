@@ -1075,6 +1075,9 @@
           ".db-nav .db-search.is-collapsible.is-expanded .db-search-pop {" +
             "width: 100% !important; min-width: 0 !important; inset-inline: 0 !important;" +
           "}" +
+        "}" +
+        "@media (max-width: 600px) {" +
+          ".db-nav .db-search.is-collapsible:not(.is-expanded) { flex: 0 0 34px !important; width: 34px !important; min-width: 34px !important; max-width: 34px !important; height: 34px !important; }" +
         "}";
       document.head.appendChild(st);
     }
