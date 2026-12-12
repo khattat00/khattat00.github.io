@@ -6,8 +6,8 @@ const BASE_LOGO_IS_DARK = true; // true لو اللوجو الأساسي غام�
 
 const SITE_BRAND = {
   name: {
-    ar: 'KHATAT',
-    en: 'KHATAT'
+    ar: 'KHATTAT',
+    en: 'KHATTAT'
   },
   logos: {
     single: SINGLE_LOGO_PATH,
