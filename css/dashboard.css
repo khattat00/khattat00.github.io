@@ -1742,7 +1742,8 @@ html.modal-open .pill i::after { animation-play-state: paused; }
   .db-search input { padding-inline: 12px 40px; }
   .q-clear { inset-inline-end: 40px; }
   .db-search kbd { font-size: 10px; padding: 2px 5px; }
-  .db-shell { grid-template-columns: 1fr; }
+  .db-shell { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 100%; }
+  .db-main > * { min-width: 0; max-width: 100%; }
 
   .db-side {
     position: fixed; inset-block: 0; inset-inline-start: 0; top: 0;
@@ -1781,14 +1782,20 @@ html.modal-open .pill i::after { animation-play-state: paused; }
 @media (max-width: 600px) {
   :root { --topbar-h: 56px; --card-pad: 14px; --pad: 12px; --row-gap: 14px; }
   .db-main { padding: 14px var(--pad) 64px; gap: 14px; }
-  .db-nav { gap: 6px; padding: 0 10px; height: var(--topbar-h); min-height: var(--topbar-h); flex-wrap: nowrap; }
-  .nav-brand-zone .logo img[data-brand-logo] { height: 30px; width: auto; }
-  .coins-pill { height: 32px; padding: 0 10px; font-size: var(--fs-xs); }
-  .lang { padding: 0 10px; height: 32px; font-size: var(--fs-xs); }
-  .db-ib-dark { width: 32px; height: 32px; }
-  .me { padding: 3px 10px 3px 3px; max-width: 175px; }
-  [dir=rtl] .me { padding: 3px 3px 3px 10px; }
-  .me i { width: 28px; height: 28px; }
+  .db-nav { gap: 5px; padding: 0 8px; height: var(--topbar-h); min-height: var(--topbar-h); flex-wrap: nowrap; width: 100%; max-width: 100%; overflow-x: clip; }
+  .db-nav .fl { flex: 1 1 0; min-width: 0; }
+  .burger { width: 34px; height: 34px; }
+  .nav-brand-zone { padding-inline: 2px; gap: 4px; min-width: 0; }
+  .nav-brand-zone .logo img[data-brand-logo] { height: 28px; width: auto; }
+  .coins-pill { height: 30px; padding: 0 8px; gap: 4px; font-size: 11px; flex: 0 1 auto; min-width: 0; }
+  .lang { padding: 0 8px; height: 30px; font-size: 11px; flex: 0 1 auto; min-width: 0; }
+  .db-ib-dark { width: 30px; height: 30px; flex: none; }
+  .me { flex: 0 1 108px; min-width: 0; max-width: 108px; padding: 2px 7px 2px 2px; gap: 5px; }
+  [dir=rtl] .me { padding: 2px 2px 2px 7px; }
+  .me i { width: 26px; height: 26px; }
+  .me-tx { min-width: 0; overflow: hidden; }
+  .me-tx strong, .me-tx small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+  .cmd-hero-pills .badge, .cmd-hero-pills .id-pill { max-width: 100%; white-space: normal; word-break: break-word; text-align: start; }
   .page-title-row h1 { font-size: var(--fs-lg); }
   .cmd-hero { padding: 18px 16px; }
   .cmd-hero h2.hero-title { font-size: 1.35rem; }
