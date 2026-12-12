@@ -45,6 +45,16 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
+
+
+
+    if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('/sw.js', { scope: '/' })
+      .catch((err) => console.error('SW registration failed:', err));
+  });
+}
       .catch(() => caches.match(event.request))
   );
 });
