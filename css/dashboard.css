@@ -1790,11 +1790,10 @@ html.modal-open .pill i::after { animation-play-state: paused; }
   .coins-pill { height: 30px; padding: 0 8px; gap: 4px; font-size: 11px; flex: 0 1 auto; min-width: 0; }
   .lang { padding: 0 8px; height: 30px; font-size: 11px; flex: 0 1 auto; min-width: 0; }
   .db-ib-dark { width: 30px; height: 30px; flex: none; }
-  .me { flex: 0 1 108px; min-width: 0; max-width: 108px; padding: 2px 7px 2px 2px; gap: 5px; }
-  [dir=rtl] .me { padding: 2px 2px 2px 7px; }
-  .me i { width: 26px; height: 26px; }
-  .me-tx { min-width: 0; overflow: hidden; }
-  .me-tx strong, .me-tx small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+  .me { flex: none; width: 34px; height: 34px; max-width: none; padding: 2px; gap: 0; border-radius: 50%; justify-content: center; }
+  [dir=rtl] .me { padding: 2px; }
+  .me i { width: 28px; height: 28px; }
+  .me-tx { display: none !important; }
   .db-main { max-width: 100%; overflow-x: clip; }
   .cmd-hero-in > div { min-width: 0; max-width: 100%; }
   .cmd-hero-pills { max-width: 100%; }
@@ -1839,11 +1838,9 @@ html.modal-open .pill i::after { animation-play-state: paused; }
   .coins-pill .ico { width: 13px; height: 13px; }
   .lang { height: 28px; padding: 0 7px; font-size: 10.5px; }
   .db-ib-dark { width: 28px; height: 28px; }
-  .me { flex: 0 1 88px; max-width: 88px; min-width: 0; padding: 2px 5px 2px 2px; gap: 4px; }
-  [dir=rtl] .me { padding: 2px 2px 2px 5px; }
+  .me { width: 30px; height: 30px; padding: 2px; }
+  [dir=rtl] .me { padding: 2px; }
   .me i { width: 24px; height: 24px; }
-  .me-tx strong { font-size: 10.5px; }
-  .me-tx small { font-size: 9px; }
 }
 
 @media (max-width: 440px) {
