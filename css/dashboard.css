@@ -1795,7 +1795,13 @@ html.modal-open .pill i::after { animation-play-state: paused; }
   .me i { width: 26px; height: 26px; }
   .me-tx { min-width: 0; overflow: hidden; }
   .me-tx strong, .me-tx small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
-  .cmd-hero-pills .badge, .cmd-hero-pills .id-pill { max-width: 100%; white-space: normal; word-break: break-word; text-align: start; }
+  .db-main { max-width: 100%; overflow-x: clip; }
+  .cmd-hero-in > div { min-width: 0; max-width: 100%; }
+  .cmd-hero-pills { max-width: 100%; }
+  .cmd-hero-pills .pill, .cmd-hero-pills .badge, .cmd-hero-pills .id-pill { max-width: 100%; white-space: normal; word-break: break-word; line-height: 1.35; text-align: start; }
+  .cmd-hero-acts .btn { max-width: 100%; white-space: normal; text-align: center; }
+  .db-insight { flex-wrap: wrap; }
+  .db-insight .btn { max-width: 100%; }
   .page-title-row h1 { font-size: var(--fs-lg); }
   .cmd-hero { padding: 18px 16px; }
   .cmd-hero h2.hero-title { font-size: 1.35rem; }
@@ -1821,6 +1827,23 @@ html.modal-open .pill i::after { animation-play-state: paused; }
   .db-toast { inset-inline: 12px; bottom: 12px; justify-content: space-between; }
   .hb-grid, .goal-cards { grid-template-columns: 1fr; }
   .an-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+@media (max-width: 480px) {
+  .db-nav { gap: 4px; padding: 0 6px; }
+  .burger { width: 32px; height: 32px; }
+  .nav-brand-zone { padding-inline: 0; }
+  .nav-brand-zone .logo img[data-brand-logo] { height: 24px; }
+  .coins-pill { height: 28px; padding: 0 7px; gap: 3px; font-size: 10.5px; }
+  .coins-pill .ico { width: 13px; height: 13px; }
+  .lang { height: 28px; padding: 0 7px; font-size: 10.5px; }
+  .db-ib-dark { width: 28px; height: 28px; }
+  .me { flex: 0 1 88px; max-width: 88px; min-width: 0; padding: 2px 5px 2px 2px; gap: 4px; }
+  [dir=rtl] .me { padding: 2px 2px 2px 5px; }
+  .me i { width: 24px; height: 24px; }
+  .me-tx strong { font-size: 10.5px; }
+  .me-tx small { font-size: 9px; }
 }
 
 @media (max-width: 440px) {
