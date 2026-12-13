@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khattat-static-v1';
+const CACHE_NAME = 'khattat-static-v2';
 const STATIC_ASSETS = [
   '/pages/index.html',
   '/pages/dashboard.html',
@@ -45,16 +45,55 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-
-
-
-    if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker
-      .register('/sw.js', { scope: '/' })
-      .catch((err) => console.error('SW registration failed:', err));
-  });
-}
       .catch(() => caches.match(event.request))
+  );
+});
+
+/* ==================== BACKGROUND WEB PUSH ==================== */
+self.addEventListener('push', (event) => {
+  let payload = {
+    title: 'KHATAT',
+    body: 'لديك تنبيه جديد من خطط',
+    url: '/pages/dashboard.html',
+    tag: 'khattat-push'
+  };
+
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      payload = Object.assign(payload, parsed || {});
+    } catch (e) {
+      payload.body = event.data.text() || payload.body;
+    }
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: '/logo/app-icon-sm.png',
+      badge: '/logo/app-icon-sm.png',
+      tag: payload.tag || 'khattat-push',
+      renotify: true,
+      vibrate: [200, 100, 200],
+      data: { url: payload.url || '/pages/dashboard.html' }
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || '/pages/dashboard.html';
+
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientsList) => {
+      for (const client of clientsList) {
+        if (client.url.includes('/pages/dashboard.html') && 'focus' in client) {
+          return client.focus();
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+    })
   );
 });
