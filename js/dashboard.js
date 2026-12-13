@@ -929,24 +929,26 @@
 
     // Expand tasks with chapters into individual chapter units for OR scheduling
     var candidates = [];
-    filteredTasks.forEach(function(tk){
+    filteredTasks.forEach(function(tk, tkSeq){
       var prW = tk.priority === 'h' ? 3 : (tk.priority === 'm' ? 2 : 1);
       var due = tk.dueDate || end;
       var daysToDue = Math.max(0.5, daysBetween(start, due) + 1);
       var isOverdue = due < TODAY;
       var chs = Array.isArray(tk.chapters) ? tk.chapters : [];
+      var taskDiff = tk.difficulty || 3;
+      var taskUrgency = (isOverdue ? 60 : 0) + (36 / daysToDue) + (prW * 12);
+      if (strategy === 'deadline') taskUrgency += (50 / daysToDue);
+      else if (strategy === 'hardest_first') taskUrgency += (taskDiff * 10);
+      else taskUrgency += (taskDiff * 4);
 
       if (chs.length > 0) {
         chs.forEach(function(ch, idx){
           if (ch.done) return;
-          var diff = ch.difficulty || tk.difficulty || 3;
+          var diff = ch.difficulty || taskDiff;
           var rem = Math.max(15, ch.estimatedMin || 60);
-          var urgency = (isOverdue ? 60 : 0) + (36 / daysToDue) + (prW * 12);
-          if (strategy === 'deadline') urgency += (50 / daysToDue);
-          else if (strategy === 'hardest_first') urgency += (diff * 10);
-          else urgency += (diff * 4);
           candidates.push({
             task: tk,
+            taskSeq: tkSeq,
             chapterId: ch.id,
             chapterIndex: idx + 1,
             chapterTotal: chs.length,
@@ -957,19 +959,15 @@
             diff: diff,
             due: due,
             isOverdue: isOverdue,
-            score: urgency,
-            orderBias: idx * 0.01
+            taskScore: taskUrgency,
+            remAfterMin: 0
           });
         });
       } else {
-        var diff = tk.difficulty || 3;
         var rem = Math.max(15, (tk.estimatedMin || 30) - (tk.actualMin || 0));
-        var urgency = (isOverdue ? 60 : 0) + (36 / daysToDue) + (prW * 12);
-        if (strategy === 'deadline') urgency += (50 / daysToDue);
-        else if (strategy === 'hardest_first') urgency += (diff * 10);
-        else urgency += (diff * 4);
         candidates.push({
           task: tk,
+          taskSeq: tkSeq,
           chapterId: '',
           chapterIndex: 0,
           chapterTotal: 0,
@@ -977,19 +975,32 @@
           unitTitle: tk.title,
           remMin: rem,
           prW: prW,
-          diff: diff,
+          diff: taskDiff,
           due: due,
           isOverdue: isOverdue,
-          score: urgency,
-          orderBias: 0
+          taskScore: taskUrgency,
+          remAfterMin: 0
         });
       }
     });
 
+    // Keep chapters of the same task strictly ordered from first to last
     candidates.sort(function(a, b){
-      if (Math.abs(b.score - a.score) > 0.5) return b.score - a.score;
-      return a.orderBias - b.orderBias;
+      if (a.task.id === b.task.id) return a.chapterIndex - b.chapterIndex;
+      if (Math.abs(b.taskScore - a.taskScore) > 0.5) return b.taskScore - a.taskScore;
+      if (a.due !== b.due) return a.due < b.due ? -1 : 1;
+      return a.taskSeq - b.taskSeq;
     });
+
+    // Compute remaining minutes of subsequent chapters in the same task
+    var taskRemMap = {};
+    for (var ci = candidates.length - 1; ci >= 0; ci--) {
+      var cItem = candidates[ci];
+      if (cItem.chapterId) {
+        cItem.remAfterMin = taskRemMap[cItem.task.id] || 0;
+        taskRemMap[cItem.task.id] = cItem.remAfterMin + cItem.remMin;
+      }
+    }
 
     var days = [];
     for (var i = 0; i < totalDays; i++){
@@ -997,6 +1008,9 @@
       days.push({ date: iso, usedMin: 0, capMin: dailyCapMin, items: [], lastCat: '', hardCount: 0 });
     }
 
+    var totalAllReqMin = sum(candidates.map(function(c){ return c.remMin; }));
+    var idealDayMin = Math.max(30, Math.ceil(totalAllReqMin / totalDays));
+    var taskMinDayIdx = {};
     var unplaced = [];
     var missedDeadlineUnits = 0;
     var reasons = [];
@@ -1005,14 +1019,16 @@
       var tk = cand.task;
       var remaining = cand.remMin;
       var chosenParts = [];
+      var minD = cand.chapterId ? (taskMinDayIdx[tk.id] || 0) : 0;
 
       // Try single-day placement first, prioritizing days on or before deadline (cand.due)
+      // and never placing a chapter on a day earlier than the previous chapter of the same task
       var singleBestIdx = -1;
       var singleBestCost = Infinity;
-      if (remaining <= dailyCapMin) {
+      if (remaining <= dailyCapMin && minD < days.length) {
         for (var pass = 0; pass < 2 && singleBestIdx < 0; pass++) {
           var enforceDue = (pass === 0);
-          for (var d = 0; d < days.length; d++){
+          for (var d = minD; d < days.length; d++){
             var day = days[d];
             if (enforceDue && day.date > cand.due) continue;
             var breakMin = day.items.length > 0 ? 10 : 0;
@@ -1023,9 +1039,23 @@
             var loadRatio = day.usedMin / day.capMin;
             var latePenalty = day.date > cand.due ? (daysBetween(cand.due, day.date) * 120) : 0;
             var hardPenalty = (cand.diff >= 4 && day.hardCount >= 1) ? 20 * day.hardCount : 0;
-            var catPenalty = (day.lastCat && day.lastCat === tk.categoryId) ? 10 : 0;
-            var dayOrderBias = (strategy === 'deadline' || strategy === 'hardest_first') ? (d * 2.5) : (loadRatio * 20);
-            var cost = latePenalty + hardPenalty + catPenalty + dayOrderBias + (loadRatio * 15);
+            var overIdealMin = Math.max(0, (day.usedMin + neededMin) - idealDayMin);
+            var overIdealPenalty = (overIdealMin / day.capMin) * 40;
+            var catPenalty = (day.lastCat && day.lastCat === tk.categoryId && (strategy !== 'balanced' || overIdealMin > 0)) ? 10 : 0;
+            var dayOrderBias = d * 2.5;
+
+            var starvePenalty = 0;
+            if (cand.chapterId && cand.remAfterMin > 0 && d > minD) {
+              var capAfter = Math.max(0, day.capMin - (day.usedMin + neededMin));
+              for (var k = d + 1; k < days.length; k++) {
+                if (enforceDue && days[k].date > cand.due) break;
+                capAfter += Math.max(0, days[k].capMin - days[k].usedMin - (days[k].items.length > 0 ? 10 : 0));
+              }
+              if (capAfter < cand.remAfterMin) starvePenalty = 1000;
+            }
+
+            var cost = latePenalty + hardPenalty + catPenalty + dayOrderBias + starvePenalty +
+              (strategy === 'balanced' ? (overIdealPenalty + loadRatio * 10) : (loadRatio * 15));
             if (cost < singleBestCost){ singleBestCost = cost; singleBestIdx = d; }
           }
         }
@@ -1064,12 +1094,14 @@
         chosen.usedMin += remaining + chosenBreak;
         chosen.lastCat = tk.categoryId;
         if (cand.diff >= 4) chosen.hardCount++;
+        if (cand.chapterId) taskMinDayIdx[tk.id] = singleBestIdx;
         remaining = 0;
       } else {
-        // Split across days: first pass only days <= cand.due, second pass any days
+        // Split across days: first pass only days <= cand.due, second pass any days, starting from minD
+        var lastSplitDayIdx = minD;
         for (var pass2 = 0; pass2 < 2 && remaining > 0; pass2++) {
           var enforceDue2 = (pass2 === 0);
-          for (var d2 = 0; d2 < days.length && remaining > 0; d2++){
+          for (var d2 = minD; d2 < days.length && remaining > 0; d2++){
             var day2 = days[d2];
             if (enforceDue2 && day2.date > cand.due) continue;
             var brk2 = day2.items.length > 0 ? 10 : 0;
@@ -1109,6 +1141,7 @@
             day2.lastCat = tk.categoryId;
             if (cand.diff >= 4) day2.hardCount++;
             chosenParts.push(pObj);
+            lastSplitDayIdx = d2;
             remaining -= chunk;
           }
         }
@@ -1130,6 +1163,9 @@
             }
           });
           if (anyLate) missedDeadlineUnits++;
+        }
+        if (cand.chapterId) {
+          taskMinDayIdx[tk.id] = remaining > 0 ? days.length : lastSplitDayIdx;
         }
         if (remaining > 0) unplaced.push({ task: tk, unitTitle: cand.unitTitle, remMin: remaining });
       }
@@ -1472,6 +1508,10 @@
         var da = a.status === 'done' ? 1 : 0, db = b.status === 'done' ? 1 : 0;
         if (da !== db) return da - db;
         if (a.dueDate !== b.dueDate) return (a.dueDate || '9') < (b.dueDate || '9') ? -1 : 1;
+        if ((a.timeSlot || '') !== (b.timeSlot || '')){
+          if (!a.timeSlot) return 1; if (!b.timeSlot) return -1;
+          return a.timeSlot < b.timeSlot ? -1 : 1;
+        }
         return PR_ORDER[a.priority] - PR_ORDER[b.priority];
       });
       box.innerHTML = tasks.length ? tasks.map(function(x){ return taskRowHTML(x, x.isTop3); }).join('') : emptyOrSearch((state.tasks.length ? 'No matching tasks' : 'Add your first task to get started'), (state.tasks.length ? 'لا توجد مهام مطابقة للفلتر' : 'ابدأ بإضافة أول مهمة'));
