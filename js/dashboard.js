@@ -361,7 +361,7 @@
       dailyReviews: [],
       weeklyReviews: [],
       smartPlans: [],
-      orConfig: { startDate: TODAY, endDate: isoDate(6), dailyHours: 4, startHour: "09:00", strategy: "balanced" }
+      orConfig: { startDate: TODAY, endDate: isoDate(6), planMode: "hours", dailyHours: 4, dailyTasks: 3, startHour: "09:00", strategy: "balanced" }
     };
   }
 
@@ -903,8 +903,12 @@
     var start = cfg.startDate || TODAY;
     var end = cfg.endDate && cfg.endDate >= start ? cfg.endDate : addDays(start, 6);
     var totalDays = Math.min(45, Math.max(1, daysBetween(start, end) + 1));
-    var dailyCapMin = Math.max(30, Math.round((parseFloat(cfg.dailyHours) || 4) * 60));
+    var planMode = cfg.planMode === 'tasks' ? 'tasks' : 'hours';
     var startMin = timeToMin(cfg.startHour || '09:00');
+    var dailyCapTasks = Math.max(1, parseInt(cfg.dailyTasks, 10) || 3);
+    var dailyCapMin = planMode === 'tasks'
+      ? Math.max(60, 1440 - startMin)
+      : Math.max(30, Math.round((parseFloat(cfg.dailyHours) || 4) * 60));
     var strategy = cfg.strategy || 'balanced';
 
     // Exclude auto-generated OR child tasks if their parent task still exists
@@ -992,24 +996,30 @@
       return a.taskSeq - b.taskSeq;
     });
 
-    // Compute remaining minutes of subsequent chapters in the same task
+    // Compute remaining minutes and count of subsequent chapters in the same task
     var taskRemMap = {};
+    var taskRemCntMap = {};
     for (var ci = candidates.length - 1; ci >= 0; ci--) {
       var cItem = candidates[ci];
       if (cItem.chapterId) {
         cItem.remAfterMin = taskRemMap[cItem.task.id] || 0;
+        cItem.remAfterCount = taskRemCntMap[cItem.task.id] || 0;
         taskRemMap[cItem.task.id] = cItem.remAfterMin + cItem.remMin;
+        taskRemCntMap[cItem.task.id] = cItem.remAfterCount + 1;
+      } else {
+        cItem.remAfterCount = 0;
       }
     }
 
     var days = [];
     for (var i = 0; i < totalDays; i++){
       var iso = addDays(start, i);
-      days.push({ date: iso, usedMin: 0, capMin: dailyCapMin, items: [], lastCat: '', hardCount: 0 });
+      days.push({ date: iso, usedMin: 0, capMin: dailyCapMin, usedTasks: 0, capTasks: dailyCapTasks, items: [], lastCat: '', hardCount: 0 });
     }
 
     var totalAllReqMin = sum(candidates.map(function(c){ return c.remMin; }));
     var idealDayMin = Math.max(30, Math.ceil(totalAllReqMin / totalDays));
+    var idealDayTasks = Math.max(1, Math.ceil(candidates.length / totalDays));
     var taskMinDayIdx = {};
     var unplaced = [];
     var missedDeadlineUnits = 0;
@@ -1031,27 +1041,39 @@
           for (var d = minD; d < days.length; d++){
             var day = days[d];
             if (enforceDue && day.date > cand.due) continue;
+            if (planMode === 'tasks' && day.usedTasks >= day.capTasks) continue;
             var breakMin = day.items.length > 0 ? 10 : 0;
             var neededMin = remaining + breakMin;
             if (day.usedMin + neededMin > day.capMin) continue;
             if (day.items.length > 0 && startMin + day.usedMin + neededMin > 1440) continue;
 
-            var loadRatio = day.usedMin / day.capMin;
+            var loadRatio = planMode === 'tasks' ? (day.usedTasks / day.capTasks) : (day.usedMin / day.capMin);
             var latePenalty = day.date > cand.due ? (daysBetween(cand.due, day.date) * 120) : 0;
             var hardPenalty = (cand.diff >= 4 && day.hardCount >= 1) ? 20 * day.hardCount : 0;
-            var overIdealMin = Math.max(0, (day.usedMin + neededMin) - idealDayMin);
-            var overIdealPenalty = (overIdealMin / day.capMin) * 40;
-            var catPenalty = (day.lastCat && day.lastCat === tk.categoryId && (strategy !== 'balanced' || overIdealMin > 0)) ? 10 : 0;
+            var overIdealRatio = planMode === 'tasks'
+              ? Math.max(0, (day.usedTasks + 1) - idealDayTasks) / day.capTasks
+              : Math.max(0, (day.usedMin + neededMin) - idealDayMin) / day.capMin;
+            var overIdealPenalty = overIdealRatio * 40;
+            var catPenalty = (day.lastCat && day.lastCat === tk.categoryId && (strategy !== 'balanced' || overIdealRatio > 0)) ? 10 : 0;
             var dayOrderBias = d * 2.5;
 
             var starvePenalty = 0;
-            if (cand.chapterId && cand.remAfterMin > 0 && d > minD) {
-              var capAfter = Math.max(0, day.capMin - (day.usedMin + neededMin));
-              for (var k = d + 1; k < days.length; k++) {
-                if (enforceDue && days[k].date > cand.due) break;
-                capAfter += Math.max(0, days[k].capMin - days[k].usedMin - (days[k].items.length > 0 ? 10 : 0));
+            if (cand.chapterId && cand.remAfterCount > 0 && d > minD) {
+              if (planMode === 'tasks') {
+                var tasksCapAfter = Math.max(0, day.capTasks - (day.usedTasks + 1));
+                for (var kt = d + 1; kt < days.length; kt++) {
+                  if (enforceDue && days[kt].date > cand.due) break;
+                  tasksCapAfter += Math.max(0, days[kt].capTasks - days[kt].usedTasks);
+                }
+                if (tasksCapAfter < cand.remAfterCount) starvePenalty = 1000;
+              } else {
+                var capAfter = Math.max(0, day.capMin - (day.usedMin + neededMin));
+                for (var k = d + 1; k < days.length; k++) {
+                  if (enforceDue && days[k].date > cand.due) break;
+                  capAfter += Math.max(0, days[k].capMin - days[k].usedMin - (days[k].items.length > 0 ? 10 : 0));
+                }
+                if (capAfter < cand.remAfterMin) starvePenalty = 1000;
               }
-              if (capAfter < cand.remAfterMin) starvePenalty = 1000;
             }
 
             var cost = latePenalty + hardPenalty + catPenalty + dayOrderBias + starvePenalty +
@@ -1092,6 +1114,7 @@
         };
         chosen.items.push(partObj);
         chosen.usedMin += remaining + chosenBreak;
+        chosen.usedTasks += 1;
         chosen.lastCat = tk.categoryId;
         if (cand.diff >= 4) chosen.hardCount++;
         if (cand.chapterId) taskMinDayIdx[tk.id] = singleBestIdx;
@@ -1104,6 +1127,7 @@
           for (var d2 = minD; d2 < days.length && remaining > 0; d2++){
             var day2 = days[d2];
             if (enforceDue2 && day2.date > cand.due) continue;
+            if (planMode === 'tasks' && day2.usedTasks >= day2.capTasks) continue;
             var brk2 = day2.items.length > 0 ? 10 : 0;
             var freeMin = day2.capMin - day2.usedMin - brk2;
             var timeLeftInDay = 1440 - (startMin + day2.usedMin + brk2);
@@ -1138,6 +1162,7 @@
             };
             day2.items.push(pObj);
             day2.usedMin += chunk + brk2;
+            day2.usedTasks += 1;
             day2.lastCat = tk.categoryId;
             if (cand.diff >= 4) day2.hardCount++;
             chosenParts.push(pObj);
@@ -1173,23 +1198,32 @@
 
     var totalReqMin = sum(candidates.map(function(c){ return c.remMin; }));
     var totalCapMin = totalDays * dailyCapMin;
+    var totalCapTasks = totalDays * dailyCapTasks;
     var scheduledSessions = sum(days.map(function(d){ return d.items.length; }));
     var scheduledCount = candidates.length - unplaced.length;
-    var utilPct = totalCapMin ? Math.min(100, Math.round((sum(days.map(function(d){ return d.usedMin; })) / totalCapMin) * 100)) : 0;
+    var utilPct = planMode === 'tasks'
+      ? (totalCapTasks ? Math.min(100, Math.round((scheduledCount / totalCapTasks) * 100)) : 0)
+      : (totalCapMin ? Math.min(100, Math.round((sum(days.map(function(d){ return d.usedMin; })) / totalCapMin) * 100)) : 0);
 
-    // Compute recommended daily hours to finish all units before their deadlines
+    // Compute recommended daily hours or tasks to finish all units before their deadlines
     var maxNeededDailyHours = parseFloat(cfg.dailyHours) || 4;
+    var maxNeededDailyTasks = dailyCapTasks;
     var byDeadline = {};
+    var byDeadlineCnt = {};
     candidates.forEach(function(c){
       var dKey = c.due < start ? start : c.due;
       byDeadline[dKey] = (byDeadline[dKey] || 0) + c.remMin;
+      byDeadlineCnt[dKey] = (byDeadlineCnt[dKey] || 0) + 1;
     });
-    var cumMin = 0;
+    var cumMin = 0, cumCnt = 0;
     Object.keys(byDeadline).sort().forEach(function(dKey){
       cumMin += byDeadline[dKey];
+      cumCnt += byDeadlineCnt[dKey];
       var availDays = Math.max(1, daysBetween(start, dKey) + 1);
       var reqHrs = (cumMin / 60) / availDays;
+      var reqTasks = cumCnt / availDays;
       if (reqHrs > maxNeededDailyHours) maxNeededDailyHours = Math.ceil(reqHrs * 2) / 2;
+      if (reqTasks > maxNeededDailyTasks) maxNeededDailyTasks = Math.ceil(reqTasks);
     });
 
     var feasibleOk = candidates.length > 0 && unplaced.length === 0 && missedDeadlineUnits === 0;
@@ -1197,8 +1231,11 @@
       ? L('No pending tasks or chapters to schedule.', 'لا توجد مهام أو شباتر غير منجزة لجدولتها.')
       : (feasibleOk
           ? L('Feasible Plan ✓ All ' + candidates.length + ' unit(s) finish before their deadlines.', 'خطة ممكنة ✓ تقدر تخلص كل المهام والشباتر (' + candidates.length + ') قبل معاد الديدلاين!')
-          : L('Tight Deadline ⚠ Increase daily study hours to ~' + maxNeededDailyHours + 'h/day or extend end date to finish everything on time.',
-              'الوقت ضيق قبل الديدلاين ⚠ محتاج تزود ساعات المذاكرة اليومية إلى حوالي ' + maxNeededDailyHours + ' ساعة/يوم أو تمد الفترة عشان تلحق تخلص كله في معاده.'));
+          : (planMode === 'tasks'
+              ? L('Tight Deadline ⚠ Increase daily tasks to ~' + maxNeededDailyTasks + ' task(s)/day or extend end date to finish everything on time.',
+                  'الوقت ضيق قبل الديدلاين ⚠ محتاج تزود عدد المهمات اليومية إلى حوالي ' + maxNeededDailyTasks + ' مهمة/يوم أو تمد الفترة عشان تلحق تخلص كله في معاده.')
+              : L('Tight Deadline ⚠ Increase daily study hours to ~' + maxNeededDailyHours + 'h/day or extend end date to finish everything on time.',
+                  'الوقت ضيق قبل الديدلاين ⚠ محتاج تزود ساعات المذاكرة اليومية إلى حوالي ' + maxNeededDailyHours + ' ساعة/يوم أو تمد الفترة عشان تلحق تخلص كله في معاده.')));
 
     if (!candidates.length) {
       reasons.push(L(
@@ -1212,6 +1249,9 @@
       ));
     }
     if (candidates.length) {
+      reasons.push(planMode === 'tasks'
+        ? L('Quantity Mode (By Tasks): up to ' + dailyCapTasks + ' task(s)/chapter(s) per day.', 'وضع الكم (بعدد المهمات): بحد أقصى ' + dailyCapTasks + ' مهمة/شابتر في اليوم.')
+        : L('Quality Mode (By Hours): within ' + (parseFloat(cfg.dailyHours) || 4) + 'h/day study budget.', 'وضع الكيف (بعدد الساعات): في حدود ' + (parseFloat(cfg.dailyHours) || 4) + ' ساعة مذاكرة يومياً.'));
       reasons.push(L(
         'Scheduled ' + scheduledCount + '/' + candidates.length + ' unit(s) into ' + scheduledSessions + ' session(s) across ' + totalDays + ' days (' + utilPct + '% capacity).',
         'تم توزيع ' + scheduledCount + ' من أصل ' + candidates.length + ' وحدة/شابتر على ' + scheduledSessions + ' جلسة خلال ' + totalDays + ' أيام (استغلال ' + utilPct + '% من السعة).'
@@ -1392,19 +1432,29 @@
   function renderOptCard(){
     var box = $('optCard');
     if (!box) return;
-    var cfg = state.orConfig || { startDate: TODAY, endDate: isoDate(6), dailyHours: 4, startHour: '09:00', strategy: 'balanced' };
+    var cfg = state.orConfig || { startDate: TODAY, endDate: isoDate(6), planMode: 'hours', dailyHours: 4, dailyTasks: 3, startHour: '09:00', strategy: 'balanced' };
+    var pMode = cfg.planMode === 'tasks' ? 'tasks' : 'hours';
     var plan = lastORPreview;
 
     var html = '<div class="or-head">' +
       '<div><h2>' + L('Operations Research Smart Scheduler', 'المخطط الذكي (بحوث العمليات)') + '</h2>' +
-      '<small style="color:var(--tx2)">' + L('Distributes subjects & chapters across your available hours so you finish every unit before its deadline.', 'يوزع المواد والشباتر حسب صعوبتها ووقتها وساعاتك المتاحة عشان تخلص كل المهام قبل معاد الديدلاين.') + '</small></div>' +
+      '<small style="color:var(--tx2)">' + L('Distributes subjects & chapters in order by your daily hours or task count so you finish before every deadline.', 'يوزع المواد والشباتر بالترتيب حسب ساعاتك المتاحة أو عدد المهمات اليومي عشان تخلص قبل الديدلاين.') + '</small></div>' +
       '<span class="badge">' + L('OR Engine', 'محرك بحوث العمليات') + '</span>' +
     '</div>' +
     '<form id="orForm">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">' +
+        '<span style="font-size:var(--fs-xs);font-weight:700;color:var(--tx2)">' + L('Planning Basis (Quality vs. Quantity):', 'طريقة إنشاء الخطة (الكيف أم الكم):') + '</span>' +
+        '<div class="seg" id="orModeSeg" role="group" aria-label="' + esc(L('Planning Mode', 'طريقة التوزيع')) + '">' +
+          '<button type="button" data-or-mode="hours" class="' + (pMode === 'hours' ? 'on' : '') + '"><svg class="ico"><use href="#i-clock"/></svg><span>' + L('Quality (By Hours)', 'الكيف (بعدد الساعات)') + '</span></button>' +
+          '<button type="button" data-or-mode="tasks" class="' + (pMode === 'tasks' ? 'on' : '') + '"><svg class="ico"><use href="#i-checksq"/></svg><span>' + L('Quantity (By Tasks)', 'الكم (بعدد المهمات)') + '</span></button>' +
+        '</div>' +
+      '</div>' +
+      '<input type="hidden" id="orPlanMode" value="' + pMode + '">' +
       '<div class="or-controls">' +
         '<div class="f-grp"><label for="orStart">' + L('Start Date', 'من تاريخ') + '</label><input type="date" id="orStart" value="' + esc(cfg.startDate || TODAY) + '"></div>' +
         '<div class="f-grp"><label for="orEnd">' + L('End Date', 'إلى تاريخ') + '</label><input type="date" id="orEnd" value="' + esc(cfg.endDate || isoDate(6)) + '"></div>' +
-        '<div class="f-grp"><label for="orHours">' + L('Daily Study Hours', 'ساعات المذاكرة يومياً') + '</label><input type="number" id="orHours" min="1" max="16" step="0.5" value="' + esc(cfg.dailyHours || 4) + '"></div>' +
+        '<div class="f-grp" id="orHoursGrp"' + (pMode === 'tasks' ? ' hidden' : '') + '><label for="orHours">' + L('Daily Study Hours', 'ساعات المذاكرة يومياً') + '</label><input type="number" id="orHours" min="1" max="16" step="0.5" value="' + esc(cfg.dailyHours || 4) + '"></div>' +
+        '<div class="f-grp" id="orTasksGrp"' + (pMode === 'hours' ? ' hidden' : '') + '><label for="orDailyTasks">' + L('Tasks / Chapters per Day', 'عدد المهمات / الشباتر يومياً') + '</label><input type="number" id="orDailyTasks" min="1" max="20" step="1" value="' + esc(cfg.dailyTasks || 3) + '"></div>' +
         '<div class="f-grp"><label for="orStartHr">' + L('Day Starts At', 'بداية اليوم') + '</label><input type="time" id="orStartHr" value="' + esc(cfg.startHour || '09:00') + '"></div>' +
         '<div class="f-grp"><label for="orStrat">' + L('Optimization Mode', 'استراتيجية التوزيع') + '</label><select id="orStrat">' +
           '<option value="balanced" ' + (cfg.strategy === 'balanced' ? 'selected' : '') + '>' + L('Balanced Load & Difficulty', 'توازن بين الحجم والصعوبة') + '</option>' +
@@ -1437,8 +1487,11 @@
       '<div>' +
         plan.days.filter(function(d){ return d.items.length > 0; }).map(function(d){
           var dayLabel = d.date === TODAY ? L('Today', 'النهاردة') : (d.date === addDays(TODAY, 1) ? L('Tomorrow', 'بكرة') : fmtDay(d.date));
+          var dayCapBadge = (plan.config && plan.config.planMode === 'tasks')
+            ? (d.items.length + ' / ' + d.capTasks + ' ' + L('tasks', 'مهام') + ' · ' + fmtDur(d.usedMin))
+            : (fmtDur(d.usedMin) + ' / ' + fmtDur(d.capMin));
           return '<div class="or-day-group">' +
-            '<div class="or-day-head"><span>' + esc(dayLabel) + ' <small style="color:var(--tx2);font-weight:600">(' + esc(d.date) + ')</small></span><span class="badge num-tab">' + esc(fmtDur(d.usedMin)) + ' / ' + esc(fmtDur(d.capMin)) + '</span></div>' +
+            '<div class="or-day-head"><span>' + esc(dayLabel) + ' <small style="color:var(--tx2);font-weight:600">(' + esc(d.date) + ')</small></span><span class="badge num-tab">' + esc(dayCapBadge) + '</span></div>' +
             d.items.map(function(it){
               var cat = catObj(it.categoryId);
               var actionLine = lang === 'ar'
@@ -1456,17 +1509,37 @@
 
     box.innerHTML = html;
 
+    var modeSeg = $('orModeSeg');
+    if (modeSeg){
+      modeSeg.onclick = function(e){
+        var b = e.target.closest('button[data-or-mode]');
+        if (!b) return;
+        var m = b.dataset.orMode === 'tasks' ? 'tasks' : 'hours';
+        if ($('orPlanMode')) $('orPlanMode').value = m;
+        modeSeg.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+        if ($('orHoursGrp')) $('orHoursGrp').hidden = (m === 'tasks');
+        if ($('orTasksGrp')) $('orTasksGrp').hidden = (m === 'hours');
+        state.orConfig = Object.assign({}, state.orConfig || {}, { planMode: m });
+      };
+    }
+
+    function readOrFormCfg(startOverride){
+      return {
+        startDate: startOverride || $('orStart').value || TODAY,
+        endDate: ($('orEnd') && $('orEnd').value >= (startOverride || $('orStart').value || TODAY)) ? $('orEnd').value : isoDate(6),
+        planMode: ($('orPlanMode') && $('orPlanMode').value === 'tasks') ? 'tasks' : 'hours',
+        dailyHours: parseFloat($('orHours') && $('orHours').value) || 4,
+        dailyTasks: Math.max(1, parseInt($('orDailyTasks') && $('orDailyTasks').value, 10) || 3),
+        startHour: ($('orStartHr') && $('orStartHr').value) || '09:00',
+        strategy: ($('orStrat') && $('orStrat').value) || 'balanced'
+      };
+    }
+
     var form = $('orForm');
     if (form){
       form.onsubmit = function(e){
         e.preventDefault();
-        var nextCfg = {
-          startDate: $('orStart').value || TODAY,
-          endDate: $('orEnd').value || isoDate(6),
-          dailyHours: parseFloat($('orHours').value) || 4,
-          startHour: $('orStartHr').value || '09:00',
-          strategy: $('orStrat').value || 'balanced'
-        };
+        var nextCfg = readOrFormCfg(null);
         state.orConfig = nextCfg;
         lastORPreview = buildORPlan(nextCfg, false);
         if (!lastORPreview.totalCandidates) {
@@ -1480,13 +1553,7 @@
     }
     if ($('orReoptBtn')){
       $('orReoptBtn').onclick = function(){
-        var nextCfg = {
-          startDate: TODAY,
-          endDate: ($('orEnd') && $('orEnd').value >= TODAY) ? $('orEnd').value : isoDate(6),
-          dailyHours: parseFloat($('orHours').value) || 4,
-          startHour: $('orStartHr').value || '09:00',
-          strategy: $('orStrat').value || 'balanced'
-        };
+        var nextCfg = readOrFormCfg(TODAY);
         state.orConfig = nextCfg;
         lastORPreview = buildORPlan(nextCfg, true);
         applyORPlan(lastORPreview);
