@@ -36,7 +36,7 @@ window.addEventListener('appinstalled', () => {
 (function () {
   function getVapidPublicKey() {
     var cfg = window.APP_CONFIG || {};
-    return cfg.VAPID_PUBLIC_KEY || 'REPLACE_WITH_YOUR_VAPID_PUBLIC_KEY';
+    return cfg.VAPID_PUBLIC_KEY || 'BKbmmcLTKd95v6f_BU0adtT7KtvFw3yb9CHHj6M3zjPH3KVue2eXFC7FUhH_YpI4_L1rSA9DAEIad1ikEwpMU9I';
   }
 
   function urlBase64ToUint8Array(base64String) {
