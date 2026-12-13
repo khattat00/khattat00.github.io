@@ -160,6 +160,56 @@
   function askNotif(){
     try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
   }
+  function pushTimerSchedule(endTs, mode){
+    if (!window.KhatatPush || !sb || !currentUser || !endTs || endTs <= Date.now()) return;
+    var isFocus = mode !== 'break';
+    var mins = Math.round(timer.totalSec / 60);
+    window.KhatatPush.subscribe(sb, currentUser.id).then(function(ok){
+      if (!ok) return;
+      window.KhatatPush.scheduleNotification(sb, currentUser.id, {
+        refKey: 'focus_timer',
+        kind: 'timer',
+        title: isFocus ? L('Focus session complete', 'انتهت جلسة التركيز') : L('Break finished', 'انتهت الراحة'),
+        body: isFocus ? L(mins + ' minutes logged — ready for a break?', 'تم تسجيل ' + mins + ' دقيقة — جاهز للراحة؟') : L('Ready for another focus session?', 'جاهز لجلسة تركيز جديدة؟'),
+        fireAt: endTs,
+        url: '/pages/dashboard.html#focus'
+      });
+    });
+  }
+  function pushTimerCancel(){
+    if (!window.KhatatPush || !sb || !currentUser) return;
+    window.KhatatPush.cancelNotification(sb, currentUser.id, 'focus_timer');
+  }
+  function syncTaskReminder(task){
+    if (!window.KhatatPush || !sb || !currentUser || !task || !task.id) return;
+    var refKey = 'task_' + task.id;
+    if (task.status === 'done' || !task.dueDate || !task.timeSlot){
+      window.KhatatPush.cancelNotification(sb, currentUser.id, refKey);
+      return;
+    }
+    var dt = new Date(task.dueDate + 'T' + task.timeSlot + ':00');
+    var fireMs = dt.getTime() - 10 * 60 * 1000;
+    if (isNaN(fireMs) || fireMs <= Date.now()){
+      window.KhatatPush.cancelNotification(sb, currentUser.id, refKey);
+      return;
+    }
+    window.KhatatPush.scheduleNotification(sb, currentUser.id, {
+      refKey: refKey,
+      kind: 'task_reminder',
+      title: L('Upcoming task in 10 min', 'مهمة قادمة خلال 10 دقائق'),
+      body: String(task.title || '') + ' · ' + task.timeSlot,
+      fireAt: fireMs,
+      url: '/pages/dashboard.html#planner'
+    });
+  }
+  function syncAllTaskReminders(){
+    if (!window.KhatatPush || !sb || !currentUser) return;
+    (state.tasks || []).forEach(function(tk){
+      if (tk.status !== 'done' && tk.dueDate >= TODAY && tk.timeSlot){
+        syncTaskReminder(tk);
+      }
+    });
+  }
 
   /* ==================== 3. USER PROFILE & SUPABASE GUARD ==================== */
   var CFG = window.APP_CONFIG || {};
@@ -1403,6 +1453,7 @@
 
     plan.applied = true;
     state.orConfig = Object.assign({}, plan.config);
+    syncAllTaskReminders();
     state.smartPlans.unshift({
       id: plan.id,
       createdAt: plan.createdAt,
@@ -1828,15 +1879,18 @@
     if (timer.running){
       timer.leftSec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
       stopTick(); timer.running = false;
+      pushTimerCancel();
     } else {
       if (timer.leftSec <= 0) timer.leftSec = timer.totalSec;
       timer.running = true; endAt = Date.now() + timer.leftSec * 1000;
       startTick(); askNotif();
+      pushTimerSchedule(endAt, timer.mode);
     }
     saveTimer(); updateTimerUI();
   }
   function resetTimer(){
     stopTick(); timer.running = false; endAt = 0;
+    pushTimerCancel();
     timer.leftSec = timer.totalSec; saveTimer(); updateTimerUI();
   }
   function selectMode(min, mode){
@@ -1846,6 +1900,7 @@
   }
   function finishTimer(){
     stopTick(); timer.running = false;
+    pushTimerCancel();
     var wasFocus = timer.mode === 'focus', mins = Math.round(timer.totalSec / 60);
     beep();
     if (wasFocus){
@@ -1895,6 +1950,7 @@
         timer.running = true; endAt = s.endAt;
         timer.leftSec = Math.ceil((endAt - Date.now()) / 1000);
         startTick();
+        pushTimerSchedule(endAt, timer.mode);
       }
     }
   }
@@ -2151,6 +2207,7 @@
       }
       removeSpawned(task);
     }
+    syncTaskReminder(task);
     saveState(); renderAll();
   }
   function toggleTask(id){
@@ -2171,6 +2228,7 @@
   function updateTask(id, patch, msg){
     var task = taskById(id); if (!task) return;
     Object.assign(task, patch);
+    syncTaskReminder(task);
     saveState(); renderAll();
     if (msg) toast(msg);
   }
@@ -2180,10 +2238,11 @@
     if (i < 0) return;
     var task = state.tasks[i];
     state.tasks.splice(i, 1);
+    if (window.KhatatPush && sb && currentUser) window.KhatatPush.cancelNotification(sb, currentUser.id, 'task_' + id);
     saveState(); renderAll();
     toast(L('Task deleted', 'تم حذف المهمة'), {
       label: L('Undo', 'تراجع'),
-      run: function(){ state.tasks.splice(Math.min(i, state.tasks.length), 0, task); saveState(); renderAll(); }
+      run: function(){ state.tasks.splice(Math.min(i, state.tasks.length), 0, task); syncTaskReminder(task); saveState(); renderAll(); }
     });
   }
 
@@ -2490,6 +2549,7 @@
         var idx = state.tasks.findIndex(function(x){ return x.id === tsk.id; });
         if (idx > -1) state.tasks[idx] = data;
       } else state.tasks.unshift(data);
+      syncTaskReminder(data);
       saveState(); closeModal(true); renderAll(); toast(L('Task saved', 'تم حفظ المهمة'));
     };
   }
@@ -3239,6 +3299,9 @@
 
     try {
       await loadUserState();
+      if (window.KhatatPush && sb && currentUser){
+        window.KhatatPush.syncSubscription(sb, currentUser.id);
+      }
       rollover();
       restoreTimer();
       syncFromBrandPrefs();
