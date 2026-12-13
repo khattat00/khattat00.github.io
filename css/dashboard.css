@@ -879,7 +879,7 @@ html[lang=ar] .cmd-hero h2.hero-title { line-height: 1.45; }
   color: var(--on-pr);
   box-shadow: 0 6px 18px rgba(91, 95, 239, .3), inset 0 1px 0 rgba(255, 255, 255, .25);
 }
-.btn-p:hover { filter: brightness(1.07); color: var(--on-pr); box-shadow: 0 10px 24px rgba(91, 95, 239, .38), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.btn-p:hover { background: var(--periwinkle-grad); border-color: transparent; filter: brightness(1.07); color: var(--on-pr); box-shadow: 0 10px 24px rgba(91, 95, 239, .38), inset 0 1px 0 rgba(255, 255, 255, .25); }
 .btn-s { background: var(--surface); }
 .btn-w {
   border-color: var(--pr); background: var(--pr); color: var(--on-pr);
