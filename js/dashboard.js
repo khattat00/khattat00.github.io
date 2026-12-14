@@ -3098,7 +3098,7 @@
       if (timer.mode !== 'focus'){ toast(L('Breaks are not logged', 'فترات الراحة مش بتتحسب ضمن جلسات التركيز')); return; }
       var el = elapsedSec();
       if (el < 60){ toast(L('Focus for at least 1 minute to log a session', 'لازم تكمل دقيقة تركيز على الأقل علشان نسجّل الجلسة')); return; }
-      var mins = Math.round(el / 60);
+      var mins = Math.round(timer.totalSec / 60);
       stopTick(); timer.running = false;
       logFocus(mins, new Date()); resetTimer();
     });
