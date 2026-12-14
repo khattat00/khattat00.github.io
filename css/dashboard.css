@@ -745,7 +745,7 @@ html[dir=rtl].side-collapsed .n.collapse-btn .n-ic .ico, html[dir=rtl].side-coll
   html.side-collapsed .n-lbl,
   html.side-collapsed .db-lvl-tx { display: none; }
   html.side-collapsed .db-side { align-items: center; overflow: visible; padding-inline: 10px; }
-  html.side-collapsed .n { justify-content: center; padding: 8px 0; width: 44px; height: 44px; border-radius: 12px; margin-inline: auto; }
+  html.side-collapsed .n { justify-content: center; padding: 8px 0; width: 44px; height: 44px; border-radius: 12px; margin-inline: auto; flex: none; }
   html.side-collapsed .n:hover { transform: scale(1.06); }
   html.side-collapsed .db-lvl { margin: 8px 0; padding: 6px; border-radius: 50%; }
   html.side-collapsed .n[data-label]:hover::after {
@@ -757,6 +757,31 @@ html[dir=rtl].side-collapsed .n.collapse-btn .n-ic .ico, html[dir=rtl].side-coll
     box-shadow: var(--e3); pointer-events: none; z-index: 999;
     animation: pop-in .18s var(--spring);
   }
+}
+
+/* Keep collapsed sidebar scrollable and collapse/expand button pinned on tablets & short viewports */
+@media (min-width: 901px) and ((hover: none), (pointer: coarse), (max-width: 1200px), (max-height: 840px)) {
+  html.side-collapsed .db-side {
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-bottom: 0;
+  }
+  html.side-collapsed .side-dock-footer {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    padding: 8px 0 12px;
+    background: var(--surface);
+    z-index: 2;
+  }
+  html.side-collapsed .n[data-label]:hover::after { display: none; }
+}
+
+@media (min-width: 901px) and (max-height: 780px) {
+  .db-side { padding-top: 10px; gap: 1px; }
+  html.side-collapsed .n { width: 40px; height: 38px; min-height: 38px; }
+  .db-lvl { margin: 6px 0; padding: 8px; }
+  html.side-collapsed .db-lvl { margin: 6px 0; padding: 4px; }
 }
 
 /* ---------- 6. Main workspace & page header ---------- */
