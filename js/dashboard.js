@@ -160,56 +160,6 @@
   function askNotif(){
     try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
   }
-  function pushTimerSchedule(endTs, mode){
-    if (!window.KhatatPush || !sb || !currentUser || !endTs || endTs <= Date.now()) return;
-    var isFocus = mode !== 'break';
-    var mins = Math.round(timer.totalSec / 60);
-    window.KhatatPush.subscribe(sb, currentUser.id).then(function(ok){
-      if (!ok) return;
-      window.KhatatPush.scheduleNotification(sb, currentUser.id, {
-        refKey: 'focus_timer',
-        kind: 'timer',
-        title: isFocus ? L('Focus session complete', 'انتهت جلسة التركيز') : L('Break finished', 'انتهت الراحة'),
-        body: isFocus ? L(mins + ' minutes logged — ready for a break?', 'تم تسجيل ' + mins + ' دقيقة — جاهز للراحة؟') : L('Ready for another focus session?', 'جاهز لجلسة تركيز جديدة؟'),
-        fireAt: endTs,
-        url: '/pages/dashboard.html#focus'
-      });
-    });
-  }
-  function pushTimerCancel(){
-    if (!window.KhatatPush || !sb || !currentUser) return;
-    window.KhatatPush.cancelNotification(sb, currentUser.id, 'focus_timer');
-  }
-  function syncTaskReminder(task){
-    if (!window.KhatatPush || !sb || !currentUser || !task || !task.id) return;
-    var refKey = 'task_' + task.id;
-    if (task.status === 'done' || !task.dueDate || !task.timeSlot){
-      window.KhatatPush.cancelNotification(sb, currentUser.id, refKey);
-      return;
-    }
-    var dt = new Date(task.dueDate + 'T' + task.timeSlot + ':00');
-    var fireMs = dt.getTime() - 10 * 60 * 1000;
-    if (isNaN(fireMs) || fireMs <= Date.now()){
-      window.KhatatPush.cancelNotification(sb, currentUser.id, refKey);
-      return;
-    }
-    window.KhatatPush.scheduleNotification(sb, currentUser.id, {
-      refKey: refKey,
-      kind: 'task_reminder',
-      title: L('Upcoming task in 10 min', 'مهمة قادمة خلال 10 دقائق'),
-      body: String(task.title || '') + ' · ' + task.timeSlot,
-      fireAt: fireMs,
-      url: '/pages/dashboard.html#planner'
-    });
-  }
-  function syncAllTaskReminders(){
-    if (!window.KhatatPush || !sb || !currentUser) return;
-    (state.tasks || []).forEach(function(tk){
-      if (tk.status !== 'done' && tk.dueDate >= TODAY && tk.timeSlot){
-        syncTaskReminder(tk);
-      }
-    });
-  }
 
   /* ==================== 3. USER PROFILE & SUPABASE GUARD ==================== */
   var CFG = window.APP_CONFIG || {};
@@ -411,7 +361,7 @@
       dailyReviews: [],
       weeklyReviews: [],
       smartPlans: [],
-      orConfig: { startDate: TODAY, endDate: isoDate(6), planMode: "hours", dailyHours: 4, dailyTasks: 3, startHour: "09:00", strategy: "balanced" }
+      orConfig: { startDate: TODAY, endDate: isoDate(6), dailyHours: 4, startHour: "09:00", strategy: "balanced" }
     };
   }
 
@@ -953,12 +903,8 @@
     var start = cfg.startDate || TODAY;
     var end = cfg.endDate && cfg.endDate >= start ? cfg.endDate : addDays(start, 6);
     var totalDays = Math.min(45, Math.max(1, daysBetween(start, end) + 1));
-    var planMode = cfg.planMode === 'tasks' ? 'tasks' : 'hours';
+    var dailyCapMin = Math.max(30, Math.round((parseFloat(cfg.dailyHours) || 4) * 60));
     var startMin = timeToMin(cfg.startHour || '09:00');
-    var dailyCapTasks = Math.max(1, parseInt(cfg.dailyTasks, 10) || 3);
-    var dailyCapMin = planMode === 'tasks'
-      ? Math.max(60, 1440 - startMin)
-      : Math.max(30, Math.round((parseFloat(cfg.dailyHours) || 4) * 60));
     var strategy = cfg.strategy || 'balanced';
 
     // Exclude auto-generated OR child tasks if their parent task still exists
@@ -983,26 +929,24 @@
 
     // Expand tasks with chapters into individual chapter units for OR scheduling
     var candidates = [];
-    filteredTasks.forEach(function(tk, tkSeq){
+    filteredTasks.forEach(function(tk){
       var prW = tk.priority === 'h' ? 3 : (tk.priority === 'm' ? 2 : 1);
       var due = tk.dueDate || end;
       var daysToDue = Math.max(0.5, daysBetween(start, due) + 1);
       var isOverdue = due < TODAY;
       var chs = Array.isArray(tk.chapters) ? tk.chapters : [];
-      var taskDiff = tk.difficulty || 3;
-      var taskUrgency = (isOverdue ? 60 : 0) + (36 / daysToDue) + (prW * 12);
-      if (strategy === 'deadline') taskUrgency += (50 / daysToDue);
-      else if (strategy === 'hardest_first') taskUrgency += (taskDiff * 10);
-      else taskUrgency += (taskDiff * 4);
 
       if (chs.length > 0) {
         chs.forEach(function(ch, idx){
           if (ch.done) return;
-          var diff = ch.difficulty || taskDiff;
+          var diff = ch.difficulty || tk.difficulty || 3;
           var rem = Math.max(15, ch.estimatedMin || 60);
+          var urgency = (isOverdue ? 60 : 0) + (36 / daysToDue) + (prW * 12);
+          if (strategy === 'deadline') urgency += (50 / daysToDue);
+          else if (strategy === 'hardest_first') urgency += (diff * 10);
+          else urgency += (diff * 4);
           candidates.push({
             task: tk,
-            taskSeq: tkSeq,
             chapterId: ch.id,
             chapterIndex: idx + 1,
             chapterTotal: chs.length,
@@ -1013,15 +957,19 @@
             diff: diff,
             due: due,
             isOverdue: isOverdue,
-            taskScore: taskUrgency,
-            remAfterMin: 0
+            score: urgency,
+            orderBias: idx * 0.01
           });
         });
       } else {
+        var diff = tk.difficulty || 3;
         var rem = Math.max(15, (tk.estimatedMin || 30) - (tk.actualMin || 0));
+        var urgency = (isOverdue ? 60 : 0) + (36 / daysToDue) + (prW * 12);
+        if (strategy === 'deadline') urgency += (50 / daysToDue);
+        else if (strategy === 'hardest_first') urgency += (diff * 10);
+        else urgency += (diff * 4);
         candidates.push({
           task: tk,
-          taskSeq: tkSeq,
           chapterId: '',
           chapterIndex: 0,
           chapterTotal: 0,
@@ -1029,48 +977,26 @@
           unitTitle: tk.title,
           remMin: rem,
           prW: prW,
-          diff: taskDiff,
+          diff: diff,
           due: due,
           isOverdue: isOverdue,
-          taskScore: taskUrgency,
-          remAfterMin: 0
+          score: urgency,
+          orderBias: 0
         });
       }
     });
 
-    // Keep chapters of the same task strictly ordered from first to last
     candidates.sort(function(a, b){
-      if (a.task.id === b.task.id) return a.chapterIndex - b.chapterIndex;
-      if (Math.abs(b.taskScore - a.taskScore) > 0.5) return b.taskScore - a.taskScore;
-      if (a.due !== b.due) return a.due < b.due ? -1 : 1;
-      return a.taskSeq - b.taskSeq;
+      if (Math.abs(b.score - a.score) > 0.5) return b.score - a.score;
+      return a.orderBias - b.orderBias;
     });
-
-    // Compute remaining minutes and count of subsequent chapters in the same task
-    var taskRemMap = {};
-    var taskRemCntMap = {};
-    for (var ci = candidates.length - 1; ci >= 0; ci--) {
-      var cItem = candidates[ci];
-      if (cItem.chapterId) {
-        cItem.remAfterMin = taskRemMap[cItem.task.id] || 0;
-        cItem.remAfterCount = taskRemCntMap[cItem.task.id] || 0;
-        taskRemMap[cItem.task.id] = cItem.remAfterMin + cItem.remMin;
-        taskRemCntMap[cItem.task.id] = cItem.remAfterCount + 1;
-      } else {
-        cItem.remAfterCount = 0;
-      }
-    }
 
     var days = [];
     for (var i = 0; i < totalDays; i++){
       var iso = addDays(start, i);
-      days.push({ date: iso, usedMin: 0, capMin: dailyCapMin, usedTasks: 0, capTasks: dailyCapTasks, items: [], lastCat: '', hardCount: 0 });
+      days.push({ date: iso, usedMin: 0, capMin: dailyCapMin, items: [], lastCat: '', hardCount: 0 });
     }
 
-    var totalAllReqMin = sum(candidates.map(function(c){ return c.remMin; }));
-    var idealDayMin = Math.max(30, Math.ceil(totalAllReqMin / totalDays));
-    var idealDayTasks = Math.max(1, Math.ceil(candidates.length / totalDays));
-    var taskMinDayIdx = {};
     var unplaced = [];
     var missedDeadlineUnits = 0;
     var reasons = [];
@@ -1079,55 +1005,27 @@
       var tk = cand.task;
       var remaining = cand.remMin;
       var chosenParts = [];
-      var minD = cand.chapterId ? (taskMinDayIdx[tk.id] || 0) : 0;
 
       // Try single-day placement first, prioritizing days on or before deadline (cand.due)
-      // and never placing a chapter on a day earlier than the previous chapter of the same task
       var singleBestIdx = -1;
       var singleBestCost = Infinity;
-      if (remaining <= dailyCapMin && minD < days.length) {
+      if (remaining <= dailyCapMin) {
         for (var pass = 0; pass < 2 && singleBestIdx < 0; pass++) {
           var enforceDue = (pass === 0);
-          for (var d = minD; d < days.length; d++){
+          for (var d = 0; d < days.length; d++){
             var day = days[d];
             if (enforceDue && day.date > cand.due) continue;
-            if (planMode === 'tasks' && day.usedTasks >= day.capTasks) continue;
             var breakMin = day.items.length > 0 ? 10 : 0;
             var neededMin = remaining + breakMin;
             if (day.usedMin + neededMin > day.capMin) continue;
             if (day.items.length > 0 && startMin + day.usedMin + neededMin > 1440) continue;
 
-            var loadRatio = planMode === 'tasks' ? (day.usedTasks / day.capTasks) : (day.usedMin / day.capMin);
+            var loadRatio = day.usedMin / day.capMin;
             var latePenalty = day.date > cand.due ? (daysBetween(cand.due, day.date) * 120) : 0;
             var hardPenalty = (cand.diff >= 4 && day.hardCount >= 1) ? 20 * day.hardCount : 0;
-            var overIdealRatio = planMode === 'tasks'
-              ? Math.max(0, (day.usedTasks + 1) - idealDayTasks) / day.capTasks
-              : Math.max(0, (day.usedMin + neededMin) - idealDayMin) / day.capMin;
-            var overIdealPenalty = overIdealRatio * 40;
-            var catPenalty = (day.lastCat && day.lastCat === tk.categoryId && (strategy !== 'balanced' || overIdealRatio > 0)) ? 10 : 0;
-            var dayOrderBias = d * 2.5;
-
-            var starvePenalty = 0;
-            if (cand.chapterId && cand.remAfterCount > 0 && d > minD) {
-              if (planMode === 'tasks') {
-                var tasksCapAfter = Math.max(0, day.capTasks - (day.usedTasks + 1));
-                for (var kt = d + 1; kt < days.length; kt++) {
-                  if (enforceDue && days[kt].date > cand.due) break;
-                  tasksCapAfter += Math.max(0, days[kt].capTasks - days[kt].usedTasks);
-                }
-                if (tasksCapAfter < cand.remAfterCount) starvePenalty = 1000;
-              } else {
-                var capAfter = Math.max(0, day.capMin - (day.usedMin + neededMin));
-                for (var k = d + 1; k < days.length; k++) {
-                  if (enforceDue && days[k].date > cand.due) break;
-                  capAfter += Math.max(0, days[k].capMin - days[k].usedMin - (days[k].items.length > 0 ? 10 : 0));
-                }
-                if (capAfter < cand.remAfterMin) starvePenalty = 1000;
-              }
-            }
-
-            var cost = latePenalty + hardPenalty + catPenalty + dayOrderBias + starvePenalty +
-              (strategy === 'balanced' ? (overIdealPenalty + loadRatio * 10) : (loadRatio * 15));
+            var catPenalty = (day.lastCat && day.lastCat === tk.categoryId) ? 10 : 0;
+            var dayOrderBias = (strategy === 'deadline' || strategy === 'hardest_first') ? (d * 2.5) : (loadRatio * 20);
+            var cost = latePenalty + hardPenalty + catPenalty + dayOrderBias + (loadRatio * 15);
             if (cost < singleBestCost){ singleBestCost = cost; singleBestIdx = d; }
           }
         }
@@ -1164,20 +1062,16 @@
         };
         chosen.items.push(partObj);
         chosen.usedMin += remaining + chosenBreak;
-        chosen.usedTasks += 1;
         chosen.lastCat = tk.categoryId;
         if (cand.diff >= 4) chosen.hardCount++;
-        if (cand.chapterId) taskMinDayIdx[tk.id] = singleBestIdx;
         remaining = 0;
       } else {
-        // Split across days: first pass only days <= cand.due, second pass any days, starting from minD
-        var lastSplitDayIdx = minD;
+        // Split across days: first pass only days <= cand.due, second pass any days
         for (var pass2 = 0; pass2 < 2 && remaining > 0; pass2++) {
           var enforceDue2 = (pass2 === 0);
-          for (var d2 = minD; d2 < days.length && remaining > 0; d2++){
+          for (var d2 = 0; d2 < days.length && remaining > 0; d2++){
             var day2 = days[d2];
             if (enforceDue2 && day2.date > cand.due) continue;
-            if (planMode === 'tasks' && day2.usedTasks >= day2.capTasks) continue;
             var brk2 = day2.items.length > 0 ? 10 : 0;
             var freeMin = day2.capMin - day2.usedMin - brk2;
             var timeLeftInDay = 1440 - (startMin + day2.usedMin + brk2);
@@ -1212,11 +1106,9 @@
             };
             day2.items.push(pObj);
             day2.usedMin += chunk + brk2;
-            day2.usedTasks += 1;
             day2.lastCat = tk.categoryId;
             if (cand.diff >= 4) day2.hardCount++;
             chosenParts.push(pObj);
-            lastSplitDayIdx = d2;
             remaining -= chunk;
           }
         }
@@ -1239,41 +1131,29 @@
           });
           if (anyLate) missedDeadlineUnits++;
         }
-        if (cand.chapterId) {
-          taskMinDayIdx[tk.id] = remaining > 0 ? days.length : lastSplitDayIdx;
-        }
         if (remaining > 0) unplaced.push({ task: tk, unitTitle: cand.unitTitle, remMin: remaining });
       }
     });
 
     var totalReqMin = sum(candidates.map(function(c){ return c.remMin; }));
     var totalCapMin = totalDays * dailyCapMin;
-    var totalCapTasks = totalDays * dailyCapTasks;
     var scheduledSessions = sum(days.map(function(d){ return d.items.length; }));
     var scheduledCount = candidates.length - unplaced.length;
-    var utilPct = planMode === 'tasks'
-      ? (totalCapTasks ? Math.min(100, Math.round((scheduledCount / totalCapTasks) * 100)) : 0)
-      : (totalCapMin ? Math.min(100, Math.round((sum(days.map(function(d){ return d.usedMin; })) / totalCapMin) * 100)) : 0);
+    var utilPct = totalCapMin ? Math.min(100, Math.round((sum(days.map(function(d){ return d.usedMin; })) / totalCapMin) * 100)) : 0;
 
-    // Compute recommended daily hours or tasks to finish all units before their deadlines
+    // Compute recommended daily hours to finish all units before their deadlines
     var maxNeededDailyHours = parseFloat(cfg.dailyHours) || 4;
-    var maxNeededDailyTasks = dailyCapTasks;
     var byDeadline = {};
-    var byDeadlineCnt = {};
     candidates.forEach(function(c){
       var dKey = c.due < start ? start : c.due;
       byDeadline[dKey] = (byDeadline[dKey] || 0) + c.remMin;
-      byDeadlineCnt[dKey] = (byDeadlineCnt[dKey] || 0) + 1;
     });
-    var cumMin = 0, cumCnt = 0;
+    var cumMin = 0;
     Object.keys(byDeadline).sort().forEach(function(dKey){
       cumMin += byDeadline[dKey];
-      cumCnt += byDeadlineCnt[dKey];
       var availDays = Math.max(1, daysBetween(start, dKey) + 1);
       var reqHrs = (cumMin / 60) / availDays;
-      var reqTasks = cumCnt / availDays;
       if (reqHrs > maxNeededDailyHours) maxNeededDailyHours = Math.ceil(reqHrs * 2) / 2;
-      if (reqTasks > maxNeededDailyTasks) maxNeededDailyTasks = Math.ceil(reqTasks);
     });
 
     var feasibleOk = candidates.length > 0 && unplaced.length === 0 && missedDeadlineUnits === 0;
@@ -1281,11 +1161,8 @@
       ? L('No pending tasks or chapters to schedule.', 'لا توجد مهام أو شباتر غير منجزة لجدولتها.')
       : (feasibleOk
           ? L('Feasible Plan ✓ All ' + candidates.length + ' unit(s) finish before their deadlines.', 'خطة ممكنة ✓ تقدر تخلص كل المهام والشباتر (' + candidates.length + ') قبل معاد الديدلاين!')
-          : (planMode === 'tasks'
-              ? L('Tight Deadline ⚠ Increase daily tasks to ~' + maxNeededDailyTasks + ' task(s)/day or extend end date to finish everything on time.',
-                  'الوقت ضيق قبل الديدلاين ⚠ محتاج تزود عدد المهمات اليومية إلى حوالي ' + maxNeededDailyTasks + ' مهمة/يوم أو تمد الفترة عشان تلحق تخلص كله في معاده.')
-              : L('Tight Deadline ⚠ Increase daily study hours to ~' + maxNeededDailyHours + 'h/day or extend end date to finish everything on time.',
-                  'الوقت ضيق قبل الديدلاين ⚠ محتاج تزود ساعات المذاكرة اليومية إلى حوالي ' + maxNeededDailyHours + ' ساعة/يوم أو تمد الفترة عشان تلحق تخلص كله في معاده.')));
+          : L('Tight Deadline ⚠ Increase daily study hours to ~' + maxNeededDailyHours + 'h/day or extend end date to finish everything on time.',
+              'الوقت ضيق قبل الديدلاين ⚠ محتاج تزود ساعات المذاكرة اليومية إلى حوالي ' + maxNeededDailyHours + ' ساعة/يوم أو تمد الفترة عشان تلحق تخلص كله في معاده.'));
 
     if (!candidates.length) {
       reasons.push(L(
@@ -1299,9 +1176,6 @@
       ));
     }
     if (candidates.length) {
-      reasons.push(planMode === 'tasks'
-        ? L('Quantity Mode (By Tasks): up to ' + dailyCapTasks + ' task(s)/chapter(s) per day.', 'وضع الكم (بعدد المهمات): بحد أقصى ' + dailyCapTasks + ' مهمة/شابتر في اليوم.')
-        : L('Quality Mode (By Hours): within ' + (parseFloat(cfg.dailyHours) || 4) + 'h/day study budget.', 'وضع الكيف (بعدد الساعات): في حدود ' + (parseFloat(cfg.dailyHours) || 4) + ' ساعة مذاكرة يومياً.'));
       reasons.push(L(
         'Scheduled ' + scheduledCount + '/' + candidates.length + ' unit(s) into ' + scheduledSessions + ' session(s) across ' + totalDays + ' days (' + utilPct + '% capacity).',
         'تم توزيع ' + scheduledCount + ' من أصل ' + candidates.length + ' وحدة/شابتر على ' + scheduledSessions + ' جلسة خلال ' + totalDays + ' أيام (استغلال ' + utilPct + '% من السعة).'
@@ -1453,7 +1327,6 @@
 
     plan.applied = true;
     state.orConfig = Object.assign({}, plan.config);
-    syncAllTaskReminders();
     state.smartPlans.unshift({
       id: plan.id,
       createdAt: plan.createdAt,
@@ -1483,29 +1356,19 @@
   function renderOptCard(){
     var box = $('optCard');
     if (!box) return;
-    var cfg = state.orConfig || { startDate: TODAY, endDate: isoDate(6), planMode: 'hours', dailyHours: 4, dailyTasks: 3, startHour: '09:00', strategy: 'balanced' };
-    var pMode = cfg.planMode === 'tasks' ? 'tasks' : 'hours';
+    var cfg = state.orConfig || { startDate: TODAY, endDate: isoDate(6), dailyHours: 4, startHour: '09:00', strategy: 'balanced' };
     var plan = lastORPreview;
 
     var html = '<div class="or-head">' +
       '<div><h2>' + L('Operations Research Smart Scheduler', 'المخطط الذكي (بحوث العمليات)') + '</h2>' +
-      '<small style="color:var(--tx2)">' + L('Distributes subjects & chapters in order by your daily hours or task count so you finish before every deadline.', 'يوزع المواد والشباتر بالترتيب حسب ساعاتك المتاحة أو عدد المهمات اليومي عشان تخلص قبل الديدلاين.') + '</small></div>' +
+      '<small style="color:var(--tx2)">' + L('Distributes subjects & chapters across your available hours so you finish every unit before its deadline.', 'يوزع المواد والشباتر حسب صعوبتها ووقتها وساعاتك المتاحة عشان تخلص كل المهام قبل معاد الديدلاين.') + '</small></div>' +
       '<span class="badge">' + L('OR Engine', 'محرك بحوث العمليات') + '</span>' +
     '</div>' +
     '<form id="orForm">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">' +
-        '<span style="font-size:var(--fs-xs);font-weight:700;color:var(--tx2)">' + L('Planning Basis (Quality vs. Quantity):', 'طريقة إنشاء الخطة (الكيف أم الكم):') + '</span>' +
-        '<div class="seg" id="orModeSeg" role="group" aria-label="' + esc(L('Planning Mode', 'طريقة التوزيع')) + '">' +
-          '<button type="button" data-or-mode="hours" class="' + (pMode === 'hours' ? 'on' : '') + '"><svg class="ico"><use href="#i-clock"/></svg><span>' + L('Quality (By Hours)', 'الكيف (بعدد الساعات)') + '</span></button>' +
-          '<button type="button" data-or-mode="tasks" class="' + (pMode === 'tasks' ? 'on' : '') + '"><svg class="ico"><use href="#i-checksq"/></svg><span>' + L('Quantity (By Tasks)', 'الكم (بعدد المهمات)') + '</span></button>' +
-        '</div>' +
-      '</div>' +
-      '<input type="hidden" id="orPlanMode" value="' + pMode + '">' +
       '<div class="or-controls">' +
         '<div class="f-grp"><label for="orStart">' + L('Start Date', 'من تاريخ') + '</label><input type="date" id="orStart" value="' + esc(cfg.startDate || TODAY) + '"></div>' +
         '<div class="f-grp"><label for="orEnd">' + L('End Date', 'إلى تاريخ') + '</label><input type="date" id="orEnd" value="' + esc(cfg.endDate || isoDate(6)) + '"></div>' +
-        '<div class="f-grp" id="orHoursGrp"' + (pMode === 'tasks' ? ' hidden' : '') + '><label for="orHours">' + L('Daily Study Hours', 'ساعات المذاكرة يومياً') + '</label><input type="number" id="orHours" min="1" max="16" step="0.5" value="' + esc(cfg.dailyHours || 4) + '"></div>' +
-        '<div class="f-grp" id="orTasksGrp"' + (pMode === 'hours' ? ' hidden' : '') + '><label for="orDailyTasks">' + L('Tasks / Chapters per Day', 'عدد المهمات / الشباتر يومياً') + '</label><input type="number" id="orDailyTasks" min="1" max="20" step="1" value="' + esc(cfg.dailyTasks || 3) + '"></div>' +
+        '<div class="f-grp"><label for="orHours">' + L('Daily Study Hours', 'ساعات المذاكرة يومياً') + '</label><input type="number" id="orHours" min="1" max="16" step="0.5" value="' + esc(cfg.dailyHours || 4) + '"></div>' +
         '<div class="f-grp"><label for="orStartHr">' + L('Day Starts At', 'بداية اليوم') + '</label><input type="time" id="orStartHr" value="' + esc(cfg.startHour || '09:00') + '"></div>' +
         '<div class="f-grp"><label for="orStrat">' + L('Optimization Mode', 'استراتيجية التوزيع') + '</label><select id="orStrat">' +
           '<option value="balanced" ' + (cfg.strategy === 'balanced' ? 'selected' : '') + '>' + L('Balanced Load & Difficulty', 'توازن بين الحجم والصعوبة') + '</option>' +
@@ -1538,11 +1401,8 @@
       '<div>' +
         plan.days.filter(function(d){ return d.items.length > 0; }).map(function(d){
           var dayLabel = d.date === TODAY ? L('Today', 'النهاردة') : (d.date === addDays(TODAY, 1) ? L('Tomorrow', 'بكرة') : fmtDay(d.date));
-          var dayCapBadge = (plan.config && plan.config.planMode === 'tasks')
-            ? (d.items.length + ' / ' + d.capTasks + ' ' + L('tasks', 'مهام') + ' · ' + fmtDur(d.usedMin))
-            : (fmtDur(d.usedMin) + ' / ' + fmtDur(d.capMin));
           return '<div class="or-day-group">' +
-            '<div class="or-day-head"><span>' + esc(dayLabel) + ' <small style="color:var(--tx2);font-weight:600">(' + esc(d.date) + ')</small></span><span class="badge num-tab">' + esc(dayCapBadge) + '</span></div>' +
+            '<div class="or-day-head"><span>' + esc(dayLabel) + ' <small style="color:var(--tx2);font-weight:600">(' + esc(d.date) + ')</small></span><span class="badge num-tab">' + esc(fmtDur(d.usedMin)) + ' / ' + esc(fmtDur(d.capMin)) + '</span></div>' +
             d.items.map(function(it){
               var cat = catObj(it.categoryId);
               var actionLine = lang === 'ar'
@@ -1560,37 +1420,17 @@
 
     box.innerHTML = html;
 
-    var modeSeg = $('orModeSeg');
-    if (modeSeg){
-      modeSeg.onclick = function(e){
-        var b = e.target.closest('button[data-or-mode]');
-        if (!b) return;
-        var m = b.dataset.orMode === 'tasks' ? 'tasks' : 'hours';
-        if ($('orPlanMode')) $('orPlanMode').value = m;
-        modeSeg.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
-        if ($('orHoursGrp')) $('orHoursGrp').hidden = (m === 'tasks');
-        if ($('orTasksGrp')) $('orTasksGrp').hidden = (m === 'hours');
-        state.orConfig = Object.assign({}, state.orConfig || {}, { planMode: m });
-      };
-    }
-
-    function readOrFormCfg(startOverride){
-      return {
-        startDate: startOverride || $('orStart').value || TODAY,
-        endDate: ($('orEnd') && $('orEnd').value >= (startOverride || $('orStart').value || TODAY)) ? $('orEnd').value : isoDate(6),
-        planMode: ($('orPlanMode') && $('orPlanMode').value === 'tasks') ? 'tasks' : 'hours',
-        dailyHours: parseFloat($('orHours') && $('orHours').value) || 4,
-        dailyTasks: Math.max(1, parseInt($('orDailyTasks') && $('orDailyTasks').value, 10) || 3),
-        startHour: ($('orStartHr') && $('orStartHr').value) || '09:00',
-        strategy: ($('orStrat') && $('orStrat').value) || 'balanced'
-      };
-    }
-
     var form = $('orForm');
     if (form){
       form.onsubmit = function(e){
         e.preventDefault();
-        var nextCfg = readOrFormCfg(null);
+        var nextCfg = {
+          startDate: $('orStart').value || TODAY,
+          endDate: $('orEnd').value || isoDate(6),
+          dailyHours: parseFloat($('orHours').value) || 4,
+          startHour: $('orStartHr').value || '09:00',
+          strategy: $('orStrat').value || 'balanced'
+        };
         state.orConfig = nextCfg;
         lastORPreview = buildORPlan(nextCfg, false);
         if (!lastORPreview.totalCandidates) {
@@ -1604,7 +1444,13 @@
     }
     if ($('orReoptBtn')){
       $('orReoptBtn').onclick = function(){
-        var nextCfg = readOrFormCfg(TODAY);
+        var nextCfg = {
+          startDate: TODAY,
+          endDate: ($('orEnd') && $('orEnd').value >= TODAY) ? $('orEnd').value : isoDate(6),
+          dailyHours: parseFloat($('orHours').value) || 4,
+          startHour: $('orStartHr').value || '09:00',
+          strategy: $('orStrat').value || 'balanced'
+        };
         state.orConfig = nextCfg;
         lastORPreview = buildORPlan(nextCfg, true);
         applyORPlan(lastORPreview);
@@ -1626,10 +1472,6 @@
         var da = a.status === 'done' ? 1 : 0, db = b.status === 'done' ? 1 : 0;
         if (da !== db) return da - db;
         if (a.dueDate !== b.dueDate) return (a.dueDate || '9') < (b.dueDate || '9') ? -1 : 1;
-        if ((a.timeSlot || '') !== (b.timeSlot || '')){
-          if (!a.timeSlot) return 1; if (!b.timeSlot) return -1;
-          return a.timeSlot < b.timeSlot ? -1 : 1;
-        }
         return PR_ORDER[a.priority] - PR_ORDER[b.priority];
       });
       box.innerHTML = tasks.length ? tasks.map(function(x){ return taskRowHTML(x, x.isTop3); }).join('') : emptyOrSearch((state.tasks.length ? 'No matching tasks' : 'Add your first task to get started'), (state.tasks.length ? 'لا توجد مهام مطابقة للفلتر' : 'ابدأ بإضافة أول مهمة'));
@@ -1879,18 +1721,15 @@
     if (timer.running){
       timer.leftSec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
       stopTick(); timer.running = false;
-      pushTimerCancel();
     } else {
       if (timer.leftSec <= 0) timer.leftSec = timer.totalSec;
       timer.running = true; endAt = Date.now() + timer.leftSec * 1000;
       startTick(); askNotif();
-      pushTimerSchedule(endAt, timer.mode);
     }
     saveTimer(); updateTimerUI();
   }
   function resetTimer(){
     stopTick(); timer.running = false; endAt = 0;
-    pushTimerCancel();
     timer.leftSec = timer.totalSec; saveTimer(); updateTimerUI();
   }
   function selectMode(min, mode){
@@ -1900,7 +1739,6 @@
   }
   function finishTimer(){
     stopTick(); timer.running = false;
-    pushTimerCancel();
     var wasFocus = timer.mode === 'focus', mins = Math.round(timer.totalSec / 60);
     beep();
     if (wasFocus){
@@ -1950,7 +1788,6 @@
         timer.running = true; endAt = s.endAt;
         timer.leftSec = Math.ceil((endAt - Date.now()) / 1000);
         startTick();
-        pushTimerSchedule(endAt, timer.mode);
       }
     }
   }
@@ -2207,7 +2044,6 @@
       }
       removeSpawned(task);
     }
-    syncTaskReminder(task);
     saveState(); renderAll();
   }
   function toggleTask(id){
@@ -2228,7 +2064,6 @@
   function updateTask(id, patch, msg){
     var task = taskById(id); if (!task) return;
     Object.assign(task, patch);
-    syncTaskReminder(task);
     saveState(); renderAll();
     if (msg) toast(msg);
   }
@@ -2238,11 +2073,10 @@
     if (i < 0) return;
     var task = state.tasks[i];
     state.tasks.splice(i, 1);
-    if (window.KhatatPush && sb && currentUser) window.KhatatPush.cancelNotification(sb, currentUser.id, 'task_' + id);
     saveState(); renderAll();
     toast(L('Task deleted', 'تم حذف المهمة'), {
       label: L('Undo', 'تراجع'),
-      run: function(){ state.tasks.splice(Math.min(i, state.tasks.length), 0, task); syncTaskReminder(task); saveState(); renderAll(); }
+      run: function(){ state.tasks.splice(Math.min(i, state.tasks.length), 0, task); saveState(); renderAll(); }
     });
   }
 
@@ -2549,7 +2383,6 @@
         var idx = state.tasks.findIndex(function(x){ return x.id === tsk.id; });
         if (idx > -1) state.tasks[idx] = data;
       } else state.tasks.unshift(data);
-      syncTaskReminder(data);
       saveState(); closeModal(true); renderAll(); toast(L('Task saved', 'تم حفظ المهمة'));
     };
   }
@@ -2862,7 +2695,7 @@
 
   function bindEvents(){
     var colBtn = $('sideCollapseBtn'), KEY = 'brand_sidebar_collapsed';
-    try { if (localStorage.getItem(KEY) === '1' && innerWidth > 900) root.classList.add('side-collapsed'); } catch (e) {}
+    try { if (localStorage.getItem(KEY) === '1' && innerWidth > 1024) root.classList.add('side-collapsed'); } catch (e) {}
     syncSidebarLabels();
     if (colBtn){
       colBtn.addEventListener('click', function(){
@@ -3098,7 +2931,7 @@
       if (timer.mode !== 'focus'){ toast(L('Breaks are not logged', 'فترات الراحة مش بتتحسب ضمن جلسات التركيز')); return; }
       var el = elapsedSec();
       if (el < 60){ toast(L('Focus for at least 1 minute to log a session', 'لازم تكمل دقيقة تركيز على الأقل علشان نسجّل الجلسة')); return; }
-      var mins = Math.round(timer.totalSec / 60);
+      var mins = Math.round(el / 60);
       stopTick(); timer.running = false;
       logFocus(mins, new Date()); resetTimer();
     });
@@ -3191,7 +3024,6 @@
     function runSearchAction(idx){
       var item = spItems[idx]; if (!item) return;
       closeSearchPop();
-      if (typeof window.__khatatCollapseSearch === 'function') window.__khatatCollapseSearch();
       if (item.type === 'task') openTaskModal(item.id);
       else if (item.type === 'view') switchView(item.view);
       else if (item.type === 'create') openTaskModal(null, { title: item.title });
@@ -3221,8 +3053,23 @@
       } else if (e.key === 'Enter' && spIndex >= 0){ e.preventDefault(); runSearchAction(spIndex); }
     });
 
-    $('burger').addEventListener('click', function(e){ e.stopPropagation(); $('side').classList.toggle('open'); });
-    $('main').addEventListener('click', function(){ $('side').classList.remove('open'); });
+    function setSideOpen(open){
+      if (window.KhatatSidebar) { window.KhatatSidebar.setOpen(open); return; }
+      var s = $('side'); if (s) s.classList.toggle('open', !!open);
+      root.classList.toggle('side-open', !!open);
+      if (document.body) document.body.classList.toggle('side-open', !!open);
+    }
+    $('burger').addEventListener('click', function(e){ e.stopPropagation(); setSideOpen(!$('side').classList.contains('open')); });
+    $('main').addEventListener('click', function(){ setSideOpen(false); });
+    if ($('side')) $('side').addEventListener('click', function(e){ if (e.target.closest('a.n') && window.innerWidth <= 1024) setSideOpen(false); });
+    window.addEventListener('resize', function(){
+      if (window.innerWidth <= 1024) root.classList.remove('side-collapsed');
+      else {
+        setSideOpen(false);
+        try { if (localStorage.getItem(KEY) === '1') root.classList.add('side-collapsed'); } catch (e) {}
+      }
+      syncSidebarLabels();
+    });
     $('notifBtn').addEventListener('click', function(e){ e.stopPropagation(); $('notifPop').classList.toggle('open'); });
     $('closeNotif').addEventListener('click', function(){ $('notifPop').classList.remove('open'); });
 
@@ -3230,7 +3077,7 @@
       if (e.key === 'Escape'){
         if (modalOpen){ closeModal(); return; }
         if ($('notifPop').classList.contains('open')){ $('notifPop').classList.remove('open'); return; }
-        if ($('side').classList.contains('open')){ $('side').classList.remove('open'); return; }
+        if ($('side').classList.contains('open')){ setSideOpen(false); return; }
         if (document.activeElement === $('q')){ if ($('q').value){ $('q').value = ''; searchQuery = ''; renderAll(); } else $('q').blur(); }
         return;
       }
@@ -3299,9 +3146,6 @@
 
     try {
       await loadUserState();
-      if (window.KhatatPush && sb && currentUser){
-        window.KhatatPush.syncSubscription(sb, currentUser.id);
-      }
       rollover();
       restoreTimer();
       syncFromBrandPrefs();
