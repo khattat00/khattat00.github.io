@@ -1,8 +1,8 @@
 /* =====================================================================
    KHATAT — index.css
    Royal Cobalt Fluted Hero + Crisp Porcelain Feature Grid
-   SVGator-inspired animations (Scrollytelling 2.0, Parallax, Self-drawing SVG,
-   Morphing, Levitation, Ambient Particles, Microinteractions)
+   Full-Page Scrollytelling 2.0 (Viewport Parallax, Story Rail,
+   Cinematic Reveals, Self-drawing SVG, Morphing, Levitation)
    + Slim Tablet/Mobile Buttons
    ===================================================================== */
 
@@ -134,7 +134,7 @@ html[lang="ar"] * { letter-spacing: 0 !important; }
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] body { font-family: var(--font-ar); }
 
 /* ---------------------------------------------------------------------
-   3. ICONS & UTILITIES
+   3. ICONS, PARALLAX & STORY RAIL
    --------------------------------------------------------------------- */
 .ui-ico { width: 15px; height: 15px; stroke-width: 2; flex-shrink: 0; }
 .inline-ico { width: 14px; height: 14px; stroke-width: 2.2; flex-shrink: 0; }
@@ -174,13 +174,91 @@ html[dir="rtl"] .dir-arrow { transform: scaleX(-1); }
   inset-inline-start: 0;
   height: 2.5px;
   width: 100%;
-  background: linear-gradient(90deg, var(--cobalt), #60A5FA);
+  background: linear-gradient(90deg, var(--cobalt), #60A5FA, #2DD4BF);
   transform-origin: 0 50%;
   transform: scaleX(0);
   z-index: 120;
   pointer-events: none;
 }
 html[dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
+
+/* Full-Page Vertical Story Rail */
+.story-rail {
+  position: fixed;
+  inset-inline-end: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 7px;
+  border-radius: var(--r-pill);
+  background: rgba(14, 21, 53, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 30px -12px rgba(4, 10, 42, 0.45);
+}
+
+.story-rail-track {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+.story-rail-fill {
+  width: 100%;
+  height: 14%;
+  background: linear-gradient(180deg, #60A5FA, #5EEAD4);
+  border-radius: inherit;
+  transition: height 0.35s var(--ease);
+}
+
+.rail-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.38);
+  border: 2px solid transparent;
+  transition: transform 0.25s var(--ease), background-color 0.25s, box-shadow 0.25s;
+  z-index: 1;
+}
+.rail-dot:hover { transform: scale(1.3); background: #fff; }
+.rail-dot.active {
+  transform: scale(1.35);
+  background: #5EEAD4;
+  box-shadow: 0 0 12px rgba(94, 234, 212, 0.85);
+}
+
+.rail-tip {
+  position: absolute;
+  inset-inline-end: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: #08123F;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: opacity 0.2s, transform 0.2s var(--ease);
+}
+html[dir="rtl"] .rail-tip { transform: translateY(-50%) translateX(-6px); }
+.rail-dot:hover .rail-tip,
+.rail-dot:focus-visible .rail-tip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
 
 /* ---------------------------------------------------------------------
    4. TOPBAR
@@ -338,7 +416,6 @@ html[dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
   100% { opacity: 1; transform: translateX(-50%) scale(1.08); }
 }
 
-/* Liquid Morphing Halo behind Triptych */
 .morph-halo {
   position: absolute;
   top: 46%;
@@ -359,7 +436,6 @@ html[dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
   100% { border-radius: 48% 52% 38% 62% / 56% 44% 56% 44%; transform: translate(-50%, -28%) rotate(-4deg); }
 }
 
-/* Ambient Floating Particles */
 .hero-particles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .hero-particles .pt {
   position: absolute;
@@ -402,7 +478,6 @@ html[dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
   align-items: center;
 }
 
-/* Self-Drawing SVG Orbital Arc */
 .hero-arc-svg {
   position: absolute;
   top: -12px;
@@ -424,27 +499,20 @@ html[dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
   animation: fadeNode 0.5s ease 1.8s forwards, pulseNode 2.4s ease-in-out 2.3s infinite;
 }
 
-@keyframes drawStroke {
-  to { stroke-dashoffset: 0; }
-}
-@keyframes fadeNode {
-  to { opacity: 1; }
-}
+@keyframes drawStroke { to { stroke-dashoffset: 0; } }
+@keyframes fadeNode { to { opacity: 1; } }
 @keyframes pulseNode {
   0%, 100% { r: 4; opacity: 0.9; }
   50%      { r: 6.5; opacity: 0.45; }
 }
 
-/* Expressive Staggered Typography Reveal */
 .anim-rise {
   opacity: 0;
   transform: translateY(16px);
   animation: riseIn 0.75s var(--ease) var(--stagger, 0s) forwards;
 }
 
-@keyframes riseIn {
-  to { opacity: 1; transform: translateY(0); }
-}
+@keyframes riseIn { to { opacity: 1; transform: translateY(0); } }
 
 .pill-badge {
   display: inline-flex;
@@ -605,7 +673,6 @@ html[dir="rtl"] .btn-cta-pill:hover .cta-arrow-circle { transform: translateX(-3
 .dot-cobalt { background: #3B5BFF; }
 .dot-dark { background: #0E1535; }
 
-/* Center Tall Crisp White App Frame */
 .hero-app-frame {
   background: #FFFFFF;
   color: #0E1535;
@@ -686,7 +753,6 @@ html[dir="rtl"] .btn-cta-pill:hover .cta-arrow-circle { transform: translateX(-3
 .sch-tag.pending, .status-tag.pending { background: rgba(217, 119, 6, 0.14); color: #B45309; }
 .sch-tag.xp, .status-tag.xp { background: #EEF1FE; color: #203FE3; }
 
-/* Isometric Visual Banner inside Center Hero Card */
 .hero-visual-banner { margin-top: 12px; border-radius: 14px; overflow: hidden; }
 .banner-svg { width: 100%; height: auto; display: block; }
 .iso-float { animation: isoLev 5.5s ease-in-out infinite; }
@@ -696,7 +762,6 @@ html[dir="rtl"] .btn-cta-pill:hover .cta-arrow-circle { transform: translateX(-3
   50%      { transform: translateY(-4px); }
 }
 
-/* IDE & Rank Panels */
 .ide-split { display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-family: var(--font-mono); }
 .ide-files { display: flex; flex-direction: column; gap: 4px; border-right: 1px solid rgba(14, 21, 53, 0.09); padding-right: 10px; }
 .ide-file { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #5A6484; padding: 6px 8px; border-radius: var(--r-xs); background: transparent; border: 0; cursor: pointer; text-align: start; }
@@ -721,7 +786,6 @@ html[dir="rtl"] .btn-cta-pill:hover .cta-arrow-circle { transform: translateX(-3
 .rank-meta { font-size: 11px; color: #626B8A; }
 .rank-xp { font-family: var(--font-mono); font-size: 12.5px; color: #203FE3; font-weight: 700; }
 
-/* Right Frosted Cobalt Glass Card */
 .side-card-glass {
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(45, 75, 255, 0.28));
   backdrop-filter: blur(18px);
@@ -772,7 +836,7 @@ html[dir="rtl"] .btn-cta-pill:hover .cta-arrow-circle { transform: translateX(-3
   align-items: flex-start;
   gap: 12px;
   box-shadow: var(--shadow-card);
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s, opacity 0.7s var(--ease);
 }
 .feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); border-color: var(--border-strong); }
 .feature-card .card-icon-box { width: 44px; height: 44px; border-radius: 12px; background: var(--cobalt-soft); color: var(--cobalt-text); display: grid; place-items: center; margin-bottom: 4px; transition: transform 0.3s var(--ease); }
@@ -806,11 +870,7 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
   align-items: start;
 }
 
-.scrolly-chapters {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
+.scrolly-chapters { display: flex; flex-direction: column; gap: 20px; }
 
 .story-chapter {
   background: var(--surface);
@@ -823,7 +883,7 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
   cursor: pointer;
   transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
 }
-.story-chapter:hover { opacity: 0.85; }
+.story-chapter:hover { opacity: 0.88; }
 .story-chapter.is-active {
   opacity: 1;
   transform: scale(1);
@@ -855,10 +915,7 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
 .story-chapter h3 { font-size: 20px; margin-bottom: 8px; }
 .story-chapter p { font-size: 14px; color: var(--muted); line-height: 1.65; }
 
-.scrolly-sticky-wrap {
-  position: sticky;
-  top: 96px;
-}
+.scrolly-sticky-wrap { position: sticky; top: 96px; }
 
 .scrolly-stage {
   border-radius: var(--r-xl);
@@ -872,13 +929,7 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
   gap: 24px;
 }
 
-.stage-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
+.stage-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .stage-badge {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -891,13 +942,7 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
 }
 
 .stage-dots { display: flex; align-items: center; gap: 6px; }
-.s-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
-  transition: width 0.35s var(--ease), background-color 0.35s;
-}
+.s-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.28); transition: width 0.35s var(--ease), background-color 0.35s; }
 .s-dot.active { width: 22px; border-radius: var(--r-pill); background: #5EEAD4; }
 
 .stage-visual-box {
@@ -925,21 +970,11 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
 .stage-title { font-size: clamp(1.35rem, 2.2vw, 1.75rem); color: #fff; line-height: 1.2; }
 .stage-caption { font-size: 14px; color: rgba(255, 255, 255, 0.84); max-width: 380px; line-height: 1.6; }
 
-.stage-progress-track {
-  height: 6px;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-}
-.stage-progress-fill {
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #60A5FA, #5EEAD4);
-  transition: width 0.5s var(--ease);
-}
+.stage-progress-track { height: 6px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+.stage-progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #60A5FA, #5EEAD4); transition: width 0.5s var(--ease); }
 
 /* ---------------------------------------------------------------------
-   10. BENTO, STEPS, TESTIMONIALS, FAQ, FOOTER
+   10. BENTO, STEPS, TESTIMONIALS, FAQ, FOOTER & CINEMATIC REVEALS
    --------------------------------------------------------------------- */
 .bento-showcase { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .bento-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 28px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
@@ -1027,8 +1062,15 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
 .faq-item[open] summary::after { transform: rotate(45deg); }
 .faq-item p { padding: 0 22px 18px; font-size: 14px; line-height: 1.7; color: var(--muted); }
 
-.reveal { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity 0.75s var(--ease) var(--d, 0s), transform 0.75s var(--ease) var(--d, 0s); }
+/* Cinematic Scrollytelling Reveal across all sections */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.98);
+  transition: opacity 0.8s var(--ease) var(--d, 0s), transform 0.8s var(--ease) var(--d, 0s);
+}
 .reveal.in { opacity: 1; transform: none; }
+.story-chapter.reveal.in { opacity: 0.56; transform: scale(0.985); }
+.story-chapter.reveal.in.is-active { opacity: 1; transform: scale(1); }
 
 .footer-bar { padding-block: 30px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); background: var(--surface); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -1039,6 +1081,10 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
 /* ---------------------------------------------------------------------
    11. RESPONSIVE (Slim, Crisp Buttons on Tablet & Mobile)
    --------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .story-rail { display: none; }
+}
+
 @media (max-width: 1024px) {
   .four-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-triptych { grid-template-columns: 0.75fr 1.35fr 0.75fr; gap: 14px; }
@@ -1141,7 +1187,7 @@ html[data-motion="reduce"] .svg-draw-path { stroke-dashoffset: 0; animation: non
 html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: var(--w); }
 
 @media print {
-  .topbar, .scroll-progress, .hero-cta { display: none !important; }
+  .topbar, .scroll-progress, .story-rail, .hero-cta { display: none !important; }
   body { background: #fff; color: #000; }
   .reveal, .anim-rise { opacity: 1; transform: none; }
 }
