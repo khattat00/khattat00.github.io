@@ -517,6 +517,16 @@
     if (stageMetric) stageMetric.textContent = copy.metric;
     if (stageTitle) stageTitle.textContent = copy.title;
     if (stageCaption) stageCaption.textContent = copy.caption;
+    if (changed && window.gsap && !isReduced()) {
+      const visualBox = document.querySelector(".stage-visual-box");
+      if (visualBox) {
+        window.gsap.fromTo(
+          visualBox,
+          { opacity: 0.35, y: 10 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power2.out", overwrite: "auto" }
+        );
+      }
+    }
     if (updateBarWidth !== false && stageProgressFill) {
       stageProgressFill.style.width = item.progress;
     }
@@ -907,6 +917,14 @@
       gsapCtx = null;
     }
 
+    // Clear inline state written by the previous build (translate is set by hand,
+    // so GSAP's revert does not restore it).
+    document.querySelectorAll(".clip-reveal").forEach((el) => {
+      el.classList.remove("is-scrubbed");
+      el.style.translate = "";
+      el.style.clipPath = "";
+    });
+
     if (isReduced() || !window.gsap || !window.ScrollTrigger) {
       return;
     }
@@ -918,55 +936,71 @@
     const mm = gsap.matchMedia();
 
     gsapCtx = gsap.context(() => {
-      // 1. Word-by-word masked typography & line-by-line subtitle entrance
+      // 1. Scroll-scrubbed typography. Each heading's words and subtitle are driven by
+      //    how far the heading has travelled through the viewport, so the scroll
+      //    position controls the reveal rather than a one-off timer.
       gsap.utils.toArray(".section-center-head, .split-left").forEach((head) => {
         const words = head.querySelectorAll(".word-inner");
         const sub = head.querySelector(".line-reveal");
+        if (!words.length && !sub) return;
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: head,
+            start: "top 92%",
+            end: "top 40%",
+            scrub: 0.6
+          }
+        });
+
         if (words.length) {
-          gsap.from(words, {
-            yPercent: 115,
-            opacity: 0,
-            duration: 0.72,
-            ease: "power3.out",
-            stagger: 0.045,
-            scrollTrigger: {
-              trigger: head,
-              start: "top 84%",
-              once: true
-            }
-          });
+          tl.fromTo(
+            words,
+            { yPercent: 115, opacity: 0.15 },
+            { yPercent: 0, opacity: 1, duration: 0.6, ease: "none", stagger: 0.12 },
+            0
+          );
         }
         if (sub) {
-          gsap.from(sub, {
-            y: 16,
-            opacity: 0,
-            duration: 0.65,
-            delay: 0.12,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: head,
-              start: "top 84%",
-              once: true
-            }
-          });
+          tl.fromTo(
+            sub,
+            { y: 18, opacity: 0.2 },
+            { y: 0, opacity: 1, duration: 0.5, ease: "none" },
+            0.3
+          );
         }
       });
 
-      // 2. Clip-path image & card reveals across sections
-      gsap.utils.toArray(".clip-reveal").forEach((card) => {
-        gsap.from(card, {
-          clipPath: "inset(8% 0% 8% 0% round 20px)",
-          y: 26,
-          opacity: 0.4,
-          duration: 0.85,
-          ease: "power3.out",
-          clearProps: "clipPath",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 88%",
-            once: true
+      // 2. Scroll-scrubbed clip reveals. Cards and panels open from a clipped window
+      //    as they travel up the viewport. The final inset sits outside the box, so
+      //    shadows and rounded corners are never cut off. GSAP owns only clip-path
+      //    and the individual `translate` property, so hover transforms, parallax
+      //    layers and CSS opacity fades keep working. Start and end values are
+      //    explicit: a from() tween would capture the pre-reveal computed style and
+      //    freeze the element at opacity 0.
+      gsap.utils.toArray(".clip-reveal").forEach((el) => {
+        el.classList.add("is-scrubbed");
+        const drift = !el.classList.contains("parallax-layer");
+        const applyDrift = (progress) => {
+          if (drift) el.style.translate = `0px ${((1 - progress) * 34).toFixed(1)}px`;
+        };
+
+        gsap.fromTo(
+          el,
+          { clipPath: "inset(12% 4% 12% 4% round 22px)" },
+          {
+            clipPath: "inset(-48px -48px -48px -48px round 22px)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 92%",
+              end: "top 48%",
+              scrub: 0.6,
+              onRefresh: (self) => applyDrift(self.progress),
+              onUpdate: (self) => applyDrift(self.progress)
+            }
           }
-        });
+        );
       });
 
       // 3. Desktop-only scrubbed hero triptych separation & pinned Scrollytelling stage
@@ -1207,4 +1241,10 @@
 
   initCinematicScrollytelling();
   updateScroll();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    });
+  }
 })();
