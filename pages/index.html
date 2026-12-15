@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050508">
+  <meta name="theme-color" content="#060D2E">
   <meta name="description" content="KHATAT brings study planning, notes, coding practice, and progress tracking together in one focused workspace for university students.">
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <title>{{BRAND}} | Plan, Code &amp; Level Up</title>
@@ -27,7 +27,7 @@
       if (savedLandingTheme === "light" || savedLandingTheme === "dark") {
         document.documentElement.setAttribute("data-theme", savedLandingTheme);
       } else {
-        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.setAttribute("data-theme", "light");
       }
     } catch (e) {}
   </script>
@@ -38,14 +38,6 @@
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
-
-  <!-- Atmospheric Canvas -->
-  <div class="ambient-bg" aria-hidden="true">
-    <span class="glow glow-1"></span>
-    <span class="glow glow-2"></span>
-    <span class="glow glow-3"></span>
-    <div class="atelier-veil"></div>
-  </div>
 
   <!-- Top Navigation -->
   <header class="topbar" id="topbar">
@@ -93,43 +85,34 @@
   </header>
 
   <main id="main-content">
-    <!-- HERO -->
+    <!-- HERO: Deep Cobalt Fluted Glass Stage -->
     <section class="hero-section" id="top">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-flutes" aria-hidden="true"></div>
+      <div class="hero-radial" aria-hidden="true"></div>
 
-      <!-- Subtle Celestial Astrolabe SVG -->
-      <svg class="hero-astrolabe" viewBox="0 0 800 800" fill="none" aria-hidden="true">
-        <circle cx="400" cy="400" r="360" stroke="url(#astroGrad)" stroke-width="0.75" stroke-dasharray="4 8" opacity="0.45"/>
-        <circle cx="400" cy="400" r="270" stroke="url(#astroGrad)" stroke-width="0.75" opacity="0.3"/>
-        <circle cx="400" cy="400" r="180" stroke="url(#astroGrad)" stroke-width="0.75" stroke-dasharray="2 6" opacity="0.35"/>
-        <line x1="40" y1="400" x2="760" y2="400" stroke="url(#astroGrad)" stroke-width="0.6" opacity="0.22"/>
-        <line x1="400" y1="40" x2="400" y2="760" stroke="url(#astroGrad)" stroke-width="0.6" opacity="0.22"/>
-        <defs>
-          <linearGradient id="astroGrad" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#A78BFA"/>
-            <stop offset="50%" stop-color="#2DD4BF"/>
-            <stop offset="100%" stop-color="#F5B94E"/>
-          </linearGradient>
-        </defs>
-      </svg>
-
-      <div class="container hero-layout">
+      <div class="container hero-centered">
         <div class="hero-copy">
-          <span class="pill-badge">
+          <span class="pill-badge hero-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
             <span data-i18n="heroBadge">Built for University Students</span>
           </span>
+
           <h1 data-i18n="heroTitle">Plan your goals, write code, and grow every day.</h1>
+
           <p class="hero-lead" data-i18n="heroDesc">
             One calm workspace that brings together daily and long-term planning, coding practice, notes, XP milestones, and friend leaderboards.
           </p>
+
           <div class="hero-cta">
-            <a href="login.html" class="btn-primary btn-lg">
+            <a href="login.html" class="btn-cta-pill">
               <span data-i18n="heroCtaPrimary">Start For Free</span>
-              <i data-lucide="arrow-right" class="inline-ico dir-arrow" aria-hidden="true"></i>
+              <span class="cta-arrow-circle" aria-hidden="true">
+                <i data-lucide="arrow-right" class="inline-ico dir-arrow"></i>
+              </span>
             </a>
-            <a href="#workspace" class="btn-glass btn-lg" data-i18n="heroCtaSecondary">Explore Features</a>
+            <a href="#workspace" class="btn-hero-ghost" data-i18n="heroCtaSecondary">Explore Features</a>
           </div>
+
           <div class="hero-trust">
             <span><i data-lucide="check" class="ui-ico" aria-hidden="true"></i> <span data-i18n="trustFree">Free to start</span></span>
             <span><i data-lucide="check" class="ui-ico" aria-hidden="true"></i> <span data-i18n="trustSync">Real-time sync</span></span>
@@ -137,18 +120,44 @@
           </div>
         </div>
 
-        <!-- Interactive Atelier Stage -->
-        <div class="hero-stage reveal in" id="heroStage">
-          <div class="hero-app-frame">
-            <span class="corner-mark tl" aria-hidden="true"></span>
-            <span class="corner-mark tr" aria-hidden="true"></span>
-            <span class="corner-mark bl" aria-hidden="true"></span>
-            <span class="corner-mark br" aria-hidden="true"></span>
-
-            <div class="app-chrome">
-              <div class="chrome-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
+        <!-- 3-Card Floating Showcase Stage -->
+        <div class="hero-triptych" id="heroStage">
+          <!-- Left Frosted White Card: XP & Streak Summary -->
+          <div class="stage-side stage-left reveal in">
+            <div class="side-card-white">
+              <div class="side-card-head">
+                <div>
+                  <small data-i18n="panelLabel">Weekly XP Earned</small>
+                  <strong class="side-xp-val num-tab" id="heroSideXp" dir="ltr">1,480</strong>
+                  <span class="side-xp-sub" data-i18n="panelSub">12-Day Streak Active</span>
+                </div>
+                <span class="side-spark-badge" aria-hidden="true">
+                  <i data-lucide="sparkles" class="ui-ico"></i>
+                </span>
               </div>
+              <div class="side-card-foot">
+                <span class="side-chip" data-i18n="trustSync">Real-time sync</span>
+                <a href="#workspace" class="mini-circle-arrow" aria-label="Explore workspace">
+                  <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="side-mini-pills">
+              <div class="mini-skeleton-pill">
+                <span class="dot-cobalt"></span>
+                <span class="pill-text" data-i18n="trk1">C++ &amp; Algorithms</span>
+              </div>
+              <div class="mini-skeleton-pill">
+                <span class="dot-dark"></span>
+                <span class="pill-text" data-i18n="trk5">Smart Notes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Tall Crisp White App Card -->
+          <div class="hero-app-frame reveal in">
+            <div class="app-chrome">
               <div class="app-tabs" role="tablist" aria-label="Workspace preview" data-i18n-aria="previewTabsAria">
                 <button type="button" class="app-tab active" role="tab" aria-selected="true" data-tab="planner" data-i18n="tabPlanner">Planner</button>
                 <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="code" data-i18n="tabCode">Code Hub</button>
@@ -161,16 +170,16 @@
               <!-- Panel 1: Planner -->
               <div class="app-panel active" data-panel="planner">
                 <div class="panel-top-row">
-                  <div>
-                    <span class="panel-kicker" data-i18n="miniPlannerTitle">Study Planner</span>
-                    <strong data-i18n="miniPlannerSub">Yearly to daily goals</strong>
-                  </div>
                   <div class="mini-ring-badge">
                     <svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">
                       <circle class="ring-bg" cx="22" cy="22" r="18" />
                       <circle class="ring-fill" id="heroRingFill" cx="22" cy="22" r="18" />
                     </svg>
                     <span class="num-tab" id="heroRingPct" dir="ltr">67%</span>
+                  </div>
+                  <div>
+                    <span class="panel-kicker" data-i18n="miniPlannerTitle">Study Planner</span>
+                    <strong data-i18n="miniPlannerSub">Yearly to daily goals</strong>
                   </div>
                 </div>
 
@@ -257,10 +266,35 @@
               </div>
             </div>
           </div>
+
+          <!-- Right Frosted Cobalt Glass Card -->
+          <div class="stage-side stage-right reveal in">
+            <div class="side-card-glass">
+              <span class="glass-badge">
+                <i data-lucide="code-2" class="ui-ico" aria-hidden="true"></i>
+                <span data-i18n="tabCode">Code Hub</span>
+              </span>
+              <div class="glass-route" dir="ltr">
+                <span>C++</span>
+                <i data-lucide="arrow-right" class="ui-ico" aria-hidden="true"></i>
+                <span>PY</span>
+              </div>
+              <strong class="glass-big num-tab" data-count="144" data-suffix="+" dir="ltr">144+</strong>
+              <p class="glass-sub" data-i18n="stat2Lbl">Coding Resources</p>
+              <a href="#features" class="mini-circle-arrow light" aria-label="Explore features">
+                <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- METRICS STRIP -->
+      <!-- Bottom Angled Peak Transition -->
+      <div class="hero-wave-cut" aria-hidden="true"></div>
+    </section>
+
+    <!-- METRICS STRIP -->
+    <section class="metrics-band">
       <div class="container">
         <div class="metrics-strip reveal">
           <p class="metrics-lead" data-i18n="metricsLead">Empowering students to stay consistent every semester</p>
@@ -291,7 +325,7 @@
       </div>
     </section>
 
-    <!-- CORE 3 CARDS -->
+    <!-- CORE FEATURES: 4-Column AirLume-style Grid (1st Card Cobalt Active) -->
     <section class="section-block" id="features">
       <div class="container">
         <div class="section-center-head reveal">
@@ -300,32 +334,45 @@
           <p class="section-sub" data-i18n="featSub">Everything structured in one clean place</p>
         </div>
 
-        <div class="three-cards">
-          <article class="dark-card spotlight reveal">
-            <div class="card-head-row">
-              <span class="card-icon-box"><i data-lucide="calendar-days" class="feat-ico" aria-hidden="true"></i></span>
-              <span class="card-index num-tab" aria-hidden="true">01</span>
-            </div>
+        <div class="four-cards">
+          <article class="feature-card featured-cobalt reveal">
+            <span class="card-icon-box"><i data-lucide="calendar-days" class="feat-ico" aria-hidden="true"></i></span>
             <h3 data-i18n="feat1Title">Goals &amp; Daily Planner</h3>
             <p data-i18n="feat1Desc">Break yearly and monthly targets into clear weekly and daily tasks with automatic progress tracking.</p>
+            <a href="#workspace" class="card-link">
+              <span data-i18n="learnMore">Learn more</span>
+              <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+            </a>
           </article>
 
-          <article class="dark-card spotlight reveal" style="--d:.08s">
-            <div class="card-head-row">
-              <span class="card-icon-box"><i data-lucide="code-2" class="feat-ico" aria-hidden="true"></i></span>
-              <span class="card-index num-tab" aria-hidden="true">02</span>
-            </div>
+          <article class="feature-card reveal" style="--d:.06s">
+            <span class="card-icon-box"><i data-lucide="code-2" class="feat-ico" aria-hidden="true"></i></span>
             <h3 data-i18n="feat2Title">Browser Coding Space</h3>
             <p data-i18n="feat2Desc">Practice programming and keep your assignments, notes, and project files organized in one place.</p>
+            <a href="#workspace" class="card-link">
+              <span data-i18n="learnMore">Learn more</span>
+              <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+            </a>
           </article>
 
-          <article class="dark-card spotlight reveal" style="--d:.16s">
-            <div class="card-head-row">
-              <span class="card-icon-box"><i data-lucide="trophy" class="feat-ico" aria-hidden="true"></i></span>
-              <span class="card-index num-tab" aria-hidden="true">03</span>
-            </div>
+          <article class="feature-card reveal" style="--d:.12s">
+            <span class="card-icon-box"><i data-lucide="trophy" class="feat-ico" aria-hidden="true"></i></span>
             <h3 data-i18n="feat3Title">XP, Streaks &amp; Shop</h3>
             <p data-i18n="feat3Desc">Earn XP and coins for consistency, unlock profile badges and themes, and compare rankings with friends.</p>
+            <a href="#steps" class="card-link">
+              <span data-i18n="learnMore">Learn more</span>
+              <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="feature-card reveal" style="--d:.18s">
+            <span class="card-icon-box"><i data-lucide="notebook-pen" class="feat-ico" aria-hidden="true"></i></span>
+            <h3 data-i18n="trk5">Smart Notes</h3>
+            <p data-i18n="orbitDesc">Link your planner, code editor, notes, and XP milestones into one seamless flow.</p>
+            <a href="login.html" class="card-link">
+              <span data-i18n="learnMore">Learn more</span>
+              <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+            </a>
           </article>
         </div>
       </div>
@@ -342,7 +389,7 @@
 
         <div class="bento-showcase">
           <!-- Bento Left: Live Calendar -->
-          <div class="bento-card spotlight reveal">
+          <div class="bento-card reveal">
             <div class="bento-copy">
               <h3 data-i18n="orbitTitle">All Study Tools Connected</h3>
               <p data-i18n="orbitDesc">Link your planner, code editor, notes, and XP milestones into one seamless flow.</p>
@@ -354,7 +401,7 @@
           </div>
 
           <!-- Bento Right: Interactive Checkable Snapshot -->
-          <div class="bento-card spotlight reveal" style="--d:.1s">
+          <div class="bento-card reveal" style="--d:.08s">
             <div class="snapshot-list" id="interactiveTasks">
               <button type="button" class="snapshot-row is-done" data-xp="120" aria-pressed="true">
                 <span class="row-ico done"><i data-lucide="check-circle-2" class="ui-ico" aria-hidden="true"></i></span>
@@ -393,11 +440,11 @@
           </div>
 
           <!-- Bento Wide Bottom: Supported Tracks -->
-          <div class="bento-card bento-wide spotlight reveal">
+          <div class="bento-card bento-wide reveal">
             <div class="bento-wide-text">
               <h3 data-i18n="wideTitle">Built for Every Course &amp; Coding Track</h3>
               <p data-i18n="wideDesc">Organize university lectures, lab sheets, and programming practice in one unified hub.</p>
-              <a href="login.html" class="btn-glass" data-i18n="wideCta">Open Workspace</a>
+              <a href="login.html" class="btn-primary" data-i18n="wideCta">Open Workspace</a>
             </div>
             <div class="track-pills">
               <span class="track-pill"><i data-lucide="cpu" class="ui-ico" aria-hidden="true"></i><span data-i18n="trk1">C++ &amp; Algorithms</span></span>
@@ -446,13 +493,8 @@
           </div>
         </div>
 
-        <div class="split-visual reveal" style="--d:.12s">
-          <div class="violet-panel">
-            <span class="corner-mark tl" aria-hidden="true"></span>
-            <span class="corner-mark tr" aria-hidden="true"></span>
-            <span class="corner-mark bl" aria-hidden="true"></span>
-            <span class="corner-mark br" aria-hidden="true"></span>
-
+        <div class="split-visual reveal" style="--d:.1s">
+          <div class="cobalt-panel">
             <div class="panel-float-card main-stat">
               <span data-i18n="panelLabel">Weekly XP Earned</span>
               <strong class="num-tab" dir="ltr">+1,480 XP</strong>
