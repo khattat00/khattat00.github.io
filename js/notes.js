@@ -371,7 +371,7 @@
 
   document.addEventListener('DOMContentLoaded', async function () {
     var colBtn = $('sideCollapseBtn');
-    try { if (localStorage.getItem('brand_sidebar_collapsed') === '1' && innerWidth > 900) document.documentElement.classList.add('side-collapsed'); } catch (e) {}
+    try { if (localStorage.getItem('brand_sidebar_collapsed') === '1' && innerWidth > 1024) document.documentElement.classList.add('side-collapsed'); } catch (e) {}
     syncSidebarLabels();
 
     if (colBtn) {
@@ -382,17 +382,29 @@
       });
     }
 
+    function setSideOpen(open) {
+      if (window.KhatatSidebar) { window.KhatatSidebar.setOpen(open); return; }
+      var s = $('side'); if (s) s.classList.toggle('open', !!open);
+      document.documentElement.classList.toggle('side-open', !!open);
+      if (document.body) document.body.classList.toggle('side-open', !!open);
+    }
     if ($('burger')) {
       $('burger').addEventListener('click', function (e) {
         e.stopPropagation();
-        $('side').classList.toggle('open');
+        var s = $('side');
+        setSideOpen(!(s && s.classList.contains('open')));
+      });
+    }
+    if ($('side')) {
+      $('side').addEventListener('click', function (e) {
+        if (e.target.closest('a.n') && window.innerWidth <= 1024) setSideOpen(false);
       });
     }
 
     document.addEventListener('click', function (e) {
       var side = $('side');
       if (side && side.classList.contains('open') && !e.target.closest('#side, #burger')) {
-        side.classList.remove('open');
+        setSideOpen(false);
       }
     });
 
