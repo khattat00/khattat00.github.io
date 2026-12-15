@@ -231,18 +231,6 @@ html[data-fast-mode="true"] .amb-orb { transform: none !important; }
 @media (max-width: 767px) { .ambient-depth { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ambient-depth { display: none; } }
 
-.scene3d {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 1.2s var(--ease);
-}
-.scene3d.is-ready { opacity: 1; }
-
 /* Full-Page Vertical Story Rail */
 .story-rail {
   position: fixed;
