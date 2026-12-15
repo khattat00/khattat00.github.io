@@ -59,14 +59,13 @@
   <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
   <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
   <symbol id="i-type" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></symbol>
-  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
-  <symbol id="i-highlighter" viewBox="0 0 24 24"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></symbol>
-  <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M20 20H7L3 16c-.6-.6-.6-1.5 0-2.1L13.1 3.8c.6-.6 1.5-.6 2.1 0l5 5c.6.6.6 1.5 0 2.1L11 20"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></symbol>
   <symbol id="i-redo" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
   <symbol id="i-file-plus" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
 </svg>
 
 <div class="db-frame">
@@ -154,8 +153,8 @@
     </aside>
 
     <main class="db-main notes-main" id="main">
-      <div class="notes-workspace">
-        <!-- Left Sidebar: Entries List -->
+      <div class="notes-workspace" id="notesWorkspace">
+        <!-- Left Sidebar: Journal Shelf -->
         <section class="card notes-list-pane" id="notesListPane">
           <div class="notes-list-head">
             <div>
@@ -176,16 +175,19 @@
           <div class="notes-entries" id="notesEntries"></div>
         </section>
 
-        <!-- Right Canvas: Unified Multi-Page Journal + Drawing Studio -->
+        <!-- Right Studio: Multi-Page Notebook + Pro Tablet Drawing Studio -->
         <section class="card notes-editor-pane paper-plain" id="editorPane" data-mode="write">
-          <!-- Row 1: Organized Header App Bar -->
+          <!-- Row 1: Sleek Top Studio Bar -->
           <div class="notes-appbar">
             <div class="na-start">
               <button type="button" class="nt-back" id="backToListBtn" aria-label="Back">
                 <svg class="ico"><use href="#i-chev-left"/></svg>
               </button>
 
-              <!-- Write / Draw Mode Switcher -->
+              <button type="button" class="nt-icon-btn focus-btn" id="focusCanvasBtn" title="Focus Canvas" aria-label="Focus Canvas">
+                <svg class="ico"><use href="#i-maximize"/></svg>
+              </button>
+
               <div class="mode-seg" role="tablist" aria-label="Studio Mode">
                 <button type="button" class="mode-btn on" id="modeWriteBtn" data-mode="write" role="tab" aria-selected="true">
                   <svg class="ico"><use href="#i-type"/></svg>
@@ -197,7 +199,6 @@
                 </button>
               </div>
 
-              <!-- Multi-Page Navigator -->
               <div class="page-nav-pill" role="group" aria-label="Notebook pages">
                 <button type="button" class="pg-btn" id="prevPageBtn" title="Previous page" aria-label="Previous page">
                   <svg class="ico"><use href="#i-chev-left"/></svg>
@@ -217,10 +218,30 @@
             </div>
 
             <div class="na-end">
+              <!-- Shared Paper Picker Popover -->
+              <div class="paper-pop-wrap">
+                <button type="button" class="nt-icon-btn" id="paperPickerBtn" title="Paper Style" aria-label="Paper Style">
+                  <svg class="ico"><use href="#i-layers"/></svg>
+                </button>
+                <div class="paper-popover" id="paperPopover" hidden>
+                  <span class="pop-title" data-i18n="tb.paper">Paper Style</span>
+                  <div class="paper-swatches" id="paperSwatches" role="group" aria-label="Paper background">
+                    <button type="button" class="pw-btn on" data-paper="paper-plain" title="Pure White" style="background:#FFFFFF"></button>
+                    <button type="button" class="pw-btn" data-paper="paper-warm" title="Warm Cream" style="background:#FBF6EA"></button>
+                    <button type="button" class="pw-btn" data-paper="paper-lined" title="Lined Notebook" style="background:repeating-linear-gradient(#fff 0 6px,#DDE3F5 7px)"></button>
+                    <button type="button" class="pw-btn" data-paper="paper-dots" title="Dot Journal" style="background:radial-gradient(#B5BCE0 1.2px,#FFFFFF 1.2px);background-size:6px 6px"></button>
+                    <button type="button" class="pw-btn" data-paper="paper-grid" title="Graph Grid" style="background:linear-gradient(#DDE3F5 1px,transparent 1px),linear-gradient(90deg,#DDE3F5 1px,#fff 1px);background-size:7px 7px"></button>
+                    <button type="button" class="pw-btn" data-paper="paper-lavender" title="Soft Lavender" style="background:#F2F3FF"></button>
+                    <button type="button" class="pw-btn" data-paper="paper-night" title="Midnight Calm" style="background:#171A2E"></button>
+                  </div>
+                </div>
+              </div>
+
               <button type="button" class="btn btn-p btn-sm nt-save" id="saveNoteBtn">
                 <svg class="ico"><use href="#i-check"/></svg>
                 <span data-i18n="tb.save">Save</span>
               </button>
+
               <label class="nt-icon-btn" for="mediaUploadInput" title="Photo / Video" aria-label="Photo or Video">
                 <svg class="ico"><use href="#i-image"/></svg>
               </label>
@@ -236,7 +257,7 @@
             </div>
           </div>
 
-          <!-- Row 2A: Writing & Paper Sub-toolbar -->
+          <!-- Row 2A: Writing Sub-bar -->
           <div class="notes-subbar write-subbar" id="writeSubbar">
             <div class="nt-group">
               <label class="nt-label" for="fontSelect" data-i18n="tb.font">Font</label>
@@ -252,113 +273,49 @@
                 <option value="lg" data-i18n="sz.lg">L</option>
               </select>
             </div>
-
-            <div class="nt-group">
-              <span class="nt-label" data-i18n="tb.paper">Paper</span>
-              <div class="paper-swatches" id="paperSwatches" role="group" aria-label="Paper background">
-                <button type="button" class="pw-btn on" data-paper="paper-plain" title="Pure White" style="background:#FFFFFF"></button>
-                <button type="button" class="pw-btn" data-paper="paper-warm" title="Warm Cream" style="background:#FBF6EA"></button>
-                <button type="button" class="pw-btn" data-paper="paper-lined" title="Lined Notebook" style="background:repeating-linear-gradient(#fff 0 6px,#DDE3F5 7px)"></button>
-                <button type="button" class="pw-btn" data-paper="paper-dots" title="Dot Journal" style="background:radial-gradient(#B5BCE0 1.2px,#FFFFFF 1.2px);background-size:6px 6px"></button>
-                <button type="button" class="pw-btn" data-paper="paper-lavender" title="Soft Lavender" style="background:#F2F3FF"></button>
-                <button type="button" class="pw-btn" data-paper="paper-night" title="Midnight Calm" style="background:#171A2E"></button>
-              </div>
-            </div>
           </div>
 
-          <!-- Row 2B: Pro Tablet Drawing Studio Dock -->
-          <div class="notes-subbar draw-studio-bar" id="drawStudioBar" hidden>
-            <!-- Brushes -->
-            <div class="ds-group" role="group" aria-label="Brushes">
-              <button type="button" class="ds-tool on" data-brush="pen" title="Fountain Pen">
-                <svg class="ico"><use href="#i-pen"/></svg>
-                <span data-i18n="br.pen">Pen</span>
+          <!-- Row 2B: Drawing Sub-bar (Shapes, Line Styles & History) -->
+          <div class="notes-subbar draw-subbar" id="drawSubbar" hidden>
+            <div class="shape-pills" id="shapeGroup" role="group" aria-label="Shapes">
+              <button type="button" class="sp-btn on" data-shape="free" title="Freehand">
+                <svg viewBox="0 0 24 24"><path d="M3 17c3-6 6-10 9-6s4 8 9-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               </button>
-              <button type="button" class="ds-tool" data-brush="pencil" title="Graphite Pencil">
-                <svg class="ico"><use href="#i-pencil"/></svg>
-                <span data-i18n="br.pencil">Pencil</span>
+              <button type="button" class="sp-btn" data-shape="line" title="Line">
+                <svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               </button>
-              <button type="button" class="ds-tool" data-brush="marker" title="Bold Marker">
-                <span class="ds-nib nib-marker"></span>
-                <span data-i18n="br.marker">Marker</span>
+              <button type="button" class="sp-btn" data-shape="rect" title="Rectangle">
+                <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
               </button>
-              <button type="button" class="ds-tool" data-brush="highlighter" title="Highlighter">
-                <svg class="ico"><use href="#i-highlighter"/></svg>
-                <span data-i18n="br.highlighter">Highlight</span>
+              <button type="button" class="sp-btn" data-shape="circle" title="Circle">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
               </button>
-              <button type="button" class="ds-tool" data-brush="calligraphy" title="Calligraphy Nib">
-                <span class="ds-nib nib-callig"></span>
-                <span data-i18n="br.calligraphy">Calligraphy</span>
+              <button type="button" class="sp-btn" data-shape="triangle" title="Triangle">
+                <svg viewBox="0 0 24 24"><polygon points="12 4 21 19 3 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
               </button>
-              <button type="button" class="ds-tool" data-brush="eraser" title="Eraser">
-                <svg class="ico"><use href="#i-eraser"/></svg>
-                <span data-i18n="br.eraser">Eraser</span>
+              <button type="button" class="sp-btn" data-shape="arrow" title="Arrow">
+                <svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="19" y2="5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="10 5 19 5 19 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="sp-btn" data-shape="star" title="Star">
+                <svg viewBox="0 0 24 24"><polygon points="12 3 14.9 9 21.5 9.9 16.7 14.5 17.9 21 12 17.9 6.1 21 7.3 14.5 2.5 9.9 9.1 9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
               </button>
             </div>
 
-            <!-- Shapes & Line Style -->
-            <div class="ds-group ds-shapes">
-              <select id="shapeSelect" class="nt-select" aria-label="Shape tool">
-                <option value="free" data-i18n="sh.free">Freehand</option>
-                <option value="line" data-i18n="sh.line">Line</option>
-                <option value="rect" data-i18n="sh.rect">Rectangle</option>
-                <option value="circle" data-i18n="sh.circle">Circle</option>
-                <option value="arrow" data-i18n="sh.arrow">Arrow</option>
-              </select>
-              <select id="lineStyleSelect" class="nt-select" aria-label="Line style">
-                <option value="solid" data-i18n="ls.solid">Solid</option>
-                <option value="dashed" data-i18n="ls.dashed">Dashed</option>
-                <option value="dotted" data-i18n="ls.dotted">Dotted</option>
-              </select>
+            <div class="shape-pills" id="lineStyleGroup" role="group" aria-label="Line style">
+              <button type="button" class="sp-btn on" data-lstyle="solid" title="Solid">
+                <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </button>
+              <button type="button" class="sp-btn" data-lstyle="dashed" title="Dashed">
+                <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/></svg>
+              </button>
+              <button type="button" class="sp-btn" data-lstyle="dotted" title="Dotted">
+                <svg viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2.6" stroke-dasharray="1 4.5" stroke-linecap="round"/></svg>
+              </button>
             </div>
 
-            <!-- Size & Opacity -->
-            <div class="ds-group ds-sliders">
-              <label class="ds-slider-lbl" for="brushSizeInput">
-                <span class="size-dot" id="brushSizePreview"></span>
-                <input type="range" id="brushSizeInput" min="1" max="36" value="4" aria-label="Stroke size">
-                <span class="num-tab ds-val" id="brushSizeVal">4px</span>
-              </label>
-              <label class="ds-slider-lbl" for="brushOpacityInput">
-                <span class="nt-label" data-i18n="br.opacity">Alpha</span>
-                <input type="range" id="brushOpacityInput" min="10" max="100" value="100" aria-label="Opacity">
-                <span class="num-tab ds-val" id="brushOpacityVal">100%</span>
-              </label>
-            </div>
+            <span class="fl"></span>
 
-            <!-- Quick Colors + Interactive Color Wheel Trigger -->
-            <div class="ds-group ds-colors">
-              <div class="quick-colors" id="quickColors">
-                <button type="button" class="qc-btn on" data-color="#17192B" style="background:#17192B" aria-label="Ink"></button>
-                <button type="button" class="qc-btn" data-color="#4F46E5" style="background:#4F46E5" aria-label="Indigo"></button>
-                <button type="button" class="qc-btn" data-color="#E11D48" style="background:#E11D48" aria-label="Rose"></button>
-                <button type="button" class="qc-btn" data-color="#059669" style="background:#059669" aria-label="Emerald"></button>
-                <button type="button" class="qc-btn" data-color="#D97706" style="background:#D97706" aria-label="Amber"></button>
-                <button type="button" class="qc-btn" data-color="#0284C7" style="background:#0284C7" aria-label="Sky"></button>
-                <button type="button" class="qc-btn" data-color="#FFFFFF" style="background:#FFFFFF" aria-label="White"></button>
-              </div>
-
-              <div class="wheel-wrap">
-                <button type="button" class="wheel-trigger" id="colorWheelBtn" title="Color Wheel" aria-label="Color Wheel">
-                  <span class="wheel-ring"></span>
-                  <span class="wheel-dot" id="activeColorDot" style="background:#17192B"></span>
-                </button>
-                <div class="color-wheel-pop" id="colorWheelPop" hidden>
-                  <canvas id="colorWheelCanvas" width="180" height="180" aria-label="Color Wheel"></canvas>
-                  <div class="cw-row">
-                    <span class="nt-label" data-i18n="cw.light">Lightness</span>
-                    <input type="range" id="colorLightInput" min="10" max="90" value="50">
-                  </div>
-                  <div class="cw-row">
-                    <input type="color" id="nativeColorInput" value="#17192B" aria-label="Custom color">
-                    <span class="cw-hex num-tab" id="colorHexLabel">#17192B</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Undo / Redo / Clear / Export -->
-            <div class="ds-group ds-history">
+            <div class="ds-history">
               <button type="button" class="nt-icon-btn" id="undoDrawBtn" title="Undo" aria-label="Undo">
                 <svg class="ico"><use href="#i-undo"/></svg>
               </button>
@@ -374,7 +331,7 @@
             </div>
           </div>
 
-          <!-- Notebook Sheet (Shared Text + Drawing Layer per Page) -->
+          <!-- Notebook Sheet -->
           <div class="notes-canvas" id="notesCanvas">
             <div class="note-meta-bar">
               <input type="date" id="noteDateInput" class="note-date-input">
@@ -391,8 +348,90 @@
               <canvas id="drawCanvas" class="draw-canvas" aria-label="Drawing Canvas"></canvas>
             </div>
 
-            <!-- Media Gallery -->
             <div class="note-media-grid" id="noteMediaGrid"></div>
+          </div>
+
+          <!-- Floating Apple/Samsung-Style Pen & Color Studio Dock -->
+          <div class="draw-dock-wrap" id="drawDock" hidden>
+            <div class="draw-dock">
+              <!-- 13 Illustrated Pen & Brush Tools -->
+              <div class="pen-rack" id="penRack" role="radiogroup" aria-label="Pens and Brushes">
+                <!-- Populated cleanly by notes.js with custom illustrated SVG pens -->
+              </div>
+
+              <span class="dock-sep" aria-hidden="true"></span>
+
+              <!-- Brush Size & Opacity Tune Trigger -->
+              <div class="dock-tune-wrap">
+                <button type="button" class="dock-tune-btn" id="brushTuneBtn" title="Stroke Size & Opacity">
+                  <span class="tune-dot-wrap"><span class="size-dot" id="brushSizePreview"></span></span>
+                  <span class="num-tab" id="brushSizeVal">4px</span>
+                </button>
+                <div class="dock-popover tune-pop" id="brushTunePop" hidden>
+                  <canvas id="strokePreviewCanvas" width="220" height="48" aria-hidden="true"></canvas>
+                  <div class="size-presets" id="sizePresets">
+                    <button type="button" class="sz-dot-btn" data-sz="2"><i style="width:4px;height:4px"></i></button>
+                    <button type="button" class="sz-dot-btn on" data-sz="4"><i style="width:7px;height:7px"></i></button>
+                    <button type="button" class="sz-dot-btn" data-sz="10"><i style="width:11px;height:11px"></i></button>
+                    <button type="button" class="sz-dot-btn" data-sz="18"><i style="width:15px;height:15px"></i></button>
+                    <button type="button" class="sz-dot-btn" data-sz="28"><i style="width:19px;height:19px"></i></button>
+                  </div>
+                  <div class="cw-row">
+                    <span class="nt-label" data-i18n="br.size">Size</span>
+                    <input type="range" id="brushSizeInput" min="1" max="40" value="4">
+                  </div>
+                  <div class="cw-row">
+                    <span class="nt-label" data-i18n="br.opacity">Alpha</span>
+                    <input type="range" id="brushOpacityInput" min="10" max="100" value="100">
+                    <span class="num-tab cw-hex" id="brushOpacityVal">100%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Colors + Prominent Color Wheel -->
+              <div class="dock-colors">
+                <div class="quick-colors" id="quickColors">
+                  <button type="button" class="qc-btn on" data-color="#17192B" style="background:#17192B" aria-label="Ink"></button>
+                  <button type="button" class="qc-btn" data-color="#4F46E5" style="background:#4F46E5" aria-label="Indigo"></button>
+                  <button type="button" class="qc-btn" data-color="#E11D48" style="background:#E11D48" aria-label="Rose"></button>
+                  <button type="button" class="qc-btn" data-color="#059669" style="background:#059669" aria-label="Emerald"></button>
+                  <button type="button" class="qc-btn" data-color="#F59E0B" style="background:#F59E0B" aria-label="Amber"></button>
+                  <button type="button" class="qc-btn" data-color="#06B6D4" style="background:#06B6D4" aria-label="Cyan"></button>
+                  <button type="button" class="qc-btn" data-color="#FFFFFF" style="background:#FFFFFF" aria-label="White"></button>
+                </div>
+
+                <div class="wheel-wrap">
+                  <button type="button" class="wheel-trigger" id="colorWheelBtn" title="Color Wheel" aria-label="Color Wheel">
+                    <span class="wheel-ring"></span>
+                    <span class="wheel-dot" id="activeColorDot" style="background:#17192B"></span>
+                  </button>
+                  <div class="dock-popover color-wheel-pop" id="colorWheelPop" hidden>
+                    <div class="cw-head">
+                      <span class="pop-title" data-i18n="cw.title">Color Wheel</span>
+                      <span class="cw-hex num-tab" id="colorHexLabel">#17192B</span>
+                    </div>
+                    <div class="wheel-stage">
+                      <canvas id="colorWheelCanvas" width="196" height="196" aria-label="Color Wheel"></canvas>
+                      <span class="wheel-reticle" id="wheelReticle"></span>
+                    </div>
+                    <div class="cw-row">
+                      <span class="nt-label" data-i18n="cw.light">Light</span>
+                      <input type="range" id="colorLightInput" min="10" max="90" value="48">
+                      <input type="color" id="nativeColorInput" value="#17192B" aria-label="Custom color">
+                    </div>
+                    <div class="cw-palettes" id="cwPalettes">
+                      <button type="button" class="qc-btn" data-color="#EC4899" style="background:#EC4899"></button>
+                      <button type="button" class="qc-btn" data-color="#8B5CF6" style="background:#8B5CF6"></button>
+                      <button type="button" class="qc-btn" data-color="#3B82F6" style="background:#3B82F6"></button>
+                      <button type="button" class="qc-btn" data-color="#10B981" style="background:#10B981"></button>
+                      <button type="button" class="qc-btn" data-color="#F97316" style="background:#F97316"></button>
+                      <button type="button" class="qc-btn" data-color="#FACC15" style="background:#FACC15"></button>
+                      <button type="button" class="qc-btn" data-color="#94A3B8" style="background:#94A3B8"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Lock Overlay -->
