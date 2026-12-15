@@ -1085,6 +1085,12 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
   transition: opacity 0.8s var(--ease) var(--d, 0s), transform 0.8s var(--ease) var(--d, 0s), clip-path 0.85s var(--ease) var(--d, 0s);
 }
 .reveal.in { opacity: 1; transform: none; }
+/* Scroll-scrubbed reveals: GSAP drives clip-path and translate frame by frame, so
+   CSS must not tween clip-path (it would lag behind the scroll). Opacity and
+   transform still ease through the reveal class. */
+.reveal.is-scrubbed { transition: opacity 0.8s var(--ease) var(--d, 0s), transform 0.8s var(--ease) var(--d, 0s); }
+/* .reveal.in sets transform: none, which would otherwise cancel the card hover lift. */
+.feature-card.reveal.in:hover { transform: translateY(-5px); }
 .story-chapter.reveal.in { opacity: 0.56; transform: scale(0.985); }
 .story-chapter.reveal.in.is-active { opacity: 1; transform: scale(1); }
 
