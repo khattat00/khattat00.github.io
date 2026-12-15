@@ -892,6 +892,73 @@
   }
 
 
+  /* ===================== FLOATING SUPPORT BUTTON ===================== */
+  function initFloatingSupportButton() {
+    var path = (window.location.pathname || "").toLowerCase();
+    var page = path.split("/").pop() || "";
+    if (page === "contact.html" || page === "login.html" || page === "index.html" || !page) return;
+
+    function mountFab() {
+      if (document.getElementById("khatatSupportFab") || !document.body) return;
+
+      if (!document.getElementById("khatat-support-fab-style")) {
+        var st = document.createElement("style");
+        st.id = "khatat-support-fab-style";
+        st.textContent =
+          "#khatatSupportFab{position:fixed;bottom:24px;inset-inline-end:24px;z-index:9500;display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;background:var(--pr,#5B5FEF);color:var(--on-pr,#fff);text-decoration:none;font-family:var(--font-ui,'Segoe UI',sans-serif);font-size:13px;font-weight:700;box-shadow:0 12px 30px rgba(15,17,26,.28),0 0 0 1px rgba(255,255,255,.16) inset;opacity:0;transform:translate3d(0,16px,0) scale(.92);pointer-events:none;transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1),filter .18s;}" +
+          "#khatatSupportFab.visible{opacity:1;transform:translate3d(0,0,0) scale(1);pointer-events:auto;}" +
+          "#khatatSupportFab:hover{filter:brightness(1.08);transform:translate3d(0,-2px,0) scale(1.02);}" +
+          "#khatatSupportFab svg{width:18px;height:18px;flex-shrink:0;display:block;}" +
+          "@media (max-width:600px){#khatatSupportFab{bottom:18px;inset-inline-end:16px;padding:12px;border-radius:50%;}#khatatSupportFab .ksf-lbl{display:none;}}";
+        document.head.appendChild(st);
+      }
+
+      var isAr = (document.documentElement.lang || localStorage.getItem("lang") || "").toLowerCase().indexOf("ar") === 0;
+      var label = isAr ? "تواصل معنا" : "Support";
+
+      var fab = document.createElement("a");
+      fab.id = "khatatSupportFab";
+      fab.href = "contact.html";
+      fab.setAttribute("aria-label", label);
+      fab.setAttribute("title", label);
+      fab.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>' +
+          '<path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>' +
+        '</svg>' +
+        '<span class="ksf-lbl">' + label + '</span>';
+
+      document.body.appendChild(fab);
+
+      function checkBottom() {
+        var mainEl = document.querySelector(".db-main");
+        var winSh = document.documentElement.scrollHeight;
+        var winIh = window.innerHeight;
+        var winAtBottom = winSh <= winIh + 40 || (window.scrollY + winIh >= winSh - 220);
+
+        var mainAtBottom = false;
+        if (mainEl && mainEl.scrollHeight > mainEl.clientHeight + 40) {
+          mainAtBottom = mainEl.scrollTop + mainEl.clientHeight >= mainEl.scrollHeight - 220;
+        }
+
+        fab.classList.toggle("visible", winAtBottom || mainAtBottom);
+      }
+
+      window.addEventListener("scroll", checkBottom, { passive: true });
+      window.addEventListener("resize", checkBottom, { passive: true });
+      var mainEl = document.querySelector(".db-main");
+      if (mainEl) mainEl.addEventListener("scroll", checkBottom, { passive: true });
+      setTimeout(checkBottom, 250);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountFab);
+    } else {
+      mountFab();
+    }
+  }
+
+
   /* ===================== ENSURE CONTACT LINK IN SIDEBAR ===================== */
   function ensureContactNavLink() {
     function getContactLabel() {
@@ -952,174 +1019,6 @@
     }
   }
 
-
-
-  /* ===================== EXPANDABLE ANIMATED SEARCH (MOBILE / TABLET) ===================== */
-  function initExpandableSearch() {
-    if (!document.getElementById("khatat-expand-search-css")) {
-      var st = document.createElement("style");
-      st.id = "khatat-expand-search-css";
-      st.textContent =
-        "@media (max-width: 900px) {" +
-          ".db-nav { overflow: visible; }" +
-          ".db-nav > :not(.db-search) {" +
-            "transition: flex-basis .28s cubic-bezier(.22,1,.36,1), max-width .28s cubic-bezier(.22,1,.36,1), opacity .2s ease, margin .28s ease, padding .28s ease;" +
-          "}" +
-          ".db-nav .db-search.is-collapsible {" +
-            "transition: flex-basis .34s cubic-bezier(.22,1,.36,1), width .34s cubic-bezier(.22,1,.36,1), max-width .34s cubic-bezier(.22,1,.36,1), min-width .34s cubic-bezier(.22,1,.36,1), padding .28s ease !important;" +
-          "}" +
-          ".db-nav .db-search.is-collapsible:not(.is-expanded) {" +
-            "flex: 0 0 38px !important; width: 38px !important; min-width: 38px !important; max-width: 38px !important;" +
-            "height: 38px !important; padding: 0 !important; gap: 0 !important; overflow: hidden !important; cursor: pointer;" +
-            "justify-content: center !important; border-radius: 999px !important;" +
-          "}" +
-          ".db-nav .db-search.is-collapsible:not(.is-expanded) input," +
-          ".db-nav .db-search.is-collapsible:not(.is-expanded) input[type='search'] {" +
-            "flex: 0 0 0px !important; width: 0 !important; min-width: 0 !important; padding: 0 !important;" +
-            "border-color: transparent !important; background: transparent !important; box-shadow: none !important;" +
-            "opacity: 0 !important; pointer-events: none !important;" +
-          "}" +
-          ".db-nav .db-search.is-collapsible:not(.is-expanded) kbd," +
-          ".db-nav .db-search.is-collapsible:not(.is-expanded) #qKbd," +
-          ".db-nav .db-search.is-collapsible:not(.is-expanded) .q-clear," +
-          ".db-nav .db-search.is-collapsible:not(.is-expanded) #qClear {" +
-            "display: none !important;" +
-          "}" +
-          ".db-nav .db-search.is-collapsible:not(.is-expanded) .db-search-btn," +
-          ".db-nav .db-search.is-collapsible:not(.is-expanded) #searchIco {" +
-            "position: static !important; inset: auto !important; transform: none !important;" +
-            "margin: 0 auto !important; flex: 0 0 auto !important;" +
-          "}" +
-          ".db-nav.search-expanded { gap: 0 !important; }" +
-          ".db-nav.search-expanded > :not(.db-search) {" +
-            "flex: 0 0 0px !important; width: 0 !important; min-width: 0 !important; max-width: 0px !important;" +
-            "opacity: 0 !important; padding-inline: 0 !important; margin: 0 !important;" +
-            "border-width: 0 !important; overflow: hidden !important; pointer-events: none !important;" +
-          "}" +
-          ".db-nav .db-search.is-collapsible.is-expanded {" +
-            "flex: 1 1 100% !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important;" +
-            "margin-inline: 0 !important; overflow: visible !important;" +
-          "}" +
-          ".db-nav .db-search.is-collapsible.is-expanded input," +
-          ".db-nav .db-search.is-collapsible.is-expanded input[type='search'] {" +
-            "flex: 1 1 auto !important; width: 100% !important; opacity: 1 !important; pointer-events: auto !important;" +
-            "transition: opacity .24s ease .08s;" +
-          "}" +
-          ".db-nav .db-search.is-collapsible.is-expanded .db-search-pop {" +
-            "width: 100% !important; min-width: 0 !important; inset-inline: 0 !important;" +
-          "}" +
-        "}" +
-        "@media (max-width: 600px) {" +
-          ".db-nav .db-search.is-collapsible:not(.is-expanded) { flex: 0 0 34px !important; width: 34px !important; min-width: 34px !important; max-width: 34px !important; height: 34px !important; }" +
-        "}" +
-        "@media (max-width: 480px) {" +
-          ".db-nav .db-search.is-collapsible:not(.is-expanded) { flex: 0 0 32px !important; width: 32px !important; min-width: 32px !important; max-width: 32px !important; height: 32px !important; }" +
-        "}";
-      document.head.appendChild(st);
-    }
-
-    function bind() {
-      var box = document.getElementById("searchBox") || document.querySelector(".db-nav .db-search");
-      if (!box || box.__khatatExpandBound) return;
-      box.__khatatExpandBound = true;
-      box.classList.add("is-collapsible");
-
-      var nav = box.closest(".db-nav");
-      var input = box.querySelector('input[type="search"], input');
-      var btn = box.querySelector("#searchIco, .db-search-btn");
-      var clearBtn = box.querySelector("#qClear, .q-clear");
-      var blurTimer = 0;
-
-      function isCompact() { return window.innerWidth <= 900; }
-
-      function expand() {
-        if (!isCompact()) return;
-        clearTimeout(blurTimer);
-        box.classList.add("is-expanded");
-        if (nav) nav.classList.add("search-expanded");
-        if (input) {
-          setTimeout(function () {
-            try { input.focus(); } catch (e) {}
-          }, 70);
-        }
-      }
-
-      function collapse() {
-        clearTimeout(blurTimer);
-        box.classList.remove("is-expanded");
-        if (nav) nav.classList.remove("search-expanded");
-        if (input && document.activeElement === input) {
-          try { input.blur(); } catch (e) {}
-        }
-      }
-
-      window.__khatatCollapseSearch = collapse;
-
-      box.addEventListener("click", function (e) {
-        if (isCompact() && !box.classList.contains("is-expanded")) {
-          e.preventDefault();
-          e.stopPropagation();
-          expand();
-        }
-      });
-
-      if (btn) {
-        btn.addEventListener("click", function (e) {
-          if (isCompact() && !box.classList.contains("is-expanded")) {
-            e.preventDefault();
-            e.stopPropagation();
-            expand();
-          }
-        });
-      }
-
-      if (clearBtn) {
-        clearBtn.addEventListener("click", function () {
-          clearTimeout(blurTimer);
-        });
-      }
-
-      if (input) {
-        input.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && isCompact() && box.classList.contains("is-expanded")) {
-            collapse();
-          } else if (e.key === "Enter" && isCompact() && box.classList.contains("is-expanded")) {
-            var pop = box.querySelector(".db-search-pop");
-            if (!pop || !pop.classList.contains("open")) {
-              setTimeout(collapse, 120);
-            }
-          }
-        });
-        input.addEventListener("blur", function () {
-          if (!isCompact() || !box.classList.contains("is-expanded")) return;
-          clearTimeout(blurTimer);
-          blurTimer = setTimeout(function () {
-            if (!box.contains(document.activeElement) && !input.value.trim()) {
-              collapse();
-            }
-          }, 180);
-        });
-      }
-
-      document.addEventListener("click", function (e) {
-        if (isCompact() && box.classList.contains("is-expanded") && !box.contains(e.target)) {
-          collapse();
-        }
-      });
-
-      window.addEventListener("resize", function () {
-        if (!isCompact() && box.classList.contains("is-expanded")) {
-          collapse();
-        }
-      });
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", bind);
-    } else {
-      bind();
-    }
-  }
 
   /* ===================== PER-PAGE FIRST-VISIT GUIDE MODAL ===================== */
   function showPageGuideModal(user) {
@@ -1475,6 +1374,178 @@
     }
   }
 
+
+  /* ===================== GLOBAL RESPONSIVE SIDEBAR MANAGER ===================== */
+  function initGlobalSidebarManager() {
+    if (window.__KHATAT_SIDEBAR_INIT) return;
+    window.__KHATAT_SIDEBAR_INIT = true;
+    var DRAWER_BP = 1024;
+
+    function getSide() {
+      return document.getElementById("side") || document.querySelector(".db-side");
+    }
+
+    function ensureBackdrop(side) {
+      if (!side) return null;
+      var bd = document.getElementById("sideBackdrop") || document.querySelector(".db-side-backdrop");
+      if (!bd) {
+        bd = document.createElement("div");
+        bd.id = "sideBackdrop";
+        bd.className = "db-side-backdrop";
+        bd.setAttribute("aria-hidden", "true");
+        if (side.parentNode) side.parentNode.insertBefore(bd, side.nextSibling);
+      }
+      return bd;
+    }
+
+    function isCollapsedSaved() {
+      try {
+        return localStorage.getItem("brand_sidebar_collapsed") === "1" ||
+               localStorage.getItem("brand_side_collapsed") === "1";
+      } catch (e) { return false; }
+    }
+
+    function setOpen(open) {
+      var side = getSide();
+      var bd = ensureBackdrop(side);
+      var burger = document.getElementById("burger");
+      var isOpen = !!open && window.innerWidth <= DRAWER_BP;
+      document.documentElement.classList.toggle("side-open", isOpen);
+      if (document.body) document.body.classList.toggle("side-open", isOpen);
+      if (side) side.classList.toggle("open", isOpen);
+      if (bd) bd.classList.toggle("open", isOpen);
+      if (burger) burger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    function isOpen() {
+      var side = getSide();
+      return document.documentElement.classList.contains("side-open") ||
+             (document.body && document.body.classList.contains("side-open")) ||
+             !!(side && side.classList.contains("open"));
+    }
+
+    function syncViewport() {
+      if (window.innerWidth <= DRAWER_BP) {
+        document.documentElement.classList.remove("side-collapsed");
+      } else {
+        setOpen(false);
+        document.documentElement.classList.toggle("side-collapsed", isCollapsedSaved());
+      }
+    }
+
+    window.KhatatSidebar = {
+      setOpen: setOpen,
+      isOpen: isOpen,
+      syncViewport: syncViewport,
+      breakpoint: DRAWER_BP
+    };
+
+    function bind() {
+      var side = getSide();
+      if (!side) return;
+      var bd = ensureBackdrop(side);
+      syncViewport();
+
+      if (bd && !bd.__khatatBound) {
+        bd.__khatatBound = true;
+        bd.addEventListener("click", function () { setOpen(false); });
+      }
+
+      if (!side.__khatatNavBound) {
+        side.__khatatNavBound = true;
+        side.addEventListener("click", function (e) {
+          var link = e.target && e.target.closest ? e.target.closest("a.n") : null;
+          if (link && window.innerWidth <= DRAWER_BP) setOpen(false);
+        });
+      }
+
+      if (typeof MutationObserver !== "undefined" && !side.__khatatClassObs) {
+        side.__khatatClassObs = true;
+        new MutationObserver(function () {
+          var hasOpen = side.classList.contains("open");
+          var b = ensureBackdrop(side);
+          var burger = document.getElementById("burger");
+          document.documentElement.classList.toggle("side-open", hasOpen);
+          if (document.body) document.body.classList.toggle("side-open", hasOpen);
+          if (b) b.classList.toggle("open", hasOpen);
+          if (burger) burger.setAttribute("aria-expanded", hasOpen ? "true" : "false");
+        }).observe(side, { attributes: true, attributeFilter: ["class"] });
+      }
+
+      /* Floating tooltip for collapsed desktop sidebar (avoids overflow-y: auto clipping) */
+      var tip = document.getElementById("khatatSideTip");
+      if (!tip && document.body) {
+        tip = document.createElement("div");
+        tip.id = "khatatSideTip";
+        tip.setAttribute("role", "tooltip");
+        document.body.appendChild(tip);
+      }
+
+      function hideTip() {
+        if (tip) tip.classList.remove("show");
+      }
+
+      function showTip(item) {
+        if (!tip || !item) return;
+        if (window.innerWidth <= DRAWER_BP || !document.documentElement.classList.contains("side-collapsed")) {
+          hideTip();
+          return;
+        }
+        var label = item.getAttribute("data-label");
+        if (!label) {
+          var lblEl = item.querySelector(".n-lbl");
+          label = lblEl ? lblEl.textContent.trim() : "";
+        }
+        if (!label) { hideTip(); return; }
+        var r = item.getBoundingClientRect();
+        var sRect = side.getBoundingClientRect();
+        var isRtl = document.documentElement.dir === "rtl";
+        tip.textContent = label;
+        tip.style.top = Math.max(24, Math.min(window.innerHeight - 24, r.top + r.height / 2)) + "px";
+        if (isRtl) {
+          tip.style.left = "auto";
+          tip.style.right = (window.innerWidth - sRect.left + 12) + "px";
+        } else {
+          tip.style.right = "auto";
+          tip.style.left = (sRect.right + 12) + "px";
+        }
+        tip.classList.add("show");
+      }
+
+      if (!side.__khatatTipBound) {
+        side.__khatatTipBound = true;
+        side.addEventListener("mouseover", function (e) {
+          var item = e.target && e.target.closest ? e.target.closest(".n") : null;
+          if (item) showTip(item);
+        });
+        side.addEventListener("mouseout", function (e) {
+          var item = e.target && e.target.closest ? e.target.closest(".n") : null;
+          var rel = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".n") : null;
+          if (item && rel !== item) hideTip();
+        });
+        side.addEventListener("focusin", function (e) {
+          var item = e.target && e.target.closest ? e.target.closest(".n") : null;
+          if (item) showTip(item);
+        });
+        side.addEventListener("focusout", hideTip);
+        side.addEventListener("scroll", hideTip, { passive: true });
+        side.addEventListener("click", hideTip);
+      }
+    }
+
+    window.addEventListener("resize", syncViewport);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isOpen()) setOpen(false);
+    });
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bind);
+    } else {
+      bind();
+    }
+  }
+  initGlobalSidebarManager();
+
   /* ===================== AUTH CHECK ===================== */
   (async function verifyAccess() {
     try {
@@ -1487,8 +1558,8 @@
           revealPage();
           startGlobalMessageNotifier(sb, user);
           showFirstTimeWelcomeModal(sb, user);
+          initFloatingSupportButton();
           ensureContactNavLink();
-          initExpandableSearch();
           showPageGuideModal(user);
           sb.auth.onAuthStateChange(function (event) {
             if (event === "SIGNED_OUT" && !hasGuestSession()) {
