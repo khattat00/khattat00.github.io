@@ -2580,17 +2580,7 @@
       window.lenis = lenis;
     }
 
-    /* Button ripple */
-    document.addEventListener('pointerdown', function(e){
-      var b = e.target.closest && e.target.closest('.btn');
-      if (!b) return;
-      var r = b.getBoundingClientRect(), s = document.createElement('span');
-      s.className = 'rip';
-      s.style.left = (e.clientX - r.left) + 'px';
-      s.style.top = (e.clientY - r.top) + 'px';
-      b.appendChild(s);
-      setTimeout(function(){ s.remove(); }, 650);
-    }, { passive: true });
+    /* Button ripple disabled to prevent white flash on click */
 
     /* Desktop micro-interactions: card spotlight, magnetic CTA, 3D focus tilt */
     if (fine){
