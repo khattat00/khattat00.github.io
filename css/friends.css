@@ -1174,6 +1174,8 @@ html.friends-chat-mode .db-main > section.card {
   display: flex;
   align-items: flex-end;
   gap: 6px;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .wa-msg-row.out .wa-bubble-wrap {
@@ -1182,10 +1184,13 @@ html.friends-chat-mode .db-main > section.card {
 
 .wa-bubble {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   padding: 8px 12px 6px;
   border-radius: 16px;
   font-size: 13.5px;
   line-height: 1.5;
+  overflow-wrap: anywhere;
   word-break: break-word;
   white-space: pre-wrap;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
@@ -1324,6 +1329,7 @@ html.friends-chat-mode .db-main > section.card {
   font-size: 10px;
   font-weight: 600;
   color: var(--wa-tx3);
+  white-space: nowrap;
   user-select: none;
 }
 
@@ -1338,8 +1344,12 @@ html.friends-chat-mode .db-main > section.card {
   height: 14px;
 }
 
-/* Hover Message Actions */
+/* Hover Message Actions (floating so it never squeezes .wa-bubble on any screen) */
 .wa-msg-actions {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  inset-inline-start: 0;
+  z-index: 14;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -1347,10 +1357,18 @@ html.friends-chat-mode .db-main > section.card {
   border-radius: 999px;
   background: var(--wa-bg);
   border: 1px solid var(--wa-bd);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--fr-fast) ease;
+  max-width: min(90vw, 260px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.wa-msg-actions::-webkit-scrollbar { display: none; }
+.wa-msg-row.out .wa-msg-actions {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
 }
 
 .wa-msg-row:hover .wa-msg-actions,
@@ -3183,11 +3201,4 @@ html[data-preview-theme="pine-ceramic"] {
   --pr: #477A59 !important; --prh: #3D694D !important; --on-pr: #FFFFFF !important;
   --prs: rgba(71, 122, 89, 0.15) !important; --lv: rgba(71, 122, 89, 0.34) !important; --ac: #A8C3A9 !important;
   --glass: rgba(240, 244, 239, 0.84) !important; --glass-bd: rgba(29, 53, 43, 0.13) !important;
-  --side-bg: linear-gradient(180deg, #2B4138 0%, #1D352B 100%) !important; --side-bd: rgba(29, 53, 43, 0.18) !important;
-  --side-tx: #F7F7F5 !important; --side-tx-muted: #C6CCCA !important; --side-grp: #99A4A0 !important;
-  --side-box-bg: rgba(255, 255, 255, 0.055) !important; --side-box-bd: rgba(255, 255, 255, 0.09) !important;
-  --side-hover: rgba(71, 122, 89, 0.18) !important; --side-ic-bg: rgba(255, 255, 255, 0.08) !important;
-  --side-ring-inner: #1D352B !important; --side-ring-track: rgba(255, 255, 255, 0.16) !important;
-}
-
-/* Premium theme:
+  --side-bg: linear-gradient(180deg, #2B4138 0%, #1D352B 100%) !importa
