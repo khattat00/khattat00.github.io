@@ -3200,3 +3200,19 @@ html[data-preview-theme="pine-ceramic"] {
   --prs: rgba(71, 122, 89, 0.15) !important; --lv: rgba(71, 122, 89, 0.34) !important; --ac: #A8C3A9 !important;
   --glass: rgba(240, 244, 239, 0.84) !important; --glass-bd: rgba(29, 53, 43, 0.13) !important;
   --side-bg: linear-gradient(1
+
+/* Mobile/tablet grid fix: keep the grid in sync when info pane is closed */
+@media (max-width: 1180px) {
+  .wa-shell,
+  .wa-shell[data-info-open="false"] {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  .wa-shell,
+  .wa-shell[data-info-open="false"] {
+    grid-template-columns: 1fr;
+    height: calc(100dvh - 96px);
+  }
+}
