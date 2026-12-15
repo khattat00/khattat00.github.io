@@ -690,7 +690,9 @@
   }
 
   /* ===================== SCROLL REVEAL & COUNT-UP ===================== */
-  const isReduced = () => document.documentElement.getAttribute("data-motion") === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isReduced = () =>
+    document.documentElement.getAttribute("data-motion") === "reduce" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const reduce = isReduced();
   const revealEls = document.querySelectorAll(".reveal");
 
@@ -710,20 +712,23 @@
   }
 
   if ("IntersectionObserver" in window && !reduce) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        en.target.classList.add("in");
-        en.target.querySelectorAll("[data-count]").forEach(animateCount);
-        io.unobserve(en.target);
-      });
-    }, { threshold: 0.14, rootMargin: "0px 0px -5% 0px" });
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          en.target.classList.add("in");
+          en.target.querySelectorAll("[data-count]").forEach(animateCount);
+          io.unobserve(en.target);
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -5% 0px" }
+    );
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("in"));
   }
 
-  /* ===================== SPOTLIGHT HOVER (rAF) ===================== */
+  /* ===================== SPOTLIGHT & 3D STAGE TILT (rAF) ===================== */
   if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll(".spotlight").forEach((el) => {
       let raf = 0;
@@ -745,6 +750,36 @@
       }, { passive: true });
       el.addEventListener("pointerleave", () => { rect = null; }, { passive: true });
     });
+
+    const heroStage = document.getElementById("heroStage");
+    const heroFrame = heroStage ? heroStage.querySelector(".hero-app-frame") : null;
+    if (heroStage && heroFrame) {
+      let tiltRaf = 0;
+      let sRect = null;
+      let rx = "0deg";
+      let ry = "0deg";
+      heroStage.addEventListener("pointerenter", () => { sRect = heroStage.getBoundingClientRect(); }, { passive: true });
+      heroStage.addEventListener("pointermove", (e) => {
+        if (isReduced()) return;
+        if (!sRect) sRect = heroStage.getBoundingClientRect();
+        const nx = (e.clientX - sRect.left) / Math.max(sRect.width, 1) - 0.5;
+        const ny = (e.clientY - sRect.top) / Math.max(sRect.height, 1) - 0.5;
+        rx = (-ny * 4.5).toFixed(2) + "deg";
+        ry = (nx * 4.5).toFixed(2) + "deg";
+        if (!tiltRaf) {
+          tiltRaf = requestAnimationFrame(() => {
+            heroFrame.style.setProperty("--rx", rx);
+            heroFrame.style.setProperty("--ry", ry);
+            tiltRaf = 0;
+          });
+        }
+      }, { passive: true });
+      heroStage.addEventListener("pointerleave", () => {
+        sRect = null;
+        heroFrame.style.setProperty("--rx", "0deg");
+        heroFrame.style.setProperty("--ry", "0deg");
+      }, { passive: true });
+    }
   }
 
   /* ===================== SCROLL PROGRESS, TOPBAR & NAV ===================== */
@@ -774,19 +809,22 @@
   }, { passive: true });
 
   if ("IntersectionObserver" in window && sections.length) {
-    const navIo = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((e) => e.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-      const activeId = "#" + visible.target.id;
-      links.forEach((link) => {
-        const active = link.getAttribute("href") === activeId;
-        link.classList.toggle("active", active);
-        if (active) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-    }, { rootMargin: "-22% 0px -58% 0px", threshold: [0, 0.2, 0.5] });
+    const navIo = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const activeId = "#" + visible.target.id;
+        links.forEach((link) => {
+          const active = link.getAttribute("href") === activeId;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      },
+      { rootMargin: "-22% 0px -58% 0px", threshold: [0, 0.2, 0.5] }
+    );
     sections.forEach((s) => navIo.observe(s));
   }
 
