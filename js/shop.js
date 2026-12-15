@@ -1206,7 +1206,7 @@ function getBadgeVectorSVG(shape, c1, c2, symbolType) {
       else if (den === 'normal') { root.removeAttribute('data-density'); localStorage.setItem('khatat_density', 'normal'); }
       if (mot === 'reduce') { root.setAttribute('data-motion', 'reduce'); localStorage.setItem('khatat_motion', 'reduce'); }
       else if (mot === 'normal') { root.removeAttribute('data-motion'); localStorage.setItem('khatat_motion', 'normal'); }
-      if (localStorage.getItem('brand_sidebar_collapsed') === '1' || localStorage.getItem('brand_side_collapsed') === '1') {
+      if (window.innerWidth > 1024 && (localStorage.getItem('brand_sidebar_collapsed') === '1' || localStorage.getItem('brand_side_collapsed') === '1')) {
         root.classList.add('side-collapsed');
       } else {
         root.classList.remove('side-collapsed');
@@ -1733,9 +1733,25 @@ function getBadgeVectorSVG(shape, c1, c2, symbolType) {
   });
 
   $('stopPreviewBtn').addEventListener('click', stopPreview);
-  $('burger').addEventListener('click', function(e){ e.stopPropagation(); $('side').classList.toggle('open'); });
-  $('main').addEventListener('click', function(){ $('side').classList.remove('open'); });
+  function setSideOpen(open){
+    if (window.KhatatSidebar) { window.KhatatSidebar.setOpen(open); return; }
+    var s = $('side'); if (s) s.classList.toggle('open', !!open);
+    root.classList.toggle('side-open', !!open);
+    if (document.body) document.body.classList.toggle('side-open', !!open);
+  }
+  if ($('burger')) $('burger').addEventListener('click', function(e){ e.stopPropagation(); var s = $('side'); setSideOpen(!(s && s.classList.contains('open'))); });
+  if ($('main')) $('main').addEventListener('click', function(){ setSideOpen(false); });
+  if ($('side')) $('side').addEventListener('click', function(e){ if (e.target.closest('a.n') && window.innerWidth <= 1024) setSideOpen(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setSideOpen(false); });
   $('confirmModal').addEventListener('mousedown', function(e){ if (e.target === $('confirmModal')) $('confirmModal').classList.remove('open'); });
+
+  try {
+    if (window.innerWidth > 1024 && (localStorage.getItem('brand_side_collapsed') === '1' || localStorage.getItem('brand_sidebar_collapsed') === '1')) {
+      root.classList.add('side-collapsed');
+    } else {
+      root.classList.remove('side-collapsed');
+    }
+  } catch (e) {}
 
   var colBtn = $('sideCollapseBtn');
   if (colBtn) {
