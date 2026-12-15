@@ -39,6 +39,34 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
 
+  <!-- Full-Page Scrollytelling 2.0 Navigation Rail -->
+  <aside class="story-rail" id="storyRail" aria-label="Page story progress" data-i18n-aria="storyRailAria">
+    <div class="story-rail-track" aria-hidden="true">
+      <div class="story-rail-fill" id="storyRailFill"></div>
+    </div>
+    <a href="#top" class="rail-dot active" data-rail-target="#top" data-i18n-title="railTop" aria-label="Overview" data-i18n-aria="railTop">
+      <span class="rail-tip" data-i18n="railTop">Overview</span>
+    </a>
+    <a href="#features" class="rail-dot" data-rail-target="#features" data-i18n-title="railFeatures" aria-label="Features" data-i18n-aria="railFeatures">
+      <span class="rail-tip" data-i18n="railFeatures">Features</span>
+    </a>
+    <a href="#story" class="rail-dot" data-rail-target="#story" data-i18n-title="railStory" aria-label="Journey" data-i18n-aria="railStory">
+      <span class="rail-tip" data-i18n="railStory">Journey</span>
+    </a>
+    <a href="#workspace" class="rail-dot" data-rail-target="#workspace" data-i18n-title="railWorkspace" aria-label="Workspace" data-i18n-aria="railWorkspace">
+      <span class="rail-tip" data-i18n="railWorkspace">Workspace</span>
+    </a>
+    <a href="#steps" class="rail-dot" data-rail-target="#steps" data-i18n-title="railSteps" aria-label="How It Works" data-i18n-aria="railSteps">
+      <span class="rail-tip" data-i18n="railSteps">Steps</span>
+    </a>
+    <a href="#testimonials" class="rail-dot" data-rail-target="#testimonials" data-i18n-title="railStories" aria-label="Stories" data-i18n-aria="railStories">
+      <span class="rail-tip" data-i18n="railStories">Stories</span>
+    </a>
+    <a href="#faq" class="rail-dot" data-rail-target="#faq" data-i18n-title="railFaq" aria-label="FAQ" data-i18n-aria="railFaq">
+      <span class="rail-tip" data-i18n="railFaq">FAQ</span>
+    </a>
+  </aside>
+
   <!-- Top Navigation -->
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
@@ -85,13 +113,13 @@
   </header>
 
   <main id="main-content">
-    <!-- HERO: Deep Cobalt Fluted Glass + Parallax & SVGator Motion -->
-    <section class="hero-section" id="top">
+    <!-- CHAPTER 1: HERO (Deep Cobalt Fluted Glass + Parallax & SVGator Motion) -->
+    <section class="hero-section scrolly-scene in" id="top">
       <div class="hero-flutes" aria-hidden="true"></div>
-      <div class="hero-radial parallax-layer" data-speed="-0.12" aria-hidden="true"></div>
-      <div class="morph-halo parallax-layer" data-speed="0.08" aria-hidden="true"></div>
+      <div class="hero-radial parallax-layer" data-speed="-0.14" aria-hidden="true"></div>
+      <div class="morph-halo parallax-layer" data-speed="0.09" aria-hidden="true"></div>
 
-      <div class="hero-particles" aria-hidden="true">
+      <div class="hero-particles parallax-layer" data-speed="-0.08" aria-hidden="true">
         <span class="pt p1"></span>
         <span class="pt p2"></span>
         <span class="pt p3"></span>
@@ -100,7 +128,7 @@
       </div>
 
       <div class="container hero-centered">
-        <div class="hero-copy">
+        <div class="hero-copy parallax-layer" data-speed="0.04">
           <svg class="hero-arc-svg" viewBox="0 0 520 150" fill="none" aria-hidden="true">
             <path class="svg-draw-path" d="M24 126 C 120 12, 400 12, 496 116" stroke="url(#arcGrad)" stroke-width="1.6" stroke-dasharray="6 6" />
             <circle class="arc-node" cx="496" cy="116" r="4" fill="#60A5FA" />
@@ -144,7 +172,7 @@
         <!-- 3-Card Floating Triptych Stage with Scroll Parallax -->
         <div class="hero-triptych" id="heroStage">
           <!-- Left Frosted White Card -->
-          <div class="stage-side stage-left parallax-layer reveal in" data-speed="-0.06">
+          <div class="stage-side stage-left parallax-layer reveal in" data-speed="-0.07">
             <div class="side-card-white float-levitate">
               <div class="side-card-head">
                 <div>
@@ -177,7 +205,7 @@
           </div>
 
           <!-- Center Tall Crisp White App Card -->
-          <div class="hero-app-frame reveal in">
+          <div class="hero-app-frame parallax-layer reveal in" data-speed="-0.025">
             <div class="app-chrome">
               <div class="app-tabs" role="tablist" aria-label="Workspace preview" data-i18n-aria="previewTabsAria">
                 <button type="button" class="app-tab active" role="tab" aria-selected="true" data-tab="planner" data-i18n="tabPlanner">Planner</button>
@@ -321,7 +349,7 @@
           </div>
 
           <!-- Right Frosted Cobalt Glass Card -->
-          <div class="stage-side stage-right parallax-layer reveal in" data-speed="-0.09">
+          <div class="stage-side stage-right parallax-layer reveal in" data-speed="-0.10">
             <div class="side-card-glass float-levitate-alt">
               <span class="glass-badge">
                 <i data-lucide="code-2" class="ui-ico" aria-hidden="true"></i>
@@ -346,9 +374,9 @@
     </section>
 
     <!-- METRICS STRIP -->
-    <section class="metrics-band">
+    <section class="metrics-band scrolly-scene reveal">
       <div class="container">
-        <div class="metrics-strip reveal">
+        <div class="metrics-strip parallax-layer" data-speed="-0.02">
           <p class="metrics-lead" data-i18n="metricsLead">Empowering students to stay consistent every semester</p>
           <div class="metrics-items">
             <div class="metric-item">
@@ -377,8 +405,8 @@
       </div>
     </section>
 
-    <!-- CORE FEATURES: 4-Column Grid -->
-    <section class="section-block" id="features">
+    <!-- CHAPTER 2: CORE FEATURES (4-Column Grid with Cinematic Stagger & Parallax) -->
+    <section class="section-block scrolly-scene" id="features">
       <div class="container">
         <div class="section-center-head reveal">
           <span class="pill-badge" data-i18n="featPill">Why Choose KHATAT</span>
@@ -387,7 +415,7 @@
         </div>
 
         <div class="four-cards">
-          <article class="feature-card featured-cobalt reveal">
+          <article class="feature-card featured-cobalt reveal parallax-layer" data-speed="-0.025">
             <span class="card-icon-box"><i data-lucide="calendar-days" class="feat-ico" aria-hidden="true"></i></span>
             <h3 data-i18n="feat1Title">Goals &amp; Daily Planner</h3>
             <p data-i18n="feat1Desc">Break yearly and monthly targets into clear weekly and daily tasks with automatic progress tracking.</p>
@@ -397,7 +425,7 @@
             </a>
           </article>
 
-          <article class="feature-card reveal" style="--d:.06s">
+          <article class="feature-card reveal" style="--d:.08s">
             <span class="card-icon-box"><i data-lucide="code-2" class="feat-ico" aria-hidden="true"></i></span>
             <h3 data-i18n="feat2Title">Browser Coding Space</h3>
             <p data-i18n="feat2Desc">Practice programming and keep your assignments, notes, and project files organized in one place.</p>
@@ -407,7 +435,7 @@
             </a>
           </article>
 
-          <article class="feature-card reveal" style="--d:.12s">
+          <article class="feature-card reveal" style="--d:.16s">
             <span class="card-icon-box"><i data-lucide="trophy" class="feat-ico" aria-hidden="true"></i></span>
             <h3 data-i18n="feat3Title">XP, Streaks &amp; Shop</h3>
             <p data-i18n="feat3Desc">Earn XP and coins for consistency, unlock profile badges and themes, and compare rankings with friends.</p>
@@ -417,7 +445,7 @@
             </a>
           </article>
 
-          <article class="feature-card reveal" style="--d:.18s">
+          <article class="feature-card reveal" style="--d:.24s">
             <span class="card-icon-box"><i data-lucide="notebook-pen" class="feat-ico" aria-hidden="true"></i></span>
             <h3 data-i18n="trk5">Smart Notes</h3>
             <p data-i18n="feat4Desc">Capture lecture summaries, code snippets, and revision checklists with instant search and sync.</p>
@@ -430,8 +458,8 @@
       </div>
     </section>
 
-    <!-- SCROLLYTELLING 2.0: Sticky Narrative Journey -->
-    <section class="section-block scrolly-section" id="story">
+    <!-- CHAPTER 3: SCROLLYTELLING 2.0 (Sticky Narrative Journey) -->
+    <section class="section-block scrolly-section scrolly-scene" id="story">
       <div class="container">
         <div class="section-center-head reveal">
           <span class="pill-badge" data-i18n="storyPill">Scrollytelling Journey</span>
@@ -441,26 +469,26 @@
 
         <div class="scrolly-grid">
           <div class="scrolly-chapters" id="scrollyChapters">
-            <article class="story-chapter is-active" data-chapter="0">
+            <article class="story-chapter is-active reveal" data-chapter="0">
               <span class="chapter-num num-tab">01</span>
               <h3 data-i18n="ch1Title">Clarity Before Action</h3>
               <p data-i18n="ch1Desc">Map out your entire semester in minutes. Break heavy exams and lab deadlines into calm, bite-sized daily blocks so you always know what comes next.</p>
             </article>
 
-            <article class="story-chapter" data-chapter="1">
+            <article class="story-chapter reveal" style="--d:.08s" data-chapter="1">
               <span class="chapter-num num-tab">02</span>
               <h3 data-i18n="ch2Title">Flow-State Coding &amp; Notes</h3>
               <p data-i18n="ch2Desc">Jump straight into C++, Python, or Web practice alongside your lecture summaries—zero tab-switching, zero setup friction, everything synced.</p>
             </article>
 
-            <article class="story-chapter" data-chapter="2">
+            <article class="story-chapter reveal" style="--d:.16s" data-chapter="2">
               <span class="chapter-num num-tab">03</span>
               <h3 data-i18n="ch3Title">Momentum That Compounds</h3>
               <p data-i18n="ch3Desc">Every completed task fuels your streak, unlocks XP milestones and custom themes, and keeps you climbing the leaderboard with friends.</p>
             </article>
           </div>
 
-          <div class="scrolly-sticky-wrap">
+          <div class="scrolly-sticky-wrap parallax-layer" data-speed="-0.02">
             <div class="scrolly-stage" id="scrollyStage">
               <div class="stage-top-bar">
                 <span class="stage-badge num-tab" id="stageBadge">CHAPTER 01</span>
@@ -489,8 +517,8 @@
       </div>
     </section>
 
-    <!-- BENTO VISUAL SHOWCASE -->
-    <section class="section-block" id="workspace">
+    <!-- CHAPTER 4: BENTO VISUAL SHOWCASE -->
+    <section class="section-block scrolly-scene" id="workspace">
       <div class="container">
         <div class="section-center-head reveal">
           <span class="pill-badge" data-i18n="wsPill">Workspace</span>
@@ -499,7 +527,7 @@
         </div>
 
         <div class="bento-showcase">
-          <div class="bento-card reveal">
+          <div class="bento-card reveal parallax-layer" data-speed="-0.02">
             <div class="bento-copy">
               <h3 data-i18n="orbitTitle">All Study Tools Connected</h3>
               <p data-i18n="orbitDesc">Link your planner, code editor, notes, and XP milestones into one seamless flow.</p>
@@ -510,7 +538,7 @@
             </div>
           </div>
 
-          <div class="bento-card reveal" style="--d:.08s">
+          <div class="bento-card reveal parallax-layer" style="--d:.1s" data-speed="0.02">
             <div class="snapshot-list" id="interactiveTasks">
               <button type="button" class="snapshot-row is-done" data-xp="120" aria-pressed="true">
                 <span class="row-ico done"><i data-lucide="check-circle-2" class="ui-ico" aria-hidden="true"></i></span>
@@ -567,8 +595,8 @@
       </div>
     </section>
 
-    <!-- SPLIT ARCHITECTURE + STEPS -->
-    <section class="section-block" id="steps">
+    <!-- CHAPTER 5: SPLIT ARCHITECTURE + STEPS -->
+    <section class="section-block scrolly-scene" id="steps">
       <div class="container split-showcase">
         <div class="split-left reveal">
           <span class="pill-badge" data-i18n="stepsPill">How It Works</span>
@@ -601,7 +629,7 @@
           </div>
         </div>
 
-        <div class="split-visual reveal" style="--d:.1s">
+        <div class="split-visual reveal parallax-layer" style="--d:.12s" data-speed="-0.035">
           <div class="cobalt-panel">
             <div class="panel-float-card main-stat">
               <span data-i18n="panelLabel">Weekly XP Earned</span>
@@ -627,15 +655,15 @@
       </div>
     </section>
 
-    <!-- TESTIMONIAL SLIDER -->
-    <section class="section-block testimonial-section">
+    <!-- CHAPTER 6: TESTIMONIAL SLIDER -->
+    <section class="section-block testimonial-section scrolly-scene" id="testimonials">
       <div class="container">
         <div class="section-center-head reveal">
           <span class="pill-badge" data-i18n="testiPill">Student Stories</span>
           <h2 data-i18n="testiHeading">Built for Real Study Momentum</h2>
         </div>
 
-        <div class="quote-box reveal">
+        <div class="quote-box reveal parallax-layer" data-speed="-0.02">
           <span class="quote-mark" aria-hidden="true">“</span>
           <blockquote id="quoteText" data-i18n="q1Text">
             Having my daily study plan, C++ lab notes, and weekly streak in one calm workspace keeps me consistent even during finals.
@@ -661,8 +689,8 @@
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section-block" id="faq">
+    <!-- CHAPTER 7: FAQ -->
+    <section class="section-block scrolly-scene" id="faq">
       <div class="container">
         <div class="section-center-head reveal">
           <span class="pill-badge" data-i18n="faqPill">FAQ</span>
