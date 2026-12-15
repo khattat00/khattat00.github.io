@@ -465,6 +465,29 @@
   let currentLang = "en";
   let quoteIndex = 0;
   let activeChapter = 0;
+  let gsapCtx = null;
+
+  const isReduced = () =>
+    document.documentElement.getAttribute("data-motion") === "reduce" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ===================== WORD-BY-WORD HEADLINE SPLITTER ===================== */
+  function splitHeadlinesIntoWords() {
+    document.querySelectorAll(".split-words").forEach((el) => {
+      const text = (el.textContent || "").trim();
+      if (!text) return;
+      const words = text.split(/\s+/);
+      el.innerHTML = words
+        .map(
+          (w) =>
+            `<span class="word-mask"><span class="word-inner">${w
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")}</span></span>`
+        )
+        .join(" ");
+    });
+  }
 
   /* ===================== SCROLLYTELLING 2.0 STAGE ===================== */
   const storyChapters = [...document.querySelectorAll(".story-chapter")];
@@ -476,8 +499,9 @@
   const stageCaption = document.getElementById("stageCaption");
   const stageProgressFill = document.getElementById("stageProgressFill");
 
-  function setStoryChapter(idx) {
+  function setStoryChapter(idx, updateBarWidth) {
     const safeIdx = Math.max(0, Math.min(STORY_CHAPTERS.length - 1, Number(idx) || 0));
+    const changed = safeIdx !== activeChapter;
     activeChapter = safeIdx;
     const item = STORY_CHAPTERS[safeIdx];
     const copy = item[currentLang] || item.en;
@@ -493,8 +517,11 @@
     if (stageMetric) stageMetric.textContent = copy.metric;
     if (stageTitle) stageTitle.textContent = copy.title;
     if (stageCaption) stageCaption.textContent = copy.caption;
-    if (stageProgressFill) stageProgressFill.style.width = item.progress;
-    if (stageIconOrb) {
+    if (updateBarWidth !== false && stageProgressFill) {
+      stageProgressFill.style.width = item.progress;
+    }
+    if (stageIconOrb && (changed || !stageIconOrb.dataset.init)) {
+      stageIconOrb.dataset.init = "1";
       stageIconOrb.innerHTML = `<i data-lucide="${item.icon}" class="feat-ico" aria-hidden="true"></i>`;
       refreshIcons();
     }
@@ -550,6 +577,7 @@
         window.KHATAT_PREFS.save({ motion: nextMotion });
       }
       syncMotionButton();
+      initCinematicScrollytelling();
       updateScroll();
     });
   }
@@ -782,11 +810,13 @@
       if (dict[key]) el.setAttribute("aria-label", dict[key]);
     });
 
+    splitHeadlinesIntoWords();
     renderCal(lang);
     renderQuote(lang);
     syncInteractiveXp();
     setStoryChapter(activeChapter);
     if (typeof window.applyBrand === "function") window.applyBrand();
+    initCinematicScrollytelling();
 
     try {
       localStorage.setItem("lang", lang);
@@ -836,10 +866,6 @@
   }
 
   /* ===================== SCROLL REVEAL & COUNT-UP ===================== */
-  const isReduced = () =>
-    document.documentElement.getAttribute("data-motion") === "reduce" ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const reduce = isReduced();
   const revealEls = document.querySelectorAll(".reveal");
 
   function animateCount(el) {
@@ -857,7 +883,7 @@
     requestAnimationFrame(tick);
   }
 
-  if ("IntersectionObserver" in window && !reduce) {
+  if ("IntersectionObserver" in window && !isReduced()) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {
@@ -874,7 +900,191 @@
     revealEls.forEach((el) => el.classList.add("in"));
   }
 
-  /* ===================== SCROLLYTELLING OBSERVER & CLICKS ===================== */
+  /* ===================== GSAP SCROLLTRIGGER CINEMATIC ENGINE ===================== */
+  function initCinematicScrollytelling() {
+    if (gsapCtx) {
+      gsapCtx.revert();
+      gsapCtx = null;
+    }
+
+    if (isReduced() || !window.gsap || !window.ScrollTrigger) {
+      return;
+    }
+
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const mm = gsap.matchMedia();
+
+    gsapCtx = gsap.context(() => {
+      // 1. Word-by-word masked typography & line-by-line subtitle entrance
+      gsap.utils.toArray(".section-center-head, .split-left").forEach((head) => {
+        const words = head.querySelectorAll(".word-inner");
+        const sub = head.querySelector(".line-reveal");
+        if (words.length) {
+          gsap.from(words, {
+            yPercent: 115,
+            opacity: 0,
+            duration: 0.72,
+            ease: "power3.out",
+            stagger: 0.045,
+            scrollTrigger: {
+              trigger: head,
+              start: "top 84%",
+              once: true
+            }
+          });
+        }
+        if (sub) {
+          gsap.from(sub, {
+            y: 16,
+            opacity: 0,
+            duration: 0.65,
+            delay: 0.12,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: head,
+              start: "top 84%",
+              once: true
+            }
+          });
+        }
+      });
+
+      // 2. Clip-path image & card reveals across sections
+      gsap.utils.toArray(".clip-reveal").forEach((card) => {
+        gsap.from(card, {
+          clipPath: "inset(8% 0% 8% 0% round 20px)",
+          y: 26,
+          opacity: 0.4,
+          duration: 0.85,
+          ease: "power3.out",
+          clearProps: "clipPath",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 88%",
+            once: true
+          }
+        });
+      });
+
+      // 3. Desktop-only scrubbed hero triptych separation & pinned Scrollytelling stage
+      mm.add("(min-width: 901px)", () => {
+        const heroCopy = document.getElementById("heroCopy");
+        const heroCenterFrame = document.getElementById("heroCenterFrame");
+        const stageLeft = document.querySelector(".stage-left");
+        const stageRight = document.querySelector(".stage-right");
+
+        if (heroCopy) {
+          gsap.to(heroCopy, {
+            y: -36,
+            opacity: 0.3,
+            scale: 0.97,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#top",
+              start: "top top",
+              end: "bottom 35%",
+              scrub: 0.6
+            }
+          });
+        }
+
+        if (heroCenterFrame) {
+          gsap.to(heroCenterFrame, {
+            scale: 1.03,
+            y: -18,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#heroStage",
+              start: "top 80%",
+              end: "bottom top",
+              scrub: 0.6
+            }
+          });
+        }
+
+        if (stageLeft) {
+          gsap.to(stageLeft, {
+            x: -22,
+            y: -36,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#heroStage",
+              start: "top 80%",
+              end: "bottom top",
+              scrub: 0.7
+            }
+          });
+        }
+
+        if (stageRight) {
+          gsap.to(stageRight, {
+            x: 22,
+            y: -44,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#heroStage",
+              start: "top 80%",
+              end: "bottom top",
+              scrub: 0.7
+            }
+          });
+        }
+
+        // Pinned Scrollytelling 2.0 Journey (#story)
+        const scrollyGrid = document.getElementById("scrollyGrid");
+        if (scrollyGrid && storyChapters.length === 3) {
+          ScrollTrigger.create({
+            trigger: scrollyGrid,
+            start: "top 112px",
+            end: "+=780",
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.4,
+            onUpdate: (self) => {
+              const p = self.progress;
+              const idx = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+              setStoryChapter(idx, false);
+              if (stageProgressFill) {
+                stageProgressFill.style.width = `${Math.max(12, Math.round(p * 100))}%`;
+              }
+              if (stageIconOrb) {
+                const rot = Math.round((p - 0.5) * 14);
+                const scl = 1 + Math.sin(p * Math.PI) * 0.08;
+                stageIconOrb.style.transform = `scale(${scl.toFixed(3)}) rotate(${rot}deg)`;
+              }
+            }
+          });
+        }
+
+        // Quote Box cinematic focus
+        const quoteBox = document.querySelector(".quote-box");
+        if (quoteBox) {
+          gsap.fromTo(
+            quoteBox,
+            { scale: 0.94, opacity: 0.75 },
+            {
+              scale: 1,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: quoteBox,
+                start: "top 88%",
+                end: "center 55%",
+                scrub: 0.5
+              }
+            }
+          );
+        }
+      });
+
+      ScrollTrigger.refresh();
+    });
+  }
+
+  /* ===================== SCROLLYTELLING OBSERVER & CLICKS (MOBILE + FALLBACK) ===================== */
   if (storyChapters.length) {
     storyChapters.forEach((ch) => {
       ch.addEventListener("click", () => {
@@ -885,6 +1095,7 @@
     if ("IntersectionObserver" in window) {
       const storyIo = new IntersectionObserver(
         (entries) => {
+          if (window.innerWidth >= 901 && window.ScrollTrigger && !isReduced()) return;
           const visible = entries
             .filter((e) => e.isIntersecting)
             .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -935,7 +1146,7 @@
       storyRailFill.style.height = `${Math.max(12, Math.round(ratio * 100))}%`;
     }
 
-    const noMotion = isReduced();
+    const noMotion = isReduced() || window.innerWidth < 768;
     parallaxEls.forEach((el) => {
       if (noMotion) {
         el.style.setProperty("--py", "0px");
@@ -994,5 +1205,6 @@
     railSections.forEach((s) => railIo.observe(s));
   }
 
+  initCinematicScrollytelling();
   updateScroll();
 })();
