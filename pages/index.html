@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07060B">
+  <meta name="theme-color" content="#050508">
   <meta name="description" content="KHATAT brings study planning, notes, coding practice, and progress tracking together in one focused workspace for university students.">
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <title>{{BRAND}} | Plan, Code &amp; Level Up</title>
@@ -11,12 +11,11 @@
   <link rel="stylesheet" href="../css/index.css">
   <script src="../js/prefs.js"></script>
   <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#2D4BFF">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="KHATTAT">
-<link rel="apple-touch-icon" href="../logo/apple-touch-icon.png">
-<script src="../js/pwa.js" defer></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KHATTAT">
+  <link rel="apple-touch-icon" href="../logo/apple-touch-icon.png">
+  <script src="../js/pwa.js" defer></script>
   <script>
     try {
       var savedLang = localStorage.getItem("lang");
@@ -40,11 +39,15 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
 
+  <!-- Atmospheric Canvas -->
   <div class="ambient-bg" aria-hidden="true">
     <span class="glow glow-1"></span>
     <span class="glow glow-2"></span>
+    <span class="glow glow-3"></span>
+    <div class="atelier-veil"></div>
   </div>
 
+  <!-- Top Navigation -->
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <a href="#top" class="brand">
@@ -93,6 +96,23 @@
     <!-- HERO -->
     <section class="hero-section" id="top">
       <div class="hero-grid-bg" aria-hidden="true"></div>
+
+      <!-- Subtle Celestial Astrolabe SVG -->
+      <svg class="hero-astrolabe" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+        <circle cx="400" cy="400" r="360" stroke="url(#astroGrad)" stroke-width="0.75" stroke-dasharray="4 8" opacity="0.45"/>
+        <circle cx="400" cy="400" r="270" stroke="url(#astroGrad)" stroke-width="0.75" opacity="0.3"/>
+        <circle cx="400" cy="400" r="180" stroke="url(#astroGrad)" stroke-width="0.75" stroke-dasharray="2 6" opacity="0.35"/>
+        <line x1="40" y1="400" x2="760" y2="400" stroke="url(#astroGrad)" stroke-width="0.6" opacity="0.22"/>
+        <line x1="400" y1="40" x2="400" y2="760" stroke="url(#astroGrad)" stroke-width="0.6" opacity="0.22"/>
+        <defs>
+          <linearGradient id="astroGrad" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A78BFA"/>
+            <stop offset="50%" stop-color="#2DD4BF"/>
+            <stop offset="100%" stop-color="#F5B94E"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
       <div class="container hero-layout">
         <div class="hero-copy">
           <span class="pill-badge">
@@ -117,115 +137,122 @@
           </div>
         </div>
 
-        <!-- Interactive App Window -->
-        <div class="hero-app-frame reveal in">
-          <div class="app-chrome">
-            <div class="chrome-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="app-tabs" role="tablist" aria-label="Workspace preview" data-i18n-aria="previewTabsAria">
-              <button type="button" class="app-tab active" role="tab" aria-selected="true" data-tab="planner" data-i18n="tabPlanner">Planner</button>
-              <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="code" data-i18n="tabCode">Code Hub</button>
-              <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="ranks" data-i18n="tabRanks">Leaderboard</button>
-            </div>
-            <span class="chrome-xp num-tab" id="heroChromeXp" dir="ltr">LVL 7 · 1,480 XP</span>
-          </div>
+        <!-- Interactive Atelier Stage -->
+        <div class="hero-stage reveal in" id="heroStage">
+          <div class="hero-app-frame">
+            <span class="corner-mark tl" aria-hidden="true"></span>
+            <span class="corner-mark tr" aria-hidden="true"></span>
+            <span class="corner-mark bl" aria-hidden="true"></span>
+            <span class="corner-mark br" aria-hidden="true"></span>
 
-          <div class="app-body">
-            <!-- Panel 1: Planner -->
-            <div class="app-panel active" data-panel="planner">
-              <div class="panel-top-row">
-                <div>
-                  <span class="panel-kicker" data-i18n="miniPlannerTitle">Study Planner</span>
-                  <strong data-i18n="miniPlannerSub">Yearly to daily goals</strong>
+            <div class="app-chrome">
+              <div class="chrome-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="app-tabs" role="tablist" aria-label="Workspace preview" data-i18n-aria="previewTabsAria">
+                <button type="button" class="app-tab active" role="tab" aria-selected="true" data-tab="planner" data-i18n="tabPlanner">Planner</button>
+                <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="code" data-i18n="tabCode">Code Hub</button>
+                <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="ranks" data-i18n="tabRanks">Leaderboard</button>
+              </div>
+              <span class="chrome-xp num-tab" id="heroChromeXp" dir="ltr">LVL 7 · 1,480 XP</span>
+            </div>
+
+            <div class="app-body">
+              <!-- Panel 1: Planner -->
+              <div class="app-panel active" data-panel="planner">
+                <div class="panel-top-row">
+                  <div>
+                    <span class="panel-kicker" data-i18n="miniPlannerTitle">Study Planner</span>
+                    <strong data-i18n="miniPlannerSub">Yearly to daily goals</strong>
+                  </div>
+                  <div class="mini-ring-badge">
+                    <svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+                      <circle class="ring-bg" cx="22" cy="22" r="18" />
+                      <circle class="ring-fill" id="heroRingFill" cx="22" cy="22" r="18" />
+                    </svg>
+                    <span class="num-tab" id="heroRingPct" dir="ltr">67%</span>
+                  </div>
                 </div>
-                <div class="mini-ring-badge">
-                  <svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">
-                    <circle class="ring-bg" cx="22" cy="22" r="18" />
-                    <circle class="ring-fill" id="heroRingFill" cx="22" cy="22" r="18" />
-                  </svg>
-                  <span class="num-tab" id="heroRingPct" dir="ltr">67%</span>
+
+                <div class="schedule-stack" id="heroScheduleStack">
+                  <button type="button" class="schedule-item done" data-xp="120" aria-pressed="true">
+                    <span class="sch-time num-tab" dir="ltr">09:00</span>
+                    <div class="sch-info">
+                      <strong data-i18n="row1Title">Data Structures Lab</strong>
+                      <small data-i18n="row1Sub">CS101 - High Priority</small>
+                    </div>
+                    <span class="sch-tag done" data-i18n="row1Status">Completed</span>
+                  </button>
+                  <button type="button" class="schedule-item" data-xp="90" aria-pressed="false">
+                    <span class="sch-time num-tab" dir="ltr">11:30</span>
+                    <div class="sch-info">
+                      <strong data-i18n="row2Title">Calculus Problem Set</strong>
+                      <small data-i18n="row2Sub">MATH101 - Due Soon</small>
+                    </div>
+                    <span class="sch-tag pending" data-i18n="row2Status">In Progress</span>
+                  </button>
+                  <button type="button" class="schedule-item done" data-xp="240" aria-pressed="true">
+                    <span class="sch-time num-tab" dir="ltr">15:00</span>
+                    <div class="sch-info">
+                      <strong data-i18n="row3Title">Weekly Consistency Streak</strong>
+                      <small data-i18n="row3Sub">12 Days Active - Level 7</small>
+                    </div>
+                    <span class="sch-tag xp num-tab" data-i18n="row3Status">+240 XP</span>
+                  </button>
                 </div>
               </div>
 
-              <div class="schedule-stack" id="heroScheduleStack">
-                <button type="button" class="schedule-item done" data-xp="120" aria-pressed="true">
-                  <span class="sch-time num-tab" dir="ltr">09:00</span>
-                  <div class="sch-info">
-                    <strong data-i18n="row1Title">Data Structures Lab</strong>
-                    <small data-i18n="row1Sub">CS101 - High Priority</small>
+              <!-- Panel 2: Code -->
+              <div class="app-panel" data-panel="code" hidden>
+                <div class="ide-split" dir="ltr">
+                  <div class="ide-files" id="ideFileList">
+                    <button type="button" class="ide-file active" data-file="cpp"><i data-lucide="file-code-2" class="ui-ico"></i> main.cpp</button>
+                    <button type="button" class="ide-file" data-file="md"><i data-lucide="file-text" class="ui-ico"></i> notes.md</button>
+                    <button type="button" class="ide-file" data-file="py"><i data-lucide="terminal" class="ui-ico"></i> graph.py</button>
                   </div>
-                  <span class="sch-tag done" data-i18n="row1Status">Completed</span>
-                </button>
-                <button type="button" class="schedule-item" data-xp="90" aria-pressed="false">
-                  <span class="sch-time num-tab" dir="ltr">11:30</span>
-                  <div class="sch-info">
-                    <strong data-i18n="row2Title">Calculus Problem Set</strong>
-                    <small data-i18n="row2Sub">MATH101 - Due Soon</small>
-                  </div>
-                  <span class="sch-tag pending" data-i18n="row2Status">In Progress</span>
-                </button>
-                <button type="button" class="schedule-item done" data-xp="240" aria-pressed="true">
-                  <span class="sch-time num-tab" dir="ltr">15:00</span>
-                  <div class="sch-info">
-                    <strong data-i18n="row3Title">Weekly Consistency Streak</strong>
-                    <small data-i18n="row3Sub">12 Days Active - Level 7</small>
-                  </div>
-                  <span class="sch-tag xp num-tab" data-i18n="row3Status">+240 XP</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Panel 2: Code -->
-            <div class="app-panel" data-panel="code" hidden>
-              <div class="ide-split" dir="ltr">
-                <div class="ide-files" id="ideFileList">
-                  <button type="button" class="ide-file active" data-file="cpp"><i data-lucide="file-code-2" class="ui-ico"></i> main.cpp</button>
-                  <button type="button" class="ide-file" data-file="md"><i data-lucide="file-text" class="ui-ico"></i> notes.md</button>
-                  <button type="button" class="ide-file" data-file="py"><i data-lucide="terminal" class="ui-ico"></i> graph.py</button>
-                </div>
-                <div class="ide-editor">
-                  <pre class="code-box" id="ideCodeBox"><code><span class="ln">1</span><span class="kw">#include</span> &lt;iostream&gt;
+                  <div class="ide-editor">
+                    <pre class="code-box" id="ideCodeBox"><code><span class="ln">1</span><span class="kw">#include</span> &lt;iostream&gt;
 <span class="ln">2</span><span class="kw">using namespace</span> std;
 <span class="ln">3</span>
 <span class="ln">4</span><span class="kw">int</span> main() {
 <span class="ln">5</span>  cout &lt;&lt; <span class="str">"KHATAT Ready"</span>;
 <span class="ln">6</span>  <span class="kw">return</span> 0;
 <span class="ln">7</span>}</code></pre>
-                  <div class="ide-output">
-                    <span class="out-dot"></span>
-                    <span id="ideOutputText">Passed 4/4 test cases · 12ms</span>
+                    <div class="ide-output">
+                      <span class="out-dot"></span>
+                      <span id="ideOutputText">Passed 4/4 test cases · 12ms</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Panel 3: Leaderboard -->
-            <div class="app-panel" data-panel="ranks" hidden>
-              <div class="rank-list">
-                <div class="rank-row top gold">
-                  <span class="rank-pos num-tab" dir="ltr">#1</span>
-                  <div class="rank-user">
-                    <span class="rank-name" data-i18n="q1Name">Youssef M.</span>
-                    <small class="rank-meta" data-i18n="rank1Meta">LVL 9 · 14d Streak</small>
+              <!-- Panel 3: Leaderboard -->
+              <div class="app-panel" data-panel="ranks" hidden>
+                <div class="rank-list">
+                  <div class="rank-row top gold">
+                    <span class="rank-pos num-tab" dir="ltr">#1</span>
+                    <div class="rank-user">
+                      <span class="rank-name" data-i18n="q1Name">Youssef M.</span>
+                      <small class="rank-meta" data-i18n="rank1Meta">LVL 9 · 14d Streak</small>
+                    </div>
+                    <span class="rank-xp num-tab" dir="ltr">2,480 XP</span>
                   </div>
-                  <span class="rank-xp num-tab" dir="ltr">2,480 XP</span>
-                </div>
-                <div class="rank-row silver">
-                  <span class="rank-pos num-tab" dir="ltr">#2</span>
-                  <div class="rank-user">
-                    <span class="rank-name" data-i18n="rank2Name">Salma A.</span>
-                    <small class="rank-meta" data-i18n="rank2Meta">LVL 8 · 11d Streak</small>
+                  <div class="rank-row silver">
+                    <span class="rank-pos num-tab" dir="ltr">#2</span>
+                    <div class="rank-user">
+                      <span class="rank-name" data-i18n="rank2Name">Salma A.</span>
+                      <small class="rank-meta" data-i18n="rank2Meta">LVL 8 · 11d Streak</small>
+                    </div>
+                    <span class="rank-xp num-tab" dir="ltr">2,310 XP</span>
                   </div>
-                  <span class="rank-xp num-tab" dir="ltr">2,310 XP</span>
-                </div>
-                <div class="rank-row bronze">
-                  <span class="rank-pos num-tab" dir="ltr">#3</span>
-                  <div class="rank-user">
-                    <span class="rank-name" data-i18n="rank3Name">Omar K.</span>
-                    <small class="rank-meta" data-i18n="rank3Meta">LVL 8 · 9d Streak</small>
+                  <div class="rank-row bronze">
+                    <span class="rank-pos num-tab" dir="ltr">#3</span>
+                    <div class="rank-user">
+                      <span class="rank-name" data-i18n="rank3Name">Omar K.</span>
+                      <small class="rank-meta" data-i18n="rank3Meta">LVL 8 · 9d Streak</small>
+                    </div>
+                    <span class="rank-xp num-tab" dir="ltr">2,190 XP</span>
                   </div>
-                  <span class="rank-xp num-tab" dir="ltr">2,190 XP</span>
                 </div>
               </div>
             </div>
@@ -275,19 +302,28 @@
 
         <div class="three-cards">
           <article class="dark-card spotlight reveal">
-            <span class="card-icon-box"><i data-lucide="calendar-days" class="feat-ico" aria-hidden="true"></i></span>
+            <div class="card-head-row">
+              <span class="card-icon-box"><i data-lucide="calendar-days" class="feat-ico" aria-hidden="true"></i></span>
+              <span class="card-index num-tab" aria-hidden="true">01</span>
+            </div>
             <h3 data-i18n="feat1Title">Goals &amp; Daily Planner</h3>
             <p data-i18n="feat1Desc">Break yearly and monthly targets into clear weekly and daily tasks with automatic progress tracking.</p>
           </article>
 
           <article class="dark-card spotlight reveal" style="--d:.08s">
-            <span class="card-icon-box"><i data-lucide="code-2" class="feat-ico" aria-hidden="true"></i></span>
+            <div class="card-head-row">
+              <span class="card-icon-box"><i data-lucide="code-2" class="feat-ico" aria-hidden="true"></i></span>
+              <span class="card-index num-tab" aria-hidden="true">02</span>
+            </div>
             <h3 data-i18n="feat2Title">Browser Coding Space</h3>
             <p data-i18n="feat2Desc">Practice programming and keep your assignments, notes, and project files organized in one place.</p>
           </article>
 
           <article class="dark-card spotlight reveal" style="--d:.16s">
-            <span class="card-icon-box"><i data-lucide="trophy" class="feat-ico" aria-hidden="true"></i></span>
+            <div class="card-head-row">
+              <span class="card-icon-box"><i data-lucide="trophy" class="feat-ico" aria-hidden="true"></i></span>
+              <span class="card-index num-tab" aria-hidden="true">03</span>
+            </div>
             <h3 data-i18n="feat3Title">XP, Streaks &amp; Shop</h3>
             <p data-i18n="feat3Desc">Earn XP and coins for consistency, unlock profile badges and themes, and compare rankings with friends.</p>
           </article>
@@ -305,7 +341,7 @@
         </div>
 
         <div class="bento-showcase">
-          <!-- Bento Left: Live Calendar + Sync Flow -->
+          <!-- Bento Left: Live Calendar -->
           <div class="bento-card spotlight reveal">
             <div class="bento-copy">
               <h3 data-i18n="orbitTitle">All Study Tools Connected</h3>
@@ -412,6 +448,11 @@
 
         <div class="split-visual reveal" style="--d:.12s">
           <div class="violet-panel">
+            <span class="corner-mark tl" aria-hidden="true"></span>
+            <span class="corner-mark tr" aria-hidden="true"></span>
+            <span class="corner-mark bl" aria-hidden="true"></span>
+            <span class="corner-mark br" aria-hidden="true"></span>
+
             <div class="panel-float-card main-stat">
               <span data-i18n="panelLabel">Weekly XP Earned</span>
               <strong class="num-tab" dir="ltr">+1,480 XP</strong>
