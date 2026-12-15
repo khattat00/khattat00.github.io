@@ -35,6 +35,7 @@
   <script src="https://unpkg.com/lucide@0.468.0" defer></script>
   <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/three@0.158.0/build/three.min.js" defer></script>
   <script src="../js/index.js" defer></script>
 </head>
 <body>
@@ -120,6 +121,742 @@
       <div class="hero-flutes" aria-hidden="true"></div>
       <div class="hero-radial parallax-layer" data-speed="-0.14" aria-hidden="true"></div>
       <div class="morph-halo parallax-layer" data-speed="0.09" aria-hidden="true"></div>
+
+      <canvas id="scene3d" class="scene3d" aria-hidden="true"></canvas>
+
+      <div class="hero-particles parallax-layer" data-speed="-0.08" aria-hidden="true">
+        <span class="pt p1"></span>
+        <span class="pt p2"></span>
+        <span class="pt p3"></span>
+        <span class="pt p4"></span>
+        <span class="pt p5"></span>
+      </div>
+
+      <div class="container hero-centered">
+        <div class="hero-copy" id="heroCopy">
+          <svg class="hero-arc-svg" viewBox="0 0 520 150" fill="none" aria-hidden="true">
+            <path class="svg-draw-path" d="M24 126 C 120 12, 400 12, 496 116" stroke="url(#arcGrad)" stroke-width="1.6" stroke-dasharray="6 6" />
+            <circle class="arc-node" cx="496" cy="116" r="4" fill="#60A5FA" />
+            <defs>
+              <linearGradient id="arcGrad" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.1"/>
+                <stop offset="50%" stop-color="#93C5FD" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.9"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <span class="pill-badge hero-pill anim-rise" style="--stagger:0s">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Your All-In-One University Command Center</span>
+          </span>
+
+          <h1 class="anim-rise" style="--stagger:.08s" data-i18n="heroTitle">Master Your Semester. Plan, Code &amp; Level Up.</h1>
+
+          <p class="hero-lead anim-rise" style="--stagger:.16s" data-i18n="heroDesc">
+            Turn scattered lecture notes, coding labs, and deadlines into a calm daily rhythm—powered by smart planning, live progress streaks, and friendly competition.
+          </p>
+
+          <div class="hero-cta anim-rise" style="--stagger:.24s">
+            <a href="login.html" class="btn-cta-pill">
+              <span data-i18n="heroCtaPrimary">Start For Free</span>
+              <span class="cta-arrow-circle" aria-hidden="true">
+                <i data-lucide="arrow-right" class="inline-ico dir-arrow"></i>
+              </span>
+            </a>
+            <a href="#story" class="btn-hero-ghost" data-i18n="heroCtaSecondary">Explore Journey</a>
+          </div>
+
+          <div class="hero-trust anim-rise" style="--stagger:.32s">
+            <span><i data-lucide="check" class="ui-ico" aria-hidden="true"></i> <span data-i18n="trustFree">Free to start</span></span>
+            <span><i data-lucide="check" class="ui-ico" aria-hidden="true"></i> <span data-i18n="trustSync">Real-time sync</span></span>
+            <span><i data-lucide="check" class="ui-ico" aria-hidden="true"></i> <span data-i18n="trustBilingual">EN / AR</span></span>
+          </div>
+        </div>
+
+        <!-- 3-Card Floating Triptych Stage with Scroll-Driven Depth -->
+        <div class="hero-triptych" id="heroStage">
+          <!-- Left Frosted White Card -->
+          <div class="stage-side stage-left parallax-layer reveal in" data-speed="-0.07">
+            <div class="side-card-white float-levitate">
+              <div class="side-card-head">
+                <div>
+                  <small data-i18n="panelLabel">Weekly XP Earned</small>
+                  <strong class="side-xp-val num-tab" id="heroSideXp" dir="ltr">1,480</strong>
+                  <span class="side-xp-sub" data-i18n="panelSub">12-Day Streak Active</span>
+                </div>
+                <span class="side-spark-badge anim-pulse-soft" aria-hidden="true">
+                  <i data-lucide="sparkles" class="ui-ico"></i>
+                </span>
+              </div>
+              <div class="side-card-foot">
+                <span class="side-chip" data-i18n="trustSync">Real-time sync</span>
+                <a href="#workspace" class="mini-circle-arrow" aria-label="Explore workspace">
+                  <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="side-mini-pills">
+              <div class="mini-skeleton-pill">
+                <span class="dot-cobalt"></span>
+                <span class="pill-text" data-i18n="trk1">C++ &amp; Algorithms</span>
+              </div>
+              <div class="mini-skeleton-pill">
+                <span class="dot-dark"></span>
+                <span class="pill-text" data-i18n="trk5">Smart Notes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Tall Crisp White App Card -->
+          <div class="hero-app-frame reveal in" id="heroCenterFrame">
+            <div class="app-chrome">
+              <div class="app-tabs" role="tablist" aria-label="Workspace preview" data-i18n-aria="previewTabsAria">
+                <button type="button" class="app-tab active" role="tab" aria-selected="true" data-tab="planner" data-i18n="tabPlanner">Planner</button>
+                <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="code" data-i18n="tabCode">Code Hub</button>
+                <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="ranks" data-i18n="tabRanks">Leaderboard</button>
+              </div>
+              <span class="chrome-xp num-tab" id="heroChromeXp" dir="ltr">LVL 7 · 1,480 XP</span>
+            </div>
+
+            <div class="app-body">
+              <!-- Panel 1: Planner -->
+              <div class="app-panel active" data-panel="planner">
+                <div class="panel-top-row">
+                  <div class="mini-ring-badge">
+                    <svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+                      <circle class="ring-bg" cx="22" cy="22" r="18" />
+                      <circle class="ring-fill" id="heroRingFill" cx="22" cy="22" r="18" />
+                    </svg>
+                    <span class="num-tab" id="heroRingPct" dir="ltr">67%</span>
+                  </div>
+                  <div>
+                    <span class="panel-kicker" data-i18n="miniPlannerTitle">Study Planner</span>
+                    <strong data-i18n="miniPlannerSub">Yearly to daily goals</strong>
+                  </div>
+                </div>
+
+                <div class="schedule-stack" id="heroScheduleStack">
+                  <button type="button" class="schedule-item done" data-xp="120" aria-pressed="true">
+                    <span class="sch-time num-tab" dir="ltr">09:00</span>
+                    <div class="sch-info">
+                      <strong data-i18n="row1Title">Data Structures Lab</strong>
+                      <small data-i18n="row1Sub">CS101 - High Priority</small>
+                    </div>
+                    <span class="sch-tag done" data-i18n="row1Status">Completed</span>
+                  </button>
+                  <button type="button" class="schedule-item" data-xp="90" aria-pressed="false">
+                    <span class="sch-time num-tab" dir="ltr">11:30</span>
+                    <div class="sch-info">
+                      <strong data-i18n="row2Title">Calculus Problem Set</strong>
+                      <small data-i18n="row2Sub">MATH101 - Due Soon</small>
+                    </div>
+                    <span class="sch-tag pending" data-i18n="row2Status">In Progress</span>
+                  </button>
+                  <button type="button" class="schedule-item done" data-xp="240" aria-pressed="true">
+                    <span class="sch-time num-tab" dir="ltr">15:00</span>
+                    <div class="sch-info">
+                      <strong data-i18n="row3Title">Weekly Consistency Streak</strong>
+                      <small data-i18n="row3Sub">12 Days Active - Level 7</small>
+                    </div>
+                    <span class="sch-tag xp num-tab" data-i18n="row3Status">+240 XP</span>
+                  </button>
+                </div>
+
+                <div class="hero-visual-banner clip-reveal" aria-hidden="true">
+                  <svg viewBox="0 0 420 110" fill="none" class="banner-svg">
+                    <rect width="420" height="110" rx="14" fill="url(#bannerBg)"/>
+                    <path d="M0 84 Q 90 54 180 74 T 360 44 T 420 56" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" fill="none"/>
+                    <path d="M0 96 Q 110 68 220 82 T 420 62" stroke="rgba(94,234,212,0.38)" stroke-width="1.5" fill="none"/>
+                    <g class="iso-float">
+                      <rect x="24" y="20" width="128" height="68" rx="10" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
+                      <rect x="36" y="32" width="54" height="7" rx="3.5" fill="#93C5FD"/>
+                      <rect x="36" y="46" width="96" height="5" rx="2.5" fill="rgba(255,255,255,0.45)"/>
+                      <rect x="36" y="58" width="76" height="5" rx="2.5" fill="rgba(255,255,255,0.3)"/>
+                      <circle cx="132" cy="36" r="6" fill="#5EEAD4"/>
+                    </g>
+                    <g class="iso-float-delay">
+                      <rect x="172" y="16" width="222" height="76" rx="12" fill="rgba(10,18,56,0.55)" stroke="rgba(147,197,253,0.35)"/>
+                      <circle cx="192" cy="34" r="4" fill="#60A5FA"/>
+                      <circle cx="204" cy="34" r="4" fill="#5EEAD4"/>
+                      <circle cx="216" cy="34" r="4" fill="#FBBF24"/>
+                      <rect x="188" y="48" width="110" height="6" rx="3" fill="#E2E8F0" opacity="0.85"/>
+                      <rect x="188" y="61" width="165" height="5" rx="2.5" fill="#93C5FD" opacity="0.5"/>
+                      <rect x="188" y="73" width="84" height="5" rx="2.5" fill="#5EEAD4" opacity="0.7"/>
+                      <rect x="328" y="28" width="52" height="22" rx="11" fill="#2D4BFF"/>
+                    </g>
+                    <defs>
+                      <linearGradient id="bannerBg" x1="0" y1="0" x2="420" y2="110" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#0A196E"/>
+                        <stop offset="55%" stop-color="#1D40D8"/>
+                        <stop offset="100%" stop-color="#3B5BFF"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Panel 2: Code -->
+              <div class="app-panel" data-panel="code" hidden>
+                <div class="ide-split" dir="ltr">
+                  <div class="ide-files" id="ideFileList">
+                    <button type="button" class="ide-file active" data-file="cpp"><i data-lucide="file-code-2" class="ui-ico"></i> main.cpp</button>
+                    <button type="button" class="ide-file" data-file="md"><i data-lucide="file-text" class="ui-ico"></i> notes.md</button>
+                    <button type="button" class="ide-file" data-file="py"><i data-lucide="terminal" class="ui-ico"></i> graph.py</button>
+                  </div>
+                  <div class="ide-editor">
+                    <pre class="code-box" id="ideCodeBox"><code><span class="ln">1</span><span class="kw">#include</span> &lt;iostream&gt;
+<span class="ln">2</span><span class="kw">using namespace</span> std;
+<span class="ln">3</span>
+<span class="ln">4</span><span class="kw">int</span> main() {
+<span class="ln">5</span>  cout &lt;&lt; <span class="str">"KHATAT Ready"</span>;
+<span class="ln">6</span>  <span class="kw">return</span> 0;
+<span class="ln">7</span>}</code></pre>
+                    <div class="ide-output">
+                      <span class="out-dot"></span>
+                      <span id="ideOutputText">Passed 4/4 test cases · 12ms</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 3: Leaderboard -->
+              <div class="app-panel" data-panel="ranks" hidden>
+                <div class="rank-list">
+                  <div class="rank-row top gold">
+                    <span class="rank-pos num-tab" dir="ltr">#1</span>
+                    <div class="rank-user">
+                      <span class="rank-name" data-i18n="q1Name">Youssef M.</span>
+                      <small class="rank-meta" data-i18n="rank1Meta">LVL 9 · 14d Streak</small>
+                    </div>
+                    <span class="rank-xp num-tab" dir="ltr">2,480 XP</span>
+                  </div>
+                  <div class="rank-row silver">
+                    <span class="rank-pos num-tab" dir="ltr">#2</span>
+                    <div class="rank-user">
+                      <span class="rank-name" data-i18n="rank2Name">Salma A.</span>
+                      <small class="rank-meta" data-i18n="rank2Meta">LVL 8 · 11d Streak</small>
+                    </div>
+                    <span class="rank-xp num-tab" dir="ltr">2,310 XP</span>
+                  </div>
+                  <div class="rank-row bronze">
+                    <span class="rank-pos num-tab" dir="ltr">#3</span>
+                    <div class="rank-user">
+                      <span class="rank-name" data-i18n="rank3Name">Omar K.</span>
+                      <small class="rank-meta" data-i18n="rank3Meta">LVL 8 · 9d Streak</small>
+                    </div>
+                    <span class="rank-xp num-tab" dir="ltr">2,190 XP</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Frosted Cobalt Glass Card -->
+          <div class="stage-side stage-right parallax-layer reveal in" data-speed="-0.10">
+            <div class="side-card-glass float-levitate-alt">
+              <span class="glass-badge">
+                <i data-lucide="code-2" class="ui-ico" aria-hidden="true"></i>
+                <span data-i18n="tabCode">Code Hub</span>
+              </span>
+              <div class="glass-route" dir="ltr">
+                <span>C++</span>
+                <i data-lucide="arrow-right" class="ui-ico" aria-hidden="true"></i>
+                <span>PY</span>
+              </div>
+              <strong class="glass-big num-tab" data-count="144" data-suffix="+" dir="ltr">144+</strong>
+              <p class="glass-sub" data-i18n="stat2Lbl">Coding Resources</p>
+              <a href="#features" class="mini-circle-arrow light" aria-label="Explore features">
+                <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-wave-cut" aria-hidden="true"></div>
+    </section>
+
+    <!-- METRICS STRIP -->
+    <section class="metrics-band scrolly-scene reveal">
+      <div class="container">
+        <div class="metrics-strip clip-reveal parallax-layer" data-speed="-0.02">
+          <p class="metrics-lead" data-i18n="metricsLead">Empowering students to stay consistent every semester</p>
+          <div class="metrics-items">
+            <div class="metric-item">
+              <span class="metric-ico"><i data-lucide="target" class="ui-ico" aria-hidden="true"></i></span>
+              <div>
+                <strong class="metric-num num-tab" data-count="98" data-suffix="%" dir="ltr">98%</strong>
+                <span class="metric-lbl" data-i18n="stat1Lbl">Daily Focus Rate</span>
+              </div>
+            </div>
+            <div class="metric-item">
+              <span class="metric-ico"><i data-lucide="terminal" class="ui-ico" aria-hidden="true"></i></span>
+              <div>
+                <strong class="metric-num num-tab" data-count="144" data-suffix="+" dir="ltr">144+</strong>
+                <span class="metric-lbl" data-i18n="stat2Lbl">Coding Resources</span>
+              </div>
+            </div>
+            <div class="metric-item">
+              <span class="metric-ico"><i data-lucide="shield-check" class="ui-ico" aria-hidden="true"></i></span>
+              <div>
+                <strong class="metric-num num-tab" data-count="100" data-suffix="%" dir="ltr">100%</strong>
+                <span class="metric-lbl" data-i18n="stat3Lbl">Browser Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: CORE FEATURES (4-Column Grid with Masked Word Typography & Staggered Clip Reveals) -->
+    <section class="section-block scrolly-scene" id="features">
+      <div class="container">
+        <div class="section-center-head reveal">
+          <span class="pill-badge" data-i18n="featPill">Why Choose KHATAT</span>
+          <h2 class="split-words" data-i18n="featHeading">Core Platform Features</h2>
+          <p class="section-sub line-reveal" data-i18n="featSub">Everything you need to turn study chaos into measurable momentum</p>
+        </div>
+
+        <div class="four-cards">
+          <article class="feature-card featured-cobalt reveal clip-reveal parallax-layer" data-speed="-0.025">
+            <span class="card-icon-box"><i data-lucide="calendar-days" class="feat-ico" aria-hidden="true"></i></span>
+            <h3 data-i18n="feat1Title">Goals &amp; Daily Planner</h3>
+            <p data-i18n="feat1Desc">Break yearly and monthly targets into clear weekly and daily tasks with automatic progress tracking.</p>
+            <a href="#story" class="card-link">
+              <span data-i18n="learnMore">Learn more</span>
+              <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="feature-card reveal clip-reveal" style="--d:.08s">
+            <span class="card-icon-box"><i data-lucide="code-2" class="feat-ico" aria-hidden="true"></i></span>
+            <h3 data-i18n="feat2Title">Browser Coding Space</h3>
+            <p data-i18n="feat2Desc">Practice programming and keep your assignments, notes, and project files organized in one place.</p>
+            <a href="#story" class="card-link">
+              <span data-i18n="learnMore">Learn more</span>
+              <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="feature-card reveal clip-reveal" style="--d:.16s">
+            <span class="card-icon-box"><i data-lucide="trophy" class="feat-ico" aria-hidden="true"></i></span>
+            <h3 data-i18n="feat3Title">XP, Streaks &amp; Shop</h3>
+            <p data-i18n="feat3Desc">Earn XP and coins for consistency, unlock profile badges and themes, and compare rankings with friends.</p>
+            <a href="#steps" class="card-link">
+              <span data-i18n="learnMore">Learn more</span>
+              <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="feature-card reveal clip-reveal" style="--d:.24s">
+            <span class="card-icon-box"><i data-lucide="notebook-pen" class="feat-ico" aria-hidden="true"></i></span>
+            <h3 data-i18n="trk5">Smart Notes</h3>
+            <p data-i18n="feat4Desc">Capture lecture summaries, code snippets, and revision checklists with instant search and sync.</p>
+            <a href="login.html" class="card-link">
+              <span data-i18n="learnMore">Learn more</span>
+              <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: PINNED SCROLLYTELLING 2.0 (Scroll-Scrubbed Narrative Journey) -->
+    <section class="section-block scrolly-section scrolly-scene" id="story">
+      <div class="container">
+        <div class="section-center-head reveal">
+          <span class="pill-badge" data-i18n="storyPill">Scrollytelling Journey</span>
+          <h2 class="split-words" data-i18n="storyHeading">Your Semester, Chapter by Chapter</h2>
+          <p class="section-sub line-reveal" data-i18n="storySub">Scroll to watch how KHATAT transforms daily chaos into steady mastery</p>
+        </div>
+
+        <div class="scrolly-grid" id="scrollyGrid">
+          <div class="scrolly-chapters" id="scrollyChapters">
+            <article class="story-chapter is-active reveal" data-chapter="0">
+              <span class="chapter-num num-tab">01</span>
+              <h3 data-i18n="ch1Title">Clarity Before Action</h3>
+              <p data-i18n="ch1Desc">Map out your entire semester in minutes. Break heavy exams and lab deadlines into calm, bite-sized daily blocks so you always know what comes next.</p>
+            </article>
+
+            <article class="story-chapter reveal" style="--d:.08s" data-chapter="1">
+              <span class="chapter-num num-tab">02</span>
+              <h3 data-i18n="ch2Title">Flow-State Coding &amp; Notes</h3>
+              <p data-i18n="ch2Desc">Jump straight into C++, Python, or Web practice alongside your lecture summaries—zero tab-switching, zero setup friction, everything synced.</p>
+            </article>
+
+            <article class="story-chapter reveal" style="--d:.16s" data-chapter="2">
+              <span class="chapter-num num-tab">03</span>
+              <h3 data-i18n="ch3Title">Momentum That Compounds</h3>
+              <p data-i18n="ch3Desc">Every completed task fuels your streak, unlocks XP milestones and custom themes, and keeps you climbing the leaderboard with friends.</p>
+            </article>
+          </div>
+
+          <div class="scrolly-sticky-wrap">
+            <div class="scrolly-stage" id="scrollyStage">
+              <div class="stage-top-bar">
+                <span class="stage-badge num-tab" id="stageBadge">CHAPTER 01</span>
+                <div class="stage-dots" aria-hidden="true">
+                  <span class="s-dot active" data-dot="0"></span>
+                  <span class="s-dot" data-dot="1"></span>
+                  <span class="s-dot" data-dot="2"></span>
+                </div>
+              </div>
+
+              <div class="stage-visual-box">
+                <div class="stage-icon-orb" id="stageIconOrb">
+                  <i data-lucide="compass" class="feat-ico" aria-hidden="true"></i>
+                </div>
+                <strong class="stage-metric num-tab" id="stageMetric" dir="ltr">5 Views · 100% Sync</strong>
+                <h3 class="stage-title" id="stageTitle" data-i18n="ch1Title">Clarity Before Action</h3>
+                <p class="stage-caption" id="stageCaption" data-i18n="ch1Caption">Smart Planner aligns yearly goals with today's top priorities.</p>
+              </div>
+
+              <div class="stage-progress-track">
+                <div class="stage-progress-fill" id="stageProgressFill" style="width: 33%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: BENTO VISUAL SHOWCASE -->
+    <section class="section-block scrolly-scene" id="workspace">
+      <div class="container">
+        <div class="section-center-head reveal">
+          <span class="pill-badge" data-i18n="wsPill">Workspace</span>
+          <h2 class="split-words" data-i18n="wsHeading">Inside Your Workspace</h2>
+          <p class="section-sub line-reveal" data-i18n="wsSub">Today's Snapshot</p>
+        </div>
+
+        <div class="bento-showcase">
+          <div class="bento-card clip-reveal reveal parallax-layer" data-speed="-0.02">
+            <div class="bento-copy">
+              <h3 data-i18n="orbitTitle">All Study Tools Connected</h3>
+              <p data-i18n="orbitDesc">Link your planner, code editor, notes, and XP milestones into one seamless flow.</p>
+            </div>
+            <div class="mini-cal-card">
+              <div class="cal-head"><strong id="calTitle"></strong></div>
+              <div class="cal-grid" id="calGrid" dir="ltr"></div>
+            </div>
+          </div>
+
+          <div class="bento-card clip-reveal reveal parallax-layer" style="--d:.1s" data-speed="0.02">
+            <div class="snapshot-list" id="interactiveTasks">
+              <button type="button" class="snapshot-row is-done" data-xp="120" aria-pressed="true">
+                <span class="row-ico done"><i data-lucide="check-circle-2" class="ui-ico" aria-hidden="true"></i></span>
+                <span class="row-info">
+                  <strong data-i18n="row1Title">Data Structures Lab</strong>
+                  <small data-i18n="row1Sub">CS101 - High Priority</small>
+                  <span class="bar"><i style="--w:100%"></i></span>
+                </span>
+                <span class="status-tag done" data-i18n="row1Status">Completed</span>
+              </button>
+
+              <button type="button" class="snapshot-row" data-xp="90" aria-pressed="false">
+                <span class="row-ico pending"><i data-lucide="clock" class="ui-ico" aria-hidden="true"></i></span>
+                <span class="row-info">
+                  <strong data-i18n="row2Title">Calculus Problem Set</strong>
+                  <small data-i18n="row2Sub">MATH101 - Due Soon</small>
+                  <span class="bar warm"><i style="--w:55%"></i></span>
+                </span>
+                <span class="status-tag pending" data-i18n="row2Status">In Progress</span>
+              </button>
+
+              <div class="snapshot-row static-row">
+                <span class="row-ico xp"><i data-lucide="award" class="ui-ico" aria-hidden="true"></i></span>
+                <div class="row-info">
+                  <strong data-i18n="row3Title">Weekly Consistency Streak</strong>
+                  <small data-i18n="row3Sub">12 Days Active - Level 7</small>
+                  <div class="bar"><i style="--w:80%"></i></div>
+                </div>
+                <span class="status-tag xp num-tab" id="liveXpBadge" dir="ltr">+240 XP</span>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3 data-i18n="snapTitle">Track Progress in Real Time</h3>
+              <p data-i18n="snapDesc">Click any task above to toggle completion and see your live XP update.</p>
+            </div>
+          </div>
+
+          <div class="bento-card bento-wide clip-reveal reveal">
+            <div class="bento-wide-text">
+              <h3 data-i18n="wideTitle">Built for Every Course &amp; Coding Track</h3>
+              <p data-i18n="wideDesc">Organize university lectures, lab sheets, and programming practice in one unified hub.</p>
+              <a href="login.html" class="btn-primary" data-i18n="wideCta">Open Workspace</a>
+            </div>
+            <div class="track-pills">
+              <span class="track-pill"><i data-lucide="cpu" class="ui-ico" aria-hidden="true"></i><span data-i18n="trk1">C++ &amp; Algorithms</span></span>
+              <span class="track-pill"><i data-lucide="terminal" class="ui-ico" aria-hidden="true"></i><span data-i18n="trk2">Python &amp; Data</span></span>
+              <span class="track-pill"><i data-lucide="globe" class="ui-ico" aria-hidden="true"></i><span data-i18n="trk3">Web Development</span></span>
+              <span class="track-pill"><i data-lucide="sigma" class="ui-ico" aria-hidden="true"></i><span data-i18n="trk4">Math &amp; Calculus</span></span>
+              <span class="track-pill"><i data-lucide="notebook-pen" class="ui-ico" aria-hidden="true"></i><span data-i18n="trk5">Smart Notes</span></span>
+              <span class="track-pill"><i data-lucide="users" class="ui-ico" aria-hidden="true"></i><span data-i18n="trk6">Friend Leaderboards</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: SPLIT ARCHITECTURE + STEPS -->
+    <section class="section-block scrolly-scene" id="steps">
+      <div class="container split-showcase">
+        <div class="split-left reveal">
+          <span class="pill-badge" data-i18n="stepsPill">How It Works</span>
+          <h2 class="split-words" data-i18n="stepsHeading">Get Started in 3 Steps</h2>
+          <p class="section-sub line-reveal" data-i18n="stepsSub">Simple flow from day one</p>
+
+          <ul class="check-grid">
+            <li><i data-lucide="check-circle-2" class="ui-ico" aria-hidden="true"></i><span data-i18n="sum1Title">Clean Modular Structure</span></li>
+            <li><i data-lucide="check-circle-2" class="ui-ico" aria-hidden="true"></i><span data-i18n="sum2Title">Privacy First</span></li>
+            <li><i data-lucide="check-circle-2" class="ui-ico" aria-hidden="true"></i><span data-i18n="chk3">Bilingual EN / AR Support</span></li>
+            <li><i data-lucide="check-circle-2" class="ui-ico" aria-hidden="true"></i><span data-i18n="chk4">Instant Browser Access</span></li>
+          </ul>
+
+          <div class="steps-mini-grid">
+            <div class="mini-step-box clip-reveal">
+              <strong class="num-tab">01</strong>
+              <span data-i18n="step1Title">Create Your Profile</span>
+              <small data-i18n="step1Desc">Set up your student account, pick your avatar and theme, and get your personal ID.</small>
+            </div>
+            <div class="mini-step-box clip-reveal">
+              <strong class="num-tab">02</strong>
+              <span data-i18n="step2Title">Organize Your Goals</span>
+              <small data-i18n="step2Desc">Add your courses, milestones, and daily study tasks into a clear schedule.</small>
+            </div>
+            <div class="mini-step-box clip-reveal">
+              <strong class="num-tab">03</strong>
+              <span data-i18n="step3Title">Stay Consistent</span>
+              <small data-i18n="step3Desc">Complete tasks, earn XP and coins, and track your growth week after week.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-visual reveal parallax-layer" style="--d:.12s" data-speed="-0.035">
+          <div class="cobalt-panel clip-reveal">
+            <div class="panel-float-card main-stat">
+              <span data-i18n="panelLabel">Weekly XP Earned</span>
+              <strong class="num-tab" dir="ltr">+1,480 XP</strong>
+              <small class="num-tab" data-i18n="panelSub">12-Day Streak Active</small>
+            </div>
+            <div class="panel-float-card mini-chip">
+              <span class="chip-dot"></span>
+              <div>
+                <strong data-i18n="sum1Title">Clean Modular Structure</strong>
+                <small data-i18n="sum1Desc">Each page is separated cleanly into HTML, CSS, and JavaScript so every feature stays easy to maintain.</small>
+              </div>
+            </div>
+            <div class="panel-float-card mini-chip">
+              <span class="chip-dot teal"></span>
+              <div>
+                <strong data-i18n="sum2Title">Privacy First</strong>
+                <small data-i18n="sum2Desc">Control what appears on your profile and build steady study habits at your own pace.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: TESTIMONIAL SLIDER -->
+    <section class="section-block testimonial-section scrolly-scene" id="testimonials">
+      <div class="container">
+        <div class="section-center-head reveal">
+          <span class="pill-badge" data-i18n="testiPill">Student Stories</span>
+          <h2 class="split-words" data-i18n="testiHeading">Built for Real Study Momentum</h2>
+        </div>
+
+        <div class="quote-box clip-reveal reveal parallax-layer" data-speed="-0.02">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote id="quoteText" data-i18n="q1Text">
+            Having my daily study plan, C++ lab notes, and weekly streak in one calm workspace keeps me consistent even during finals.
+          </blockquote>
+          <div class="quote-footer">
+            <div class="quote-author">
+              <span class="author-avatar" aria-hidden="true"><i data-lucide="user" class="ui-ico"></i></span>
+              <div>
+                <strong id="quoteName" data-i18n="q1Name">Youssef M.</strong>
+                <small id="quoteRole" data-i18n="q1Role">Computer Science Student</small>
+              </div>
+            </div>
+            <div class="quote-controls">
+              <button type="button" class="circle-btn" id="prevQuote" aria-label="Previous quote" data-i18n-aria="prevQuoteAria">
+                <i data-lucide="chevron-left" class="ui-ico dir-arrow" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="circle-btn" id="nextQuote" aria-label="Next quote" data-i18n-aria="nextQuoteAria">
+                <i data-lucide="chevron-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7: FAQ -->
+    <section class="section-block scrolly-scene" id="faq">
+      <div class="container">
+        <div class="section-center-head reveal">
+          <span class="pill-badge" data-i18n="faqPill">FAQ</span>
+          <h2 class="split-words" data-i18n="faqHeading">Frequently Asked Questions</h2>
+          <p class="section-sub line-reveal" data-i18n="faqSub">Quick answers</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary data-i18n="faq1Q">Is the platform free to start?</summary>
+            <p data-i18n="faq1A">Yes, you can start with the core planning and workspace features for free.</p>
+          </details>
+          <details class="faq-item reveal" style="--d:.08s">
+            <summary data-i18n="faq2Q">Who is this platform built for?</summary>
+            <p data-i18n="faq2A">It is designed for university students who want planning, coding, notes, and progress tracking in one place.</p>
+          </details>
+          <details class="faq-item reveal" style="--d:.16s">
+            <summary data-i18n="faq3Q">Do I need to install extra tools to get started?</summary>
+            <p data-i18n="faq3A">No, everything runs directly in your browser with a clean interface.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <div class="container footer-inner">
+      <span class="footer-copy" data-i18n="footerCopy"><span data-brand-name>KHATAT</span> Platform</span>
+      <nav class="footer-links" aria-label="Footer navigation" data-i18n-aria="footerNavAria">
+        <a href="login.html" data-i18n="footerDash">Login</a>
+        <a href="#features" data-i18n="footerFeat">Features</a>
+        <a href="#faq" data-i18n="footerFaq">FAQ</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html><!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060D2E">
+  <meta name="description" content="KHATAT brings study planning, notes, coding practice, and progress tracking together in one focused workspace for university students.">
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <title>{{BRAND}} | Plan, Code &amp; Level Up</title>
+  <link rel="icon" href="../assets/Logo/Wp.png" type="image/png">
+  <link rel="stylesheet" href="../css/index.css">
+  <script src="../js/prefs.js"></script>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KHATTAT">
+  <link rel="apple-touch-icon" href="../logo/apple-touch-icon.png">
+  <script src="../js/pwa.js" defer></script>
+  <script>
+    try {
+      var savedLang = localStorage.getItem("lang");
+      if (savedLang === "ar") {
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+      }
+      var savedLandingTheme = localStorage.getItem("khatat_landing_theme");
+      if (savedLandingTheme === "light" || savedLandingTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedLandingTheme);
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  </script>
+  <script src="../js/brand.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0" defer></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/three@0.158.0/build/three.min.js" defer></script>
+  <script src="../js/index.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
+
+  <!-- Full-Page Scrollytelling 2.0 Navigation Rail -->
+  <aside class="story-rail" id="storyRail" aria-label="Page story progress" data-i18n-aria="storyRailAria">
+    <div class="story-rail-track" aria-hidden="true">
+      <div class="story-rail-fill" id="storyRailFill"></div>
+    </div>
+    <a href="#top" class="rail-dot active" data-rail-target="#top" data-i18n-title="railTop" aria-label="Overview" data-i18n-aria="railTop">
+      <span class="rail-tip" data-i18n="railTop">Overview</span>
+    </a>
+    <a href="#features" class="rail-dot" data-rail-target="#features" data-i18n-title="railFeatures" aria-label="Features" data-i18n-aria="railFeatures">
+      <span class="rail-tip" data-i18n="railFeatures">Features</span>
+    </a>
+    <a href="#story" class="rail-dot" data-rail-target="#story" data-i18n-title="railStory" aria-label="Journey" data-i18n-aria="railStory">
+      <span class="rail-tip" data-i18n="railStory">Journey</span>
+    </a>
+    <a href="#workspace" class="rail-dot" data-rail-target="#workspace" data-i18n-title="railWorkspace" aria-label="Workspace" data-i18n-aria="railWorkspace">
+      <span class="rail-tip" data-i18n="railWorkspace">Workspace</span>
+    </a>
+    <a href="#steps" class="rail-dot" data-rail-target="#steps" data-i18n-title="railSteps" aria-label="How It Works" data-i18n-aria="railSteps">
+      <span class="rail-tip" data-i18n="railSteps">Steps</span>
+    </a>
+    <a href="#testimonials" class="rail-dot" data-rail-target="#testimonials" data-i18n-title="railStories" aria-label="Stories" data-i18n-aria="railStories">
+      <span class="rail-tip" data-i18n="railStories">Stories</span>
+    </a>
+    <a href="#faq" class="rail-dot" data-rail-target="#faq" data-i18n-title="railFaq" aria-label="FAQ" data-i18n-aria="railFaq">
+      <span class="rail-tip" data-i18n="railFaq">FAQ</span>
+    </a>
+  </aside>
+
+  <!-- Top Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <img src="../assets/Logo/Wp.png" alt="KHATAT" class="brand-img" decoding="async" fetchpriority="high">
+      </a>
+
+      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation" data-i18n-aria="navAria">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#story" data-i18n="navStory">Journey</a>
+        <a href="#workspace" data-i18n="navWorkspace">Workspace</a>
+        <a href="#steps" data-i18n="navSteps">How It Works</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="btn-ghost icon-only-sm" id="themeToggle" aria-pressed="false" aria-label="Toggle theme" data-i18n-aria="themeToggleAria">
+          <i data-lucide="sun" class="ui-ico theme-sun-ico" aria-hidden="true"></i>
+          <i data-lucide="moon" class="ui-ico theme-moon-ico" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn-ghost" id="motionToggle" data-motion-toggle aria-pressed="false" aria-label="Toggle animations" data-i18n-aria="motionToggleAria">
+          <i data-lucide="zap" class="ui-ico" aria-hidden="true"></i>
+          <span class="motion-lbl" data-i18n="fastMode">Fast Mode</span>
+        </button>
+        <button type="button" class="btn-ghost" id="langToggle" aria-label="Switch language" data-i18n-aria="langToggleAria">
+          <i data-lucide="globe" class="ui-ico" aria-hidden="true"></i>
+          <span id="langLabel">العربية</span>
+        </button>
+        <a href="login.html" class="btn-primary" data-i18n="login">Login</a>
+        <button
+          type="button"
+          class="btn-menu"
+          id="mobileMenuBtn"
+          aria-label="Toggle navigation menu"
+          data-i18n-aria="menuToggleAria"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+        >
+          <i data-lucide="menu" class="ui-ico menu-open-ico" aria-hidden="true"></i>
+          <i data-lucide="x" class="ui-ico menu-close-ico" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- CHAPTER 1: HERO (Deep Cobalt Fluted Glass + Scrubbed Depth Parallax & SVGator Motion) -->
+    <section class="hero-section scrolly-scene in" id="top">
+      <div class="hero-flutes" aria-hidden="true"></div>
+      <div class="hero-radial parallax-layer" data-speed="-0.14" aria-hidden="true"></div>
+      <div class="morph-halo parallax-layer" data-speed="0.09" aria-hidden="true"></div>
+
+      <canvas id="scene3d" class="scene3d" aria-hidden="true"></canvas>
 
       <div class="hero-particles parallax-layer" data-speed="-0.08" aria-hidden="true">
         <span class="pt p1"></span>
