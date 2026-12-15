@@ -498,6 +498,7 @@
   const stageTitle = document.getElementById("stageTitle");
   const stageCaption = document.getElementById("stageCaption");
   const stageProgressFill = document.getElementById("stageProgressFill");
+  const stageVisualBoxEl = document.querySelector(".stage-visual-box");
 
   function setStoryChapter(idx, updateBarWidth) {
     const safeIdx = Math.max(0, Math.min(STORY_CHAPTERS.length - 1, Number(idx) || 0));
@@ -1084,6 +1085,11 @@
               if (stageProgressFill) {
                 stageProgressFill.style.width = `${Math.max(12, Math.round(p * 100))}%`;
               }
+              if (stageVisualBoxEl) {
+                const ry = ((p - 0.5) * 16).toFixed(2);
+                const rx = (Math.sin(p * Math.PI) * -5).toFixed(2);
+                stageVisualBoxEl.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+              }
               if (stageIconOrb) {
                 const rot = Math.round((p - 0.5) * 14);
                 const scl = 1 + Math.sin(p * Math.PI) * 0.08;
@@ -1092,6 +1098,38 @@
             }
           });
         }
+
+        // 3D depth: hero triptych tilts back in space as you leave the hero.
+        const heroTriptych = document.getElementById("heroStage");
+        if (heroTriptych) {
+          gsap.fromTo(
+            heroTriptych,
+            { rotateX: 0, rotateY: 0, z: 0 },
+            {
+              rotateX: 12,
+              rotateY: -6,
+              z: -120,
+              ease: "none",
+              scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: 0.8 }
+            }
+          );
+        }
+
+        // 3D page fold: each section container rolls in from slightly below and
+        // tilted, so sections feel like layers stacked in depth. The pinned story
+        // section is excluded because transforms on its ancestors break position: fixed.
+        gsap.utils.toArray(".section-block:not(.scrolly-section) > .container").forEach((box) => {
+          gsap.fromTo(
+            box,
+            { rotateX: 8, y: 70, transformOrigin: "50% 0%" },
+            {
+              rotateX: 0,
+              y: 0,
+              ease: "none",
+              scrollTrigger: { trigger: box, start: "top 100%", end: "top 40%", scrub: 0.8 }
+            }
+          );
+        });
 
         // Quote Box cinematic focus
         const quoteBox = document.querySelector(".quote-box");
@@ -1164,6 +1202,12 @@
     })
     .filter(Boolean);
 
+  const ambient = document.createElement("div");
+  ambient.className = "ambient-depth";
+  ambient.setAttribute("aria-hidden", "true");
+  ambient.innerHTML = '<span class="amb-orb amb-a"></span><span class="amb-orb amb-b"></span>';
+  document.body.prepend(ambient);
+
   let scrollRaf = 0;
   function updateScroll() {
     scrollRaf = 0;
@@ -1181,6 +1225,9 @@
     }
 
     const noMotion = isReduced() || window.innerWidth < 768;
+    if (ambient) {
+      ambient.style.setProperty("--amb-ratio", noMotion ? "0" : ratio.toFixed(4));
+    }
     parallaxEls.forEach((el) => {
       if (noMotion) {
         el.style.setProperty("--py", "0px");
