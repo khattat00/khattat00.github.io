@@ -892,70 +892,10 @@
   }
 
 
-  /* ===================== FLOATING SUPPORT BUTTON ===================== */
+  /* ===================== FLOATING SUPPORT BUTTON (REMOVED) ===================== */
   function initFloatingSupportButton() {
-    var path = (window.location.pathname || "").toLowerCase();
-    var page = path.split("/").pop() || "";
-    if (page === "contact.html" || page === "login.html" || page === "index.html" || !page) return;
-
-    function mountFab() {
-      if (document.getElementById("khatatSupportFab") || !document.body) return;
-
-      if (!document.getElementById("khatat-support-fab-style")) {
-        var st = document.createElement("style");
-        st.id = "khatat-support-fab-style";
-        st.textContent =
-          "#khatatSupportFab{position:fixed;bottom:24px;inset-inline-end:24px;z-index:9500;display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;background:var(--pr,#5B5FEF);color:var(--on-pr,#fff);text-decoration:none;font-family:var(--font-ui,'Segoe UI',sans-serif);font-size:13px;font-weight:700;box-shadow:0 12px 30px rgba(15,17,26,.28),0 0 0 1px rgba(255,255,255,.16) inset;opacity:0;transform:translate3d(0,16px,0) scale(.92);pointer-events:none;transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1),filter .18s;}" +
-          "#khatatSupportFab.visible{opacity:1;transform:translate3d(0,0,0) scale(1);pointer-events:auto;}" +
-          "#khatatSupportFab:hover{filter:brightness(1.08);transform:translate3d(0,-2px,0) scale(1.02);}" +
-          "#khatatSupportFab svg{width:18px;height:18px;flex-shrink:0;display:block;}" +
-          "@media (max-width:600px){#khatatSupportFab{bottom:18px;inset-inline-end:16px;padding:12px;border-radius:50%;}#khatatSupportFab .ksf-lbl{display:none;}}";
-        document.head.appendChild(st);
-      }
-
-      var isAr = (document.documentElement.lang || localStorage.getItem("lang") || "").toLowerCase().indexOf("ar") === 0;
-      var label = isAr ? "تواصل معنا" : "Support";
-
-      var fab = document.createElement("a");
-      fab.id = "khatatSupportFab";
-      fab.href = "contact.html";
-      fab.setAttribute("aria-label", label);
-      fab.setAttribute("title", label);
-      fab.innerHTML =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-          '<path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>' +
-          '<path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>' +
-        '</svg>' +
-        '<span class="ksf-lbl">' + label + '</span>';
-
-      document.body.appendChild(fab);
-
-      function checkBottom() {
-        var mainEl = document.querySelector(".db-main");
-        var winSh = document.documentElement.scrollHeight;
-        var winIh = window.innerHeight;
-        var winAtBottom = winSh <= winIh + 40 || (window.scrollY + winIh >= winSh - 220);
-
-        var mainAtBottom = false;
-        if (mainEl && mainEl.scrollHeight > mainEl.clientHeight + 40) {
-          mainAtBottom = mainEl.scrollTop + mainEl.clientHeight >= mainEl.scrollHeight - 220;
-        }
-
-        fab.classList.toggle("visible", winAtBottom || mainAtBottom);
-      }
-
-      window.addEventListener("scroll", checkBottom, { passive: true });
-      window.addEventListener("resize", checkBottom, { passive: true });
-      var mainEl = document.querySelector(".db-main");
-      if (mainEl) mainEl.addEventListener("scroll", checkBottom, { passive: true });
-      setTimeout(checkBottom, 250);
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", mountFab);
-    } else {
-      mountFab();
-    }
+    var old = document.getElementById('khatatSupportFab');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
   }
 
 
@@ -1558,7 +1498,6 @@
           revealPage();
           startGlobalMessageNotifier(sb, user);
           showFirstTimeWelcomeModal(sb, user);
-          initFloatingSupportButton();
           ensureContactNavLink();
           showPageGuideModal(user);
           sb.auth.onAuthStateChange(function (event) {
