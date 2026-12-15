@@ -103,12 +103,12 @@
       login: "Login",
       learnMore: "Learn more",
 
-      heroBadge: "Built for University Students",
-      heroTitle: "Plan your goals, write code, and grow every day.",
+      heroBadge: "Your All-In-One University Command Center",
+      heroTitle: "Master Your Semester. Plan, Code & Level Up.",
       heroDesc:
-        "One calm workspace that brings together daily and long-term planning, coding practice, notes, XP milestones, and friend leaderboards.",
+        "Turn scattered lecture notes, coding labs, and deadlines into a calm daily rhythm—powered by smart planning, live progress streaks, and friendly competition.",
       heroCtaPrimary: "Start For Free",
-      heroCtaSecondary: "Explore Features",
+      heroCtaSecondary: "Explore Workspace",
       trustFree: "Free to start",
       trustSync: "Real-time sync",
       trustBilingual: "EN / AR",
@@ -131,7 +131,7 @@
 
       featPill: "Why Choose KHATAT",
       featHeading: "Core Platform Features",
-      featSub: "Everything structured in one clean place",
+      featSub: "Everything you need to turn study chaos into measurable momentum",
       feat1Title: "Goals & Daily Planner",
       feat1Desc:
         "Break yearly and monthly targets into clear weekly and daily tasks with automatic progress tracking.",
@@ -141,6 +141,8 @@
       feat3Title: "XP, Streaks & Shop",
       feat3Desc:
         "Earn XP and coins for consistency, unlock profile badges and themes, and compare rankings with friends.",
+      feat4Desc:
+        "Capture lecture summaries, code snippets, and revision checklists with instant search and sync.",
 
       wsPill: "Workspace",
       wsHeading: "Inside Your Workspace",
@@ -240,12 +242,12 @@
       login: "تسجيل الدخول",
       learnMore: "اعرف المزيد",
 
-      heroBadge: "مساحتك لتنظيم الحياة الجامعية",
-      heroTitle: "لمّ دراستك في مكان واحد… وخلي كل يوم يقرّبك من هدفك.",
+      heroBadge: "مركز قيادة حياتك الجامعية في مكان واحد",
+      heroTitle: "نظّم ترمك بذكاء… خطّط، برمج، وتقدّم كل يوم.",
       heroDesc:
-        "مساحة واحدة تساعدك ترتّب يومك، وتخطّط لأهدافك، وتتمرّن على البرمجة، وتحفظ ملاحظاتك، وتتابع تقدّمك مع أصحابك. بدل ما تتوزّع بين أدوات كتير، كل اللي تحتاجه لدراستك هتلاقيه هنا.",
+        "حوّل المحاضرات المتفرقة ومعامل البرمجة ومواعيد التسليم إلى روتين يومي هادئ وواضح—مع تخطيط ذكي، وسلاسل التزام حية، ومنافسة تحفّزك مع أصحابك.",
       heroCtaPrimary: "ابدأ مجانًا",
-      heroCtaSecondary: "اكتشف اللي تقدر تعمله",
+      heroCtaSecondary: "اكتشف مساحة العمل",
       trustFree: "مجاني للبداية",
       trustSync: "مزامنة فورية",
       trustBilingual: "عربي / إنجليزي",
@@ -268,7 +270,7 @@
 
       featPill: "ليه خطّاط؟",
       featHeading: "كل اللي تحتاجه علشان تذاكر بنظام",
-      featSub: "بدل التشتت بين كذا تطبيق، اجمع أدواتك في مساحة واحدة",
+      featSub: "كل أدواتك في مساحة واحدة تحوّل التشتت إلى إنجاز ملموس",
       feat1Title: "خطط واضحة من الكبير للصغير",
       feat1Desc:
         "حوّل أهدافك الكبيرة لمهام أسبوعية ويومية واضحة، وتابع اللي أنجزته خطوة بخطوة.",
@@ -278,6 +280,8 @@
       feat3Title: "إنجازك ليه قيمة",
       feat3Desc:
         "كل مهمة تكمّلها وكل جلسة تركيز تنجزها بتقرّبك من هدفك. اجمع نقاط الخبرة والعملات، وافتح مكافآت جديدة، وشارك تقدّمك مع أصحابك.",
+      feat4Desc:
+        "احفظ ملخصات المحاضرات، وأهم الأكواد، وقوائم المراجعة مع بحث فوري ومزامنة مستمرة.",
 
       wsPill: "مساحة العمل",
       wsHeading: "كل تفاصيل يومك قدامك",
