@@ -7,7 +7,7 @@
   <meta name="description" content="KHATAT brings study planning, notes, coding practice, and progress tracking together in one focused workspace for university students.">
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <title>{{BRAND}} | Plan, Code &amp; Level Up</title>
-  <link rel="icon" href="../logo/logo.png" type="image/jpeg">
+  <link rel="icon" href="../assets/Logo/Wp.png" type="image/png">
   <link rel="stylesheet" href="../css/index.css">
   <script src="../js/prefs.js"></script>
   <link rel="manifest" href="../manifest.webmanifest">
@@ -43,8 +43,7 @@
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <a href="#top" class="brand">
-        <img data-brand-logo="icon" src="../logo/logo2.png" alt="KHATAT" class="brand-img" decoding="async" fetchpriority="high">
-        <img data-brand-logo="text" src="../logo/text.png" alt="KHATAT" class="brand-wordmark" decoding="async" fetchpriority="high">
+        <img src="../assets/Logo/Wp.png" alt="KHATAT" class="brand-img" decoding="async" fetchpriority="high">
       </a>
 
       <nav class="nav-links" id="primaryNav" aria-label="Primary navigation" data-i18n-aria="navAria">
@@ -85,53 +84,76 @@
   </header>
 
   <main id="main-content">
-    <!-- HERO: Deep Cobalt Fluted Glass Stage -->
+    <!-- HERO: Deep Cobalt Fluted Glass + SVGator-Inspired Motion -->
     <section class="hero-section" id="top">
       <div class="hero-flutes" aria-hidden="true"></div>
       <div class="hero-radial" aria-hidden="true"></div>
+      <div class="morph-halo" aria-hidden="true"></div>
+
+      <!-- Ambient Floating Particles -->
+      <div class="hero-particles" aria-hidden="true">
+        <span class="pt p1"></span>
+        <span class="pt p2"></span>
+        <span class="pt p3"></span>
+        <span class="pt p4"></span>
+        <span class="pt p5"></span>
+      </div>
 
       <div class="container hero-centered">
         <div class="hero-copy">
-          <span class="pill-badge hero-pill">
+          <!-- Self-Drawing SVG Orbital Arc behind Headline -->
+          <svg class="hero-arc-svg" viewBox="0 0 520 150" fill="none" aria-hidden="true">
+            <path class="svg-draw-path" d="M24 126 C 120 12, 400 12, 496 116" stroke="url(#arcGrad)" stroke-width="1.6" stroke-dasharray="6 6" />
+            <circle class="arc-node" cx="496" cy="116" r="4" fill="#60A5FA" />
+            <defs>
+              <linearGradient id="arcGrad" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.1"/>
+                <stop offset="50%" stop-color="#93C5FD" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.9"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <span class="pill-badge hero-pill anim-rise" style="--stagger:0s">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span data-i18n="heroBadge">Built for University Students</span>
+            <span data-i18n="heroBadge">Your All-In-One University Command Center</span>
           </span>
 
-          <h1 data-i18n="heroTitle">Plan your goals, write code, and grow every day.</h1>
+          <h1 class="anim-rise" style="--stagger:.08s" data-i18n="heroTitle">Master Your Semester. Plan, Code &amp; Level Up.</h1>
 
-          <p class="hero-lead" data-i18n="heroDesc">
-            One calm workspace that brings together daily and long-term planning, coding practice, notes, XP milestones, and friend leaderboards.
+          <p class="hero-lead anim-rise" style="--stagger:.16s" data-i18n="heroDesc">
+            Turn scattered lecture notes, coding labs, and deadlines into a calm daily rhythm—powered by smart planning, live progress streaks, and friendly competition.
           </p>
 
-          <div class="hero-cta">
+          <div class="hero-cta anim-rise" style="--stagger:.24s">
             <a href="login.html" class="btn-cta-pill">
               <span data-i18n="heroCtaPrimary">Start For Free</span>
               <span class="cta-arrow-circle" aria-hidden="true">
                 <i data-lucide="arrow-right" class="inline-ico dir-arrow"></i>
               </span>
             </a>
-            <a href="#workspace" class="btn-hero-ghost" data-i18n="heroCtaSecondary">Explore Features</a>
+            <a href="#workspace" class="btn-hero-ghost" data-i18n="heroCtaSecondary">Explore Workspace</a>
           </div>
 
-          <div class="hero-trust">
+          <div class="hero-trust anim-rise" style="--stagger:.32s">
             <span><i data-lucide="check" class="ui-ico" aria-hidden="true"></i> <span data-i18n="trustFree">Free to start</span></span>
             <span><i data-lucide="check" class="ui-ico" aria-hidden="true"></i> <span data-i18n="trustSync">Real-time sync</span></span>
             <span><i data-lucide="check" class="ui-ico" aria-hidden="true"></i> <span data-i18n="trustBilingual">EN / AR</span></span>
           </div>
         </div>
 
-        <!-- 3-Card Floating Showcase Stage -->
+        <!-- 3-Card Floating Triptych Stage -->
         <div class="hero-triptych" id="heroStage">
-          <!-- Left Frosted White Card: XP & Streak Summary -->
+          <!-- Left Frosted White Card -->
           <div class="stage-side stage-left reveal in">
-            <div class="side-card-white">
+            <div class="side-card-white float-levitate">
               <div class="side-card-head">
                 <div>
                   <small data-i18n="panelLabel">Weekly XP Earned</small>
                   <strong class="side-xp-val num-tab" id="heroSideXp" dir="ltr">1,480</strong>
                   <span class="side-xp-sub" data-i18n="panelSub">12-Day Streak Active</span>
                 </div>
-                <span class="side-spark-badge" aria-hidden="true">
+                <span class="side-spark-badge anim-pulse-soft" aria-hidden="true">
                   <i data-lucide="sparkles" class="ui-ico"></i>
                 </span>
               </div>
@@ -155,7 +177,7 @@
             </div>
           </div>
 
-          <!-- Center Tall Crisp White App Card -->
+          <!-- Center Tall Crisp White App Card + Professional Vector Scene -->
           <div class="hero-app-frame reveal in">
             <div class="app-chrome">
               <div class="app-tabs" role="tablist" aria-label="Workspace preview" data-i18n-aria="previewTabsAria">
@@ -208,6 +230,40 @@
                     </div>
                     <span class="sch-tag xp num-tab" data-i18n="row3Status">+240 XP</span>
                   </button>
+                </div>
+
+                <!-- Bespoke Isometric Study & Code Visual Banner -->
+                <div class="hero-visual-banner" aria-hidden="true">
+                  <svg viewBox="0 0 420 110" fill="none" class="banner-svg">
+                    <rect width="420" height="110" rx="14" fill="url(#bannerBg)"/>
+                    <path class="svg-draw-slow" d="M0 84 Q 90 54 180 74 T 360 44 T 420 56" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" fill="none"/>
+                    <path class="svg-draw-slow" d="M0 96 Q 110 68 220 82 T 420 62" stroke="rgba(94,234,212,0.38)" stroke-width="1.5" fill="none"/>
+                    <!-- Isometric floating UI cards inside artwork -->
+                    <g class="iso-float">
+                      <rect x="24" y="20" width="128" height="68" rx="10" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
+                      <rect x="36" y="32" width="54" height="7" rx="3.5" fill="#93C5FD"/>
+                      <rect x="36" y="46" width="96" height="5" rx="2.5" fill="rgba(255,255,255,0.45)"/>
+                      <rect x="36" y="58" width="76" height="5" rx="2.5" fill="rgba(255,255,255,0.3)"/>
+                      <circle cx="132" cy="36" r="6" fill="#5EEAD4"/>
+                    </g>
+                    <g class="iso-float-delay">
+                      <rect x="172" y="16" width="222" height="76" rx="12" fill="rgba(10,18,56,0.55)" stroke="rgba(147,197,253,0.35)"/>
+                      <circle cx="192" cy="34" r="4" fill="#60A5FA"/>
+                      <circle cx="204" cy="34" r="4" fill="#5EEAD4"/>
+                      <circle cx="216" cy="34" r="4" fill="#FBBF24"/>
+                      <rect x="188" y="48" width="110" height="6" rx="3" fill="#E2E8F0" opacity="0.85"/>
+                      <rect x="188" y="61" width="165" height="5" rx="2.5" fill="#93C5FD" opacity="0.5"/>
+                      <rect x="188" y="73" width="84" height="5" rx="2.5" fill="#5EEAD4" opacity="0.7"/>
+                      <rect x="328" y="28" width="52" height="22" rx="11" fill="#2D4BFF"/>
+                    </g>
+                    <defs>
+                      <linearGradient id="bannerBg" x1="0" y1="0" x2="420" y2="110" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#0A196E"/>
+                        <stop offset="55%" stop-color="#1D40D8"/>
+                        <stop offset="100%" stop-color="#3B5BFF"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
                 </div>
               </div>
 
@@ -269,7 +325,7 @@
 
           <!-- Right Frosted Cobalt Glass Card -->
           <div class="stage-side stage-right reveal in">
-            <div class="side-card-glass">
+            <div class="side-card-glass float-levitate-alt">
               <span class="glass-badge">
                 <i data-lucide="code-2" class="ui-ico" aria-hidden="true"></i>
                 <span data-i18n="tabCode">Code Hub</span>
@@ -289,7 +345,6 @@
         </div>
       </div>
 
-      <!-- Bottom Angled Peak Transition -->
       <div class="hero-wave-cut" aria-hidden="true"></div>
     </section>
 
@@ -325,13 +380,13 @@
       </div>
     </section>
 
-    <!-- CORE FEATURES: 4-Column AirLume-style Grid (1st Card Cobalt Active) -->
+    <!-- CORE FEATURES: 4-Column Grid -->
     <section class="section-block" id="features">
       <div class="container">
         <div class="section-center-head reveal">
           <span class="pill-badge" data-i18n="featPill">Why Choose KHATAT</span>
           <h2 data-i18n="featHeading">Core Platform Features</h2>
-          <p class="section-sub" data-i18n="featSub">Everything structured in one clean place</p>
+          <p class="section-sub" data-i18n="featSub">Everything you need to turn study chaos into measurable momentum</p>
         </div>
 
         <div class="four-cards">
@@ -368,7 +423,7 @@
           <article class="feature-card reveal" style="--d:.18s">
             <span class="card-icon-box"><i data-lucide="notebook-pen" class="feat-ico" aria-hidden="true"></i></span>
             <h3 data-i18n="trk5">Smart Notes</h3>
-            <p data-i18n="orbitDesc">Link your planner, code editor, notes, and XP milestones into one seamless flow.</p>
+            <p data-i18n="feat4Desc">Capture lecture summaries, code snippets, and revision checklists with instant search and sync.</p>
             <a href="login.html" class="card-link">
               <span data-i18n="learnMore">Learn more</span>
               <i data-lucide="arrow-right" class="ui-ico dir-arrow" aria-hidden="true"></i>
@@ -388,7 +443,7 @@
         </div>
 
         <div class="bento-showcase">
-          <!-- Bento Left: Live Calendar -->
+          <!-- Bento Left: Live Calendar + Self-Drawing Orbit -->
           <div class="bento-card reveal">
             <div class="bento-copy">
               <h3 data-i18n="orbitTitle">All Study Tools Connected</h3>
@@ -435,7 +490,7 @@
             </div>
             <div class="bento-copy">
               <h3 data-i18n="snapTitle">Track Progress in Real Time</h3>
-              <p data-i18n="snapDesc">Every finished task updates your course progress, streak counter, and XP balance instantly.</p>
+              <p data-i18n="snapDesc">Click any task above to toggle completion and see your live XP update.</p>
             </div>
           </div>
 
