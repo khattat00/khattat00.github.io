@@ -139,6 +139,7 @@
       themeToggleAria: "Toggle theme",
       motionToggleAria: "Toggle animations",
       menuToggleAria: "Toggle navigation menu",
+      storyRailAria: "Page story progress",
       skipToContent: "Skip to main content",
       navAria: "Primary navigation",
       footerNavAria: "Footer navigation",
@@ -151,6 +152,13 @@
       navWorkspace: "Workspace",
       navSteps: "How It Works",
       navFaq: "FAQ",
+      railTop: "Overview",
+      railFeatures: "Features",
+      railStory: "Journey",
+      railWorkspace: "Workspace",
+      railSteps: "Steps",
+      railStories: "Stories",
+      railFaq: "FAQ",
       fastMode: "Fast Mode",
       login: "Login",
       learnMore: "Learn more",
@@ -295,6 +303,7 @@
       themeToggleAria: "تغيير المظهر",
       motionToggleAria: "تبديل وضع الحركة السريع",
       menuToggleAria: "فتح أو إغلاق قائمة التنقل",
+      storyRailAria: "تقدّم قصة الصفحة",
       skipToContent: "انتقل إلى المحتوى الرئيسي",
       navAria: "القائمة",
       footerNavAria: "روابط التذييل",
@@ -307,6 +316,13 @@
       navWorkspace: "مساحة العمل",
       navSteps: "كيف تبدأ",
       navFaq: "الأسئلة الشائعة",
+      railTop: "البداية",
+      railFeatures: "المميزات",
+      railStory: "الرحلة",
+      railWorkspace: "مساحة العمل",
+      railSteps: "الخطوات",
+      railStories: "التجارب",
+      railFaq: "الأسئلة",
       fastMode: "الوضع السريع",
       login: "تسجيل الدخول",
       learnMore: "اعرف المزيد",
@@ -851,7 +867,7 @@
           io.unobserve(en.target);
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -5% 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -4% 0px" }
     );
     revealEls.forEach((el) => io.observe(el));
   } else {
@@ -881,12 +897,22 @@
     }
   }
 
-  /* ===================== SCROLL PROGRESS, PARALLAX, TOPBAR & NAV ===================== */
+  /* ===================== FULL-PAGE VIEWPORT PARALLAX, STORY RAIL & NAV ===================== */
   const topbar = document.getElementById("topbar");
   const scrollProgress = document.getElementById("scrollProgress");
+  const storyRailFill = document.getElementById("storyRailFill");
+  const railDots = [...document.querySelectorAll(".rail-dot")];
   const parallaxEls = [...document.querySelectorAll(".parallax-layer[data-speed]")];
   const links = [...document.querySelectorAll(".nav-links a")];
-  const sections = links
+
+  const railSections = railDots
+    .map((dot) => {
+      const target = dot.getAttribute("data-rail-target") || "";
+      return target.startsWith("#") ? document.querySelector(target) : null;
+    })
+    .filter(Boolean);
+
+  const navSections = links
     .map((a) => {
       const href = a.getAttribute("href") || "";
       return href.startsWith("#") && href.length > 1 ? document.querySelector(href) : null;
@@ -897,30 +923,41 @@
   function updateScroll() {
     scrollRaf = 0;
     const y = window.scrollY;
+    const vh = window.innerHeight || 800;
     if (topbar) topbar.classList.toggle("scrolled", y > 16);
+
+    const max = Math.max(1, document.documentElement.scrollHeight - vh);
+    const ratio = Math.min(1, Math.max(0, y / max));
     if (scrollProgress) {
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      scrollProgress.style.transform = `scaleX(${Math.min(1, y / max)})`;
+      scrollProgress.style.transform = `scaleX(${ratio})`;
+    }
+    if (storyRailFill) {
+      storyRailFill.style.height = `${Math.max(12, Math.round(ratio * 100))}%`;
     }
 
     const noMotion = isReduced();
-    const clampedY = Math.min(y, 900);
     parallaxEls.forEach((el) => {
       if (noMotion) {
         el.style.setProperty("--py", "0px");
-      } else {
-        const speed = Number(el.getAttribute("data-speed") || 0);
-        const offset = Math.max(-56, Math.min(56, clampedY * speed));
-        el.style.setProperty("--py", offset.toFixed(1) + "px");
+        return;
       }
+      const speed = Number(el.getAttribute("data-speed") || 0);
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < -180 || rect.top > vh + 180) return;
+      const centerDelta = rect.top + rect.height / 2 - vh / 2;
+      const offset = Math.max(-48, Math.min(48, centerDelta * speed));
+      el.style.setProperty("--py", offset.toFixed(1) + "px");
     });
   }
 
   window.addEventListener("scroll", () => {
     if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScroll);
   }, { passive: true });
+  window.addEventListener("resize", () => {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScroll);
+  }, { passive: true });
 
-  if ("IntersectionObserver" in window && sections.length) {
+  if ("IntersectionObserver" in window && navSections.length) {
     const navIo = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -937,7 +974,24 @@
       },
       { rootMargin: "-22% 0px -58% 0px", threshold: [0, 0.2, 0.5] }
     );
-    sections.forEach((s) => navIo.observe(s));
+    navSections.forEach((s) => navIo.observe(s));
+  }
+
+  if ("IntersectionObserver" in window && railSections.length) {
+    const railIo = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const activeId = "#" + visible.target.id;
+        railDots.forEach((dot) => {
+          dot.classList.toggle("active", dot.getAttribute("data-rail-target") === activeId);
+        });
+      },
+      { rootMargin: "-25% 0px -45% 0px", threshold: [0.1, 0.35, 0.65] }
+    );
+    railSections.forEach((s) => railIo.observe(s));
   }
 
   updateScroll();
