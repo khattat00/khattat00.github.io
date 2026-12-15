@@ -80,6 +80,57 @@
     }
   };
 
+  const STORY_CHAPTERS = [
+    {
+      icon: "compass",
+      progress: "33%",
+      en: {
+        badge: "CHAPTER 01",
+        metric: "5 Views · 100% Sync",
+        title: "Clarity Before Action",
+        caption: "Smart Planner aligns yearly goals with today's top priorities."
+      },
+      ar: {
+        badge: "الفصل 01",
+        metric: "\u20665\u2069 طرق عرض · مزامنة \u2066100%\u2069",
+        title: "وضوح قبل ما تبدأ",
+        caption: "المخطط الذكي يربط أهداف السنة بأهم أولويات يومك."
+      }
+    },
+    {
+      icon: "code-2",
+      progress: "66%",
+      en: {
+        badge: "CHAPTER 02",
+        metric: "144+ Labs · Zero Setup",
+        title: "Flow-State Coding & Notes",
+        caption: "Run C++, Python, and Web practice right beside your lecture notes."
+      },
+      ar: {
+        badge: "الفصل 02",
+        metric: "\u2066144+\u2069 معمل · بدون تثبيت",
+        title: "برمجة وملاحظات بتركيز كامل",
+        caption: "تدرّب على C++ وPython وتطوير الويب جنب ملخصات محاضراتك مباشرة."
+      }
+    },
+    {
+      icon: "trending-up",
+      progress: "100%",
+      en: {
+        badge: "CHAPTER 03",
+        metric: "XP · Streaks · Ranks",
+        title: "Momentum That Compounds",
+        caption: "Turn daily consistency into streaks, levels, and friendly competition."
+      },
+      ar: {
+        badge: "الفصل 03",
+        metric: "نقاط خبرة · سلاسل التزام · ترتيب",
+        title: "استمرارية تتضاعف كل يوم",
+        caption: "حوّل التزامك اليومي إلى سلاسل إنجاز ومستويات ومنافسة مع أصحابك."
+      }
+    }
+  ];
+
   const I18N = {
     en: {
       pageTitle: "KHATAT | Plan, Code & Level Up",
@@ -96,6 +147,7 @@
       nextQuoteAria: "Next quote",
       brandName: "KHATAT",
       navFeatures: "Features",
+      navStory: "Journey",
       navWorkspace: "Workspace",
       navSteps: "How It Works",
       navFaq: "FAQ",
@@ -108,7 +160,7 @@
       heroDesc:
         "Turn scattered lecture notes, coding labs, and deadlines into a calm daily rhythm—powered by smart planning, live progress streaks, and friendly competition.",
       heroCtaPrimary: "Start For Free",
-      heroCtaSecondary: "Explore Workspace",
+      heroCtaSecondary: "Explore Journey",
       trustFree: "Free to start",
       trustSync: "Real-time sync",
       trustBilingual: "EN / AR",
@@ -143,6 +195,22 @@
         "Earn XP and coins for consistency, unlock profile badges and themes, and compare rankings with friends.",
       feat4Desc:
         "Capture lecture summaries, code snippets, and revision checklists with instant search and sync.",
+
+      storyPill: "Scrollytelling Journey",
+      storyHeading: "Your Semester, Chapter by Chapter",
+      storySub: "Scroll to watch how KHATAT transforms daily chaos into steady mastery",
+      ch1Title: STORY_CHAPTERS[0].en.title,
+      ch1Desc:
+        "Map out your entire semester in minutes. Break heavy exams and lab deadlines into calm, bite-sized daily blocks so you always know what comes next.",
+      ch1Caption: STORY_CHAPTERS[0].en.caption,
+      ch2Title: STORY_CHAPTERS[1].en.title,
+      ch2Desc:
+        "Jump straight into C++, Python, or Web practice alongside your lecture summaries—zero tab-switching, zero setup friction, everything synced.",
+      ch2Caption: STORY_CHAPTERS[1].en.caption,
+      ch3Title: STORY_CHAPTERS[2].en.title,
+      ch3Desc:
+        "Every completed task fuels your streak, unlocks XP milestones and custom themes, and keeps you climbing the leaderboard with friends.",
+      ch3Caption: STORY_CHAPTERS[2].en.caption,
 
       wsPill: "Workspace",
       wsHeading: "Inside Your Workspace",
@@ -235,6 +303,7 @@
       nextQuoteAria: "الاقتباس التالي",
       brandName: "KHATAT",
       navFeatures: "المميزات",
+      navStory: "الرحلة",
       navWorkspace: "مساحة العمل",
       navSteps: "كيف تبدأ",
       navFaq: "الأسئلة الشائعة",
@@ -247,7 +316,7 @@
       heroDesc:
         "حوّل المحاضرات المتفرقة ومعامل البرمجة ومواعيد التسليم إلى روتين يومي هادئ وواضح—مع تخطيط ذكي، وسلاسل التزام حية، ومنافسة تحفّزك مع أصحابك.",
       heroCtaPrimary: "ابدأ مجانًا",
-      heroCtaSecondary: "اكتشف مساحة العمل",
+      heroCtaSecondary: "اكتشف الرحلة",
       trustFree: "مجاني للبداية",
       trustSync: "مزامنة فورية",
       trustBilingual: "عربي / إنجليزي",
@@ -282,6 +351,22 @@
         "كل مهمة تكمّلها وكل جلسة تركيز تنجزها بتقرّبك من هدفك. اجمع نقاط الخبرة والعملات، وافتح مكافآت جديدة، وشارك تقدّمك مع أصحابك.",
       feat4Desc:
         "احفظ ملخصات المحاضرات، وأهم الأكواد، وقوائم المراجعة مع بحث فوري ومزامنة مستمرة.",
+
+      storyPill: "رحلة التقدّم التفاعلية",
+      storyHeading: "ترمك الدراسي، فصل ورا فصل",
+      storySub: "اسحب لتحت وشوف إزاي KHATAT بيحوّل فوضى اليوم لإنجاز ثابت",
+      ch1Title: STORY_CHAPTERS[0].ar.title,
+      ch1Desc:
+        "ارسم خريطة ترمك كله في دقائق. قسّم الامتحانات الثقيلة ومعامل البرمجة لمهام يومية بسيطة وواضحة تخليك دايمًا عارف خطوتك الجاية.",
+      ch1Caption: STORY_CHAPTERS[0].ar.caption,
+      ch2Title: STORY_CHAPTERS[1].ar.title,
+      ch2Desc:
+        "ادخل مباشرة في تدريبات C++ أو Python أو الويب جنب ملخصات محاضراتك—من غير تشتيت بين التبويبات ولا تثبيت برامج إضافية.",
+      ch2Caption: STORY_CHAPTERS[1].ar.caption,
+      ch3Title: STORY_CHAPTERS[2].ar.title,
+      ch3Desc:
+        "كل مهمة بتخلصها بتزوّد سلسلة التزامك، وتفتح لك مستويات وثيمات جديدة، وتخلّيك تتقدّم في الترتيب مع أصحابك.",
+      ch3Caption: STORY_CHAPTERS[2].ar.caption,
 
       wsPill: "مساحة العمل",
       wsHeading: "كل تفاصيل يومك قدامك",
@@ -363,6 +448,41 @@
 
   let currentLang = "en";
   let quoteIndex = 0;
+  let activeChapter = 0;
+
+  /* ===================== SCROLLYTELLING 2.0 STAGE ===================== */
+  const storyChapters = [...document.querySelectorAll(".story-chapter")];
+  const stageBadge = document.getElementById("stageBadge");
+  const stageDots = [...document.querySelectorAll(".s-dot")];
+  const stageIconOrb = document.getElementById("stageIconOrb");
+  const stageMetric = document.getElementById("stageMetric");
+  const stageTitle = document.getElementById("stageTitle");
+  const stageCaption = document.getElementById("stageCaption");
+  const stageProgressFill = document.getElementById("stageProgressFill");
+
+  function setStoryChapter(idx) {
+    const safeIdx = Math.max(0, Math.min(STORY_CHAPTERS.length - 1, Number(idx) || 0));
+    activeChapter = safeIdx;
+    const item = STORY_CHAPTERS[safeIdx];
+    const copy = item[currentLang] || item.en;
+
+    storyChapters.forEach((ch) => {
+      ch.classList.toggle("is-active", Number(ch.getAttribute("data-chapter")) === safeIdx);
+    });
+    stageDots.forEach((dot) => {
+      dot.classList.toggle("active", Number(dot.getAttribute("data-dot")) === safeIdx);
+    });
+
+    if (stageBadge) stageBadge.textContent = copy.badge;
+    if (stageMetric) stageMetric.textContent = copy.metric;
+    if (stageTitle) stageTitle.textContent = copy.title;
+    if (stageCaption) stageCaption.textContent = copy.caption;
+    if (stageProgressFill) stageProgressFill.style.width = item.progress;
+    if (stageIconOrb) {
+      stageIconOrb.innerHTML = `<i data-lucide="${item.icon}" class="feat-ico" aria-hidden="true"></i>`;
+      refreshIcons();
+    }
+  }
 
   /* ===================== THEME & MOTION TOGGLES ===================== */
   const themeToggle = document.getElementById("themeToggle");
@@ -414,6 +534,7 @@
         window.KHATAT_PREFS.save({ motion: nextMotion });
       }
       syncMotionButton();
+      updateScroll();
     });
   }
 
@@ -648,6 +769,7 @@
     renderCal(lang);
     renderQuote(lang);
     syncInteractiveXp();
+    setStoryChapter(activeChapter);
     if (typeof window.applyBrand === "function") window.applyBrand();
 
     try {
@@ -736,9 +858,33 @@
     revealEls.forEach((el) => el.classList.add("in"));
   }
 
-  /* ===================== SCROLL PROGRESS, TOPBAR & NAV ===================== */
+  /* ===================== SCROLLYTELLING OBSERVER & CLICKS ===================== */
+  if (storyChapters.length) {
+    storyChapters.forEach((ch) => {
+      ch.addEventListener("click", () => {
+        setStoryChapter(ch.getAttribute("data-chapter"));
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const storyIo = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (!visible) return;
+          setStoryChapter(visible.target.getAttribute("data-chapter"));
+        },
+        { rootMargin: "-32% 0px -42% 0px", threshold: [0.25, 0.55, 0.85] }
+      );
+      storyChapters.forEach((ch) => storyIo.observe(ch));
+    }
+  }
+
+  /* ===================== SCROLL PROGRESS, PARALLAX, TOPBAR & NAV ===================== */
   const topbar = document.getElementById("topbar");
   const scrollProgress = document.getElementById("scrollProgress");
+  const parallaxEls = [...document.querySelectorAll(".parallax-layer[data-speed]")];
   const links = [...document.querySelectorAll(".nav-links a")];
   const sections = links
     .map((a) => {
@@ -756,6 +902,18 @@
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       scrollProgress.style.transform = `scaleX(${Math.min(1, y / max)})`;
     }
+
+    const noMotion = isReduced();
+    const clampedY = Math.min(y, 900);
+    parallaxEls.forEach((el) => {
+      if (noMotion) {
+        el.style.setProperty("--py", "0px");
+      } else {
+        const speed = Number(el.getAttribute("data-speed") || 0);
+        const offset = Math.max(-56, Math.min(56, clampedY * speed));
+        el.style.setProperty("--py", offset.toFixed(1) + "px");
+      }
+    });
   }
 
   window.addEventListener("scroll", () => {
