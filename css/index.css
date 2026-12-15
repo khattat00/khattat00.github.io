@@ -195,6 +195,54 @@ html[dir="rtl"] .dir-arrow { transform: scaleX(-1); }
 }
 html[dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
 
+/* 3D depth: perspective is set only on the hero triptych, not on sections
+   (perspective and transforms on pinned ancestors would break ScrollTrigger). */
+.hero-triptych { perspective: 1600px; transform-style: preserve-3d; }
+
+/* Connected ambient layer: two orbs at different speeds, moved by scroll ratio */
+.ambient-depth {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.amb-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.28;
+  will-change: transform;
+}
+.amb-a {
+  width: min(56vw, 720px); height: min(56vw, 720px);
+  inset-inline-start: -12vw; top: 6vh;
+  background: radial-gradient(circle, #2D4BFF 0%, rgba(45,75,255,0) 70%);
+  transform: translate3d(0, calc(var(--amb-ratio, 0) * -360px), 0);
+}
+.amb-b {
+  width: min(44vw, 560px); height: min(44vw, 560px);
+  inset-inline-end: -10vw; top: 52vh;
+  background: radial-gradient(circle, #2DD4BF 0%, rgba(45,212,191,0) 70%);
+  transform: translate3d(0, calc(var(--amb-ratio, 0) * -640px), 0);
+}
+html[data-motion="reduce"] .amb-orb,
+html[data-fast-mode="true"] .amb-orb { transform: none !important; }
+@media (max-width: 767px) { .ambient-depth { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ambient-depth { display: none; } }
+
+.scene3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.scene3d.is-ready { opacity: 1; }
+
 /* Full-Page Vertical Story Rail */
 .story-rail {
   position: fixed;
