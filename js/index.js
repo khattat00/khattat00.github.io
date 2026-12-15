@@ -101,6 +101,7 @@
       navFaq: "FAQ",
       fastMode: "Fast Mode",
       login: "Login",
+      learnMore: "Learn more",
 
       heroBadge: "Built for University Students",
       heroTitle: "Plan your goals, write code, and grow every day.",
@@ -237,6 +238,7 @@
       navFaq: "الأسئلة الشائعة",
       fastMode: "الوضع السريع",
       login: "تسجيل الدخول",
+      learnMore: "اعرف المزيد",
 
       heroBadge: "مساحتك لتنظيم الحياة الجامعية",
       heroTitle: "لمّ دراستك في مكان واحد… وخلي كل يوم يقرّبك من هدفك.",
@@ -369,7 +371,7 @@
   }
 
   function applyTheme(theme) {
-    const next = theme === "light" ? "light" : "dark";
+    const next = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
     try {
       localStorage.setItem("khatat_landing_theme", next);
@@ -384,8 +386,8 @@
   if (themeToggle) {
     syncThemeButton();
     themeToggle.addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-      applyTheme(cur === "light" ? "dark" : "light");
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(cur === "dark" ? "light" : "dark");
     });
   }
 
@@ -431,11 +433,11 @@
     });
   });
 
-  // Hero Planner interactive schedule rows
   const heroScheduleStack = document.getElementById("heroScheduleStack");
   const heroRingFill = document.getElementById("heroRingFill");
   const heroRingPct = document.getElementById("heroRingPct");
   const heroChromeXp = document.getElementById("heroChromeXp");
+  const heroSideXp = document.getElementById("heroSideXp");
 
   function syncHeroPlanner() {
     if (!heroScheduleStack) return;
@@ -447,13 +449,16 @@
       const circ = 113.1;
       heroRingFill.style.strokeDashoffset = String((circ * (1 - pct / 100)).toFixed(1));
     }
+    let extra = 0;
+    rows.forEach((r) => {
+      if (r.classList.contains("done")) extra += Number(r.getAttribute("data-xp") || 0);
+    });
+    const total = 1120 + extra;
     if (heroChromeXp) {
-      let extra = 0;
-      rows.forEach((r) => {
-        if (r.classList.contains("done")) extra += Number(r.getAttribute("data-xp") || 0);
-      });
-      const total = 1120 + extra;
       heroChromeXp.textContent = `LVL 7 · ${total.toLocaleString("en-US")} XP`;
+    }
+    if (heroSideXp) {
+      heroSideXp.textContent = total.toLocaleString("en-US");
     }
   }
 
@@ -476,7 +481,6 @@
     });
   }
 
-  // Hero Code Hub IDE file switcher
   const ideFileList = document.getElementById("ideFileList");
   const ideCodeBox = document.getElementById("ideCodeBox");
   const ideOutputText = document.getElementById("ideOutputText");
@@ -726,60 +730,6 @@
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("in"));
-  }
-
-  /* ===================== SPOTLIGHT & 3D STAGE TILT (rAF) ===================== */
-  if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    document.querySelectorAll(".spotlight").forEach((el) => {
-      let raf = 0;
-      let rect = null;
-      let mx = "50%";
-      let my = "50%";
-      el.addEventListener("pointerenter", () => { rect = el.getBoundingClientRect(); }, { passive: true });
-      el.addEventListener("pointermove", (e) => {
-        if (!rect) rect = el.getBoundingClientRect();
-        mx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100 + "%";
-        my = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100 + "%";
-        if (!raf) {
-          raf = requestAnimationFrame(() => {
-            el.style.setProperty("--mx", mx);
-            el.style.setProperty("--my", my);
-            raf = 0;
-          });
-        }
-      }, { passive: true });
-      el.addEventListener("pointerleave", () => { rect = null; }, { passive: true });
-    });
-
-    const heroStage = document.getElementById("heroStage");
-    const heroFrame = heroStage ? heroStage.querySelector(".hero-app-frame") : null;
-    if (heroStage && heroFrame) {
-      let tiltRaf = 0;
-      let sRect = null;
-      let rx = "0deg";
-      let ry = "0deg";
-      heroStage.addEventListener("pointerenter", () => { sRect = heroStage.getBoundingClientRect(); }, { passive: true });
-      heroStage.addEventListener("pointermove", (e) => {
-        if (isReduced()) return;
-        if (!sRect) sRect = heroStage.getBoundingClientRect();
-        const nx = (e.clientX - sRect.left) / Math.max(sRect.width, 1) - 0.5;
-        const ny = (e.clientY - sRect.top) / Math.max(sRect.height, 1) - 0.5;
-        rx = (-ny * 4.5).toFixed(2) + "deg";
-        ry = (nx * 4.5).toFixed(2) + "deg";
-        if (!tiltRaf) {
-          tiltRaf = requestAnimationFrame(() => {
-            heroFrame.style.setProperty("--rx", rx);
-            heroFrame.style.setProperty("--ry", ry);
-            tiltRaf = 0;
-          });
-        }
-      }, { passive: true });
-      heroStage.addEventListener("pointerleave", () => {
-        sRect = null;
-        heroFrame.style.setProperty("--rx", "0deg");
-        heroFrame.style.setProperty("--ry", "0deg");
-      }, { passive: true });
-    }
   }
 
   /* ===================== SCROLL PROGRESS, TOPBAR & NAV ===================== */
