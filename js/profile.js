@@ -488,15 +488,26 @@
   document.addEventListener('DOMContentLoaded', async function () {
     // Sidebar & UI events
     var colBtn = $('sideCollapseBtn');
-    try { if (localStorage.getItem('brand_sidebar_collapsed') === '1' && innerWidth > 900) document.documentElement.classList.add('side-collapsed'); } catch (e) {}
+    try { if ((localStorage.getItem('brand_sidebar_collapsed') === '1' || localStorage.getItem('brand_side_collapsed') === '1') && innerWidth > 1024) document.documentElement.classList.add('side-collapsed'); } catch (e) {}
     if (colBtn) {
       colBtn.addEventListener('click', function () {
         var c = document.documentElement.classList.toggle('side-collapsed');
-        try { localStorage.setItem('brand_sidebar_collapsed', c ? '1' : '0'); } catch (e) {}
+        try {
+          localStorage.setItem('brand_sidebar_collapsed', c ? '1' : '0');
+          localStorage.setItem('brand_side_collapsed', c ? '1' : '0');
+        } catch (e) {}
       });
     }
-    if ($('burger')) $('burger').addEventListener('click', function (e) { e.stopPropagation(); $('side').classList.toggle('open'); });
-    if ($('main')) $('main').addEventListener('click', function () { $('side').classList.remove('open'); });
+    function setSideOpen(open) {
+      if (window.KhatatSidebar) { window.KhatatSidebar.setOpen(open); return; }
+      var s = $('side'); if (s) s.classList.toggle('open', !!open);
+      document.documentElement.classList.toggle('side-open', !!open);
+      if (document.body) document.body.classList.toggle('side-open', !!open);
+    }
+    if ($('burger')) $('burger').addEventListener('click', function (e) { e.stopPropagation(); var s = $('side'); setSideOpen(!(s && s.classList.contains('open'))); });
+    if ($('main')) $('main').addEventListener('click', function () { setSideOpen(false); });
+    if ($('side')) $('side').addEventListener('click', function (e) { if (e.target.closest('a.n') && window.innerWidth <= 1024) setSideOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setSideOpen(false); });
 
     $('langBtn').addEventListener('click', function () {
       lang = lang === 'ar' ? 'en' : 'ar';
