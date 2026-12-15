@@ -1,8 +1,8 @@
 /* =====================================================================
    KHATAT — index.css
    Royal Cobalt Fluted Hero + Crisp Porcelain Feature Grid
-   Full-Page Scrollytelling 2.0 (Viewport Parallax, Story Rail,
-   Cinematic Reveals, Self-drawing SVG, Morphing, Levitation)
+   Cinematic Scrollytelling 2.0 (GSAP ScrollTrigger + Scrubbed Parallax,
+   Word-Masked Typography, Clip-Path Reveals, Pinned Story Stage, Story Rail)
    + Slim Tablet/Mobile Buttons
    ===================================================================== */
 
@@ -134,7 +134,7 @@ html[lang="ar"] * { letter-spacing: 0 !important; }
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] body { font-family: var(--font-ar); }
 
 /* ---------------------------------------------------------------------
-   3. ICONS, PARALLAX & STORY RAIL
+   3. ICONS, WORD MASKS, PARALLAX & STORY RAIL
    --------------------------------------------------------------------- */
 .ui-ico { width: 15px; height: 15px; stroke-width: 2; flex-shrink: 0; }
 .inline-ico { width: 14px; height: 14px; stroke-width: 2.2; flex-shrink: 0; }
@@ -144,6 +144,19 @@ html[dir="rtl"] .dir-arrow { transform: scaleX(-1); }
 .parallax-layer {
   translate: 0 var(--py, 0px);
   will-change: translate, transform;
+}
+
+/* Word-by-Word Typography Masking */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
 }
 
 .container {
@@ -216,7 +229,7 @@ html[dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
   height: 14%;
   background: linear-gradient(180deg, #60A5FA, #5EEAD4);
   border-radius: inherit;
-  transition: height 0.35s var(--ease);
+  transition: height 0.25s linear;
 }
 
 .rail-dot {
@@ -476,6 +489,7 @@ html[dir="rtl"] .rail-tip { transform: translateY(-50%) translateX(-6px); }
   display: flex;
   flex-direction: column;
   align-items: center;
+  will-change: transform, opacity;
 }
 
 .hero-arc-svg {
@@ -680,6 +694,7 @@ html[dir="rtl"] .btn-cta-pill:hover .cta-arrow-circle { transform: translateX(-3
   overflow: hidden;
   box-shadow: var(--shadow-hero-card);
   border: 1px solid rgba(255, 255, 255, 0.85);
+  will-change: transform;
 }
 
 .app-chrome {
@@ -861,7 +876,7 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
 .feature-card.featured-cobalt .card-link { color: #fff; }
 
 /* ---------------------------------------------------------------------
-   9.5. SCROLLYTELLING 2.0 (Sticky Narrative Journey)
+   9.5. PINNED SCROLLYTELLING 2.0 (Scroll-Scrubbed Narrative Journey)
    --------------------------------------------------------------------- */
 .scrolly-grid {
   display: grid;
@@ -964,6 +979,7 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
   place-items: center;
   color: #fff;
   box-shadow: 0 16px 32px -12px rgba(4, 10, 42, 0.5);
+  transition: transform 0.35s var(--ease);
 }
 
 .stage-metric { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: #99F6E4; }
@@ -971,7 +987,7 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
 .stage-caption { font-size: 14px; color: rgba(255, 255, 255, 0.84); max-width: 380px; line-height: 1.6; }
 
 .stage-progress-track { height: 6px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.16); overflow: hidden; }
-.stage-progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #60A5FA, #5EEAD4); transition: width 0.5s var(--ease); }
+.stage-progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #60A5FA, #5EEAD4); transition: width 0.25s linear; }
 
 /* ---------------------------------------------------------------------
    10. BENTO, STEPS, TESTIMONIALS, FAQ, FOOTER & CINEMATIC REVEALS
@@ -1066,7 +1082,7 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
 .reveal {
   opacity: 0;
   transform: translate3d(0, 24px, 0) scale(0.98);
-  transition: opacity 0.8s var(--ease) var(--d, 0s), transform 0.8s var(--ease) var(--d, 0s);
+  transition: opacity 0.8s var(--ease) var(--d, 0s), transform 0.8s var(--ease) var(--d, 0s), clip-path 0.85s var(--ease) var(--d, 0s);
 }
 .reveal.in { opacity: 1; transform: none; }
 .story-chapter.reveal.in { opacity: 0.56; transform: scale(0.985); }
@@ -1162,7 +1178,7 @@ html[dir="rtl"] .metric-item + .metric-item::before { inset-inline-start: auto; 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
-  .reveal, .anim-rise, .arc-node { opacity: 1; transform: none; }
+  .reveal, .anim-rise, .arc-node, .word-inner { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .parallax-layer { translate: none !important; }
   .svg-draw-path { stroke-dashoffset: 0; }
   .bar i { width: var(--w); }
@@ -1171,8 +1187,10 @@ html[dir="rtl"] .metric-item + .metric-item::before { inset-inline-start: auto; 
 html[data-motion="reduce"] .reveal,
 html[data-motion="reduce"] .anim-rise,
 html[data-motion="reduce"] .arc-node,
+html[data-motion="reduce"] .word-inner,
 html[data-fast-mode="true"] .reveal,
-html[data-fast-mode="true"] .anim-rise { opacity: 1; transform: none; animation: none !important; }
+html[data-fast-mode="true"] .anim-rise,
+html[data-fast-mode="true"] .word-inner { opacity: 1 !important; transform: none !important; animation: none !important; clip-path: none !important; }
 html[data-motion="reduce"] .parallax-layer,
 html[data-fast-mode="true"] .parallax-layer { translate: none !important; }
 html[data-motion="reduce"] .float-levitate,
