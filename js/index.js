@@ -987,7 +987,7 @@
 
         gsap.fromTo(
           el,
-          { clipPath: "inset(12% 4% 12% 4% round 22px)" },
+          { clipPath: "inset(3% 0% 3% 0% round 22px)" },
           {
             clipPath: "inset(-48px -48px -48px -48px round 22px)",
             ease: "none",
