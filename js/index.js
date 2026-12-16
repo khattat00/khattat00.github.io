@@ -207,14 +207,17 @@
       storyPill: "Scrollytelling Journey",
       storyHeading: "Your Semester, Chapter by Chapter",
       storySub: "Scroll to watch how KHATAT transforms daily chaos into steady mastery",
+      ch1Metric: STORY_CHAPTERS[0].en.metric,
       ch1Title: STORY_CHAPTERS[0].en.title,
       ch1Desc:
         "Map out your entire semester in minutes. Break heavy exams and lab deadlines into calm, bite-sized daily blocks so you always know what comes next.",
       ch1Caption: STORY_CHAPTERS[0].en.caption,
+      ch2Metric: STORY_CHAPTERS[1].en.metric,
       ch2Title: STORY_CHAPTERS[1].en.title,
       ch2Desc:
         "Jump straight into C++, Python, or Web practice alongside your lecture summaries—zero tab-switching, zero setup friction, everything synced.",
       ch2Caption: STORY_CHAPTERS[1].en.caption,
+      ch3Metric: STORY_CHAPTERS[2].en.metric,
       ch3Title: STORY_CHAPTERS[2].en.title,
       ch3Desc:
         "Every completed task fuels your streak, unlocks XP milestones and custom themes, and keeps you climbing the leaderboard with friends.",
@@ -361,12 +364,15 @@
       storyPill: "رحلة تفاعلية",
       storyHeading: "فصلك الدراسي، محطة بعد محطة",
       storySub: "مرّر الصفحة لتعرف كيف يحوّل KHATAT فوضى اليوم إلى إتقان ثابت",
+      ch1Metric: STORY_CHAPTERS[0].ar.metric,
       ch1Title: STORY_CHAPTERS[0].ar.title,
       ch1Desc: "ارسم خريطة الفصل الدراسي كله في دقائق. قسّم الامتحانات والمشاريع إلى مهام يومية صغيرة وواضحة، واعرف دائمًا ما الخطوة التالية.",
       ch1Caption: STORY_CHAPTERS[0].ar.caption,
+      ch2Metric: STORY_CHAPTERS[1].ar.metric,
       ch2Title: STORY_CHAPTERS[1].ar.title,
       ch2Desc: "ادخل مباشرة إلى تدريبات C++ وPython وتطوير الويب بجانب ملخصات محاضراتك، دون تنقّل بين التطبيقات ودون أي إعداد معقّد.",
       ch2Caption: STORY_CHAPTERS[1].ar.caption,
+      ch3Metric: STORY_CHAPTERS[2].ar.metric,
       ch3Title: STORY_CHAPTERS[2].ar.title,
       ch3Desc: "كل مهمة تنجزها تزيد سلسلة التزامك، وتفتح لك مستويات ومكافآت جديدة، وتدفعك للتقدّم في لوحة الترتيب مع أصدقائك.",
       ch3Caption: STORY_CHAPTERS[2].ar.caption,
@@ -1019,6 +1025,45 @@
         );
       });
 
+      // 2b. Individual Story Cards: Each card glides in from Right and exits to Left on ALL screen sizes
+      gsap.utils.toArray(".story-card").forEach((card, idx) => {
+        const offset = 85 + idx * 32;
+        gsap.fromTo(
+          card,
+          { x: offset, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            ease: "power2.out",
+            force3D: false,
+            scrollTrigger: {
+              trigger: card,
+              start: "top 94%",
+              end: "top 44%",
+              scrub: 0.6
+            }
+          }
+        );
+
+        gsap.fromTo(
+          card,
+          { x: 0, opacity: 1 },
+          {
+            x: -offset,
+            opacity: 0,
+            ease: "power2.in",
+            immediateRender: false,
+            force3D: false,
+            scrollTrigger: {
+              trigger: card,
+              start: "bottom 36%",
+              end: "bottom 2%",
+              scrub: 0.6
+            }
+          }
+        );
+      });
+
       // 3. Desktop-only scrubbed hero triptych separation & pinned Scrollytelling stage
       mm.add("(min-width: 901px)", () => {
         const heroCopy = document.getElementById("heroCopy");
@@ -1081,67 +1126,7 @@
           });
         }
 
-        // Pinned Scrollytelling 2.0 Journey (#story) — Enter from Right, Exit to Left
-        const scrollySection = document.getElementById("story");
-        const scrollyGrid = document.getElementById("scrollyGrid");
-        if (scrollySection && scrollyGrid) {
-          const scrollyPanels = scrollyGrid.querySelectorAll(".scrolly-chapters, .scrolly-sticky-wrap");
-          gsap.fromTo(
-            scrollyPanels,
-            { x: 90, opacity: 0 },
-            {
-              x: 0,
-              opacity: 1,
-              ease: "power2.out",
-              stagger: 0.08,
-              force3D: false,
-              scrollTrigger: {
-                trigger: scrollySection,
-                start: "top 92%",
-                end: "top 28%",
-                scrub: 0.55
-              }
-            }
-          );
-          gsap.fromTo(
-            scrollyPanels,
-            { x: 0, opacity: 1 },
-            {
-              x: -90,
-              opacity: 0,
-              ease: "power2.in",
-              stagger: 0.06,
-              immediateRender: false,
-              force3D: false,
-              scrollTrigger: {
-                trigger: scrollySection,
-                start: "bottom 55%",
-                end: "bottom 5%",
-                scrub: 0.55
-              }
-            }
-          );
-        }
 
-        if (scrollyGrid && storyChapters.length === 3) {
-          ScrollTrigger.create({
-            trigger: scrollyGrid,
-            start: "top 112px",
-            end: "+=780",
-            pin: true,
-            pinSpacing: true,
-            scrub: 0.4,
-            onUpdate: (self) => {
-              const p = self.progress;
-              const idx = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
-              setStoryChapter(idx, false);
-              if (stageProgressFill) {
-                const w = `${Math.max(12, Math.round(p * 100))}%`;
-                if (stageProgressFill.style.width !== w) stageProgressFill.style.width = w;
-              }
-            }
-          });
-        }
 
         // 3D page fold: each section container rolls in from slightly below and
         // tilted, so sections feel like layers stacked in depth. The pinned story
