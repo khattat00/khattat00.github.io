@@ -1143,7 +1143,7 @@
         gsap.utils.toArray(".section-block:not(.scrolly-section) > .container").forEach((box) => {
           gsap.fromTo(
             box,
-            { rotateX: 8, y: 70, transformOrigin: "50% 0%" },
+            { rotateX: 4, y: 40, transformOrigin: "50% 0%" },
             {
               rotateX: 0,
               y: 0,
