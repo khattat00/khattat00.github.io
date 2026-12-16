@@ -1,4 +1,4 @@
-/* StudyHub — login.js : bilingual UI + Supabase email/password auth + email-link password reset */
+/* StudyHub — login.js : bilingual UI + theme sync + Supabase email/password auth + email-link password reset */
 (function () {
   "use strict";
 
@@ -88,41 +88,41 @@
       rst_verifying: "Updating password…",
       rst_done: "Password updated! Redirecting…",
       s1: "Weak", s2: "Fair", s3: "Good", s4: "Strong", show: "Show password", hide: "Hide password",
-      aria_lang: "Switch language", aria_mode: "Log in or sign up",
+      aria_lang: "Switch language", aria_theme: "Toggle theme", aria_mode: "Log in or sign up",
       page_login: "Log in", page_signup: "Sign up"
     },
     ar: {
       title_login: "أهلًا بعودتك!", title_signup: "أنشئ حسابك",
-      sub_login: "سجّل دخولك وكمّل من آخر نقطة وصلت لها.", sub_signup: "أنشئ حسابك وابدأ تنظّم دراستك من أول يوم.",
+      sub_login: "سجّل دخولك وتابع من حيث توقفت.", sub_signup: "انضم في ثوانٍ وابدأ بتنظيم فصلك الدراسي.",
       tab_login: "تسجيل الدخول", tab_signup: "حساب جديد",
-      l_name: "الاسم الكامل", p_name: "اكتب اسمك بالكامل", l_email: "البريد الإلكتروني", p_email: "name@example.com", l_pass: "كلمة المرور",
-      p_pass_login: "اكتب كلمة المرور", p_pass_signup: "ثمانية أحرف على الأقل",
-      forgot: "نسيت كلمة المرور؟", cta_login: "تسجيل الدخول", cta_signup: "إنشاء الحساب", guest: "استكشف كزائر",
-      t1: "بمتابعتك، أنت بتوافق على", t2: "شروط الاستخدام", t3: "و", t4: "سياسة الخصوصية",
-      back: "العودة للرئيسية", foot: "© {y} {brand}. خطّط، ذاكر، واتقدّم كل يوم.",
-      art_t: "كل أدواتك لتنظيم الدراسة والإنجاز في مكان واحد.", art_p: "رتّب مهامك، تابع تقدّمك، وخلّي مذاكرتك أكثر تركيزًا.",
-      loading_login: "جارٍ تسجيل الدخول…", loading_signup: "جارٍ إنشاء حسابك…", ok: "تم تسجيل الدخول. جارٍ التحويل…", caps: "زر Caps Lock مفعّل.",
-      e_email: "اكتب بريد إلكتروني صحيح.", e_pass_login: "اكتب كلمة المرور.", e_pass_signup: "كلمة المرور لازم تكون 8 أحرف على الأقل.", e_name: "اكتب اسمك بالكامل.",
-      e_cred: "البريد الإلكتروني أو كلمة المرور مش صحيحة.", e_exists: "فيه حساب مسجّل بالبريد ده بالفعل. جرّب تسجّل دخولك.", e_rate: "حاولت مرات كتير. استنى دقيقة وجرب تاني.",
-      e_confirm: "حسابك اتعمل. افتح بريدك الإلكتروني وأكّد عنوانك، وبعدها سجّل دخولك.",
-      e_unconfirmed: "أكّد بريدك الإلكتروني الأول من خلال الرابط اللي بعتناه لك وقت التسجيل.",
-      e_weak: "كلمة المرور سهلة التخمين. اختار كلمة أطول وأقوى.",
-      e_generic: "حصلت مشكلة غير متوقعة. جرّب تاني.", e_net: "مش قادرين نتصل بالخادم. راجع اتصال الإنترنت وجرب تاني.",
-      e_sb: "مش قادرين نوصل لخدمة تسجيل الدخول. راجع الإنترنت وجرب تاني.",
+      l_name: "الاسم الكامل", p_name: "أدخل اسمك الكامل", l_email: "البريد الإلكتروني", p_email: "name@example.com", l_pass: "كلمة المرور",
+      p_pass_login: "أدخل كلمة المرور", p_pass_signup: "8 أحرف على الأقل",
+      forgot: "هل نسيت كلمة المرور؟", cta_login: "تسجيل الدخول", cta_signup: "إنشاء الحساب", guest: "التجربة كزائر",
+      t1: "بالمتابعة، فإنك توافق على", t2: "شروط الاستخدام", t3: "و", t4: "سياسة الخصوصية",
+      back: "العودة إلى الرئيسية", foot: "© {y} {brand}. خطّط، ذاكر، وارتقِ بمستواك.",
+      art_t: "كل ما يحتاجه فصلك الدراسي في مكان واحد.", art_p: "نظّم مهامك، وتابع تقدّمك، وادرس بتركيز.",
+      loading_login: "جارٍ تسجيل الدخول…", loading_signup: "جارٍ إنشاء حسابك…", ok: "تم تسجيل الدخول بنجاح. جارٍ التحويل…", caps: "مفتاح الأحرف الكبيرة (Caps Lock) مفعّل.",
+      e_email: "يرجى إدخال بريد إلكتروني صحيح.", e_pass_login: "يرجى إدخال كلمة المرور.", e_pass_signup: "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.", e_name: "يرجى إدخال اسمك الكامل.",
+      e_cred: "البريد الإلكتروني أو كلمة المرور غير صحيحة.", e_exists: "يوجد حساب مسجّل بهذا البريد الإلكتروني بالفعل. جرّب تسجيل الدخول.", e_rate: "عدد المحاولات كبير جدًا. يرجى الانتظار دقيقة والمحاولة مرة أخرى.",
+      e_confirm: "تم إنشاء حسابك. تفقد بريدك الإلكتروني لتأكيد عنوانك، ثم سجّل دخولك.",
+      e_unconfirmed: "يرجى تأكيد بريدك الإلكتروني أولًا عبر الرابط المرسل إليك عند التسجيل.",
+      e_weak: "كلمة المرور ضعيفة وسهلة التخمين. اختر كلمة أطول وأقوى.",
+      e_generic: "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.", e_net: "تعذّر الاتصال بالخادم. تحقّق من اتصالك بالإنترنت.",
+      e_sb: "تعذّر الوصول إلى خدمة تسجيل الدخول. تحقّق من اتصالك وحاول مجددًا.",
       forgot_sending: "جارٍ إرسال رابط إعادة التعيين…",
-      forgot_ok: "بعتنالك رابط الاستعادة. افتح بريدك واضغط عليه علشان تعيّن كلمة مرور جديدة.",
+      forgot_ok: "تم إرسال رابط الاستعادة! تفقد بريدك الإلكتروني واضغط على الرابط لتعيين كلمة مرور جديدة.",
       rst_badge: "استعادة كلمة المرور",
-      rst_title: "تغيير كلمة المرور",
-      rst_sub_1: "اكتب بريدك الإلكتروني، وهنبعتلك رابط تعيّن منه كلمة مرور جديدة.",
-      rst_sub_2: "اختار كلمة مرور جديدة لحسابك.",
+      rst_title: "إعادة تعيين كلمة المرور",
+      rst_sub_1: "أدخل بريدك الإلكتروني وسنرسل إليك رابطًا لإعادة تعيين كلمة المرور.",
+      rst_sub_2: "اختر كلمة مرور جديدة لحسابك.",
       rst_send: "إرسال رابط إعادة التعيين",
       rst_new_lbl: "كلمة المرور الجديدة",
       rst_update: "تحديث كلمة المرور",
-      rst_back: "العودة لتسجيل الدخول",
+      rst_back: "العودة إلى تسجيل الدخول",
       rst_verifying: "جارٍ تحديث كلمة المرور…",
-      rst_done: "تم تغيير كلمة المرور! جارٍ التحويل…",
+      rst_done: "تم تحديث كلمة المرور بنجاح! جارٍ التحويل…",
       s1: "ضعيفة", s2: "مقبولة", s3: "جيدة", s4: "قوية", show: "إظهار كلمة المرور", hide: "إخفاء كلمة المرور",
-      aria_lang: "تغيير اللغة", aria_mode: "تسجيل الدخول أو إنشاء حساب",
+      aria_lang: "تغيير اللغة", aria_theme: "تبديل المظهر", aria_mode: "تسجيل الدخول أو إنشاء حساب",
       page_login: "تسجيل الدخول", page_signup: "حساب جديد"
     }
   };
@@ -142,6 +142,31 @@
   }
   function t(k) { return (T[lang] && T[lang][k]) || T.en[k] || k; }
   function initialMode() { return location.hash === "#signup" ? "signup" : "login"; }
+
+  /* ---------- Theme Toggle (Synced with index.js) ---------- */
+  var themeToggle = $("#themeToggle");
+  function syncThemeButton() {
+    if (!themeToggle) return;
+    var isLight = document.documentElement.getAttribute("data-theme") !== "dark";
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+  }
+  function applyTheme(theme) {
+    var next = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("khatat_landing_theme", next); } catch (e) {}
+    if (window.KHATAT_PREFS && typeof window.KHATAT_PREFS.save === "function") {
+      window.KHATAT_PREFS.save({ theme: next });
+    }
+    syncThemeButton();
+    if (typeof window.applyBrand === "function") window.applyBrand();
+  }
+  if (themeToggle) {
+    syncThemeButton();
+    themeToggle.addEventListener("click", function () {
+      var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+  }
 
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -482,7 +507,7 @@
       working = true;
       try {
         localStorage.setItem("sp_guest_session", JSON.stringify({
-          id: "guest-local-user", isGuest: true, full_name: lang === "ar" ? "زائر خطّاط" : "Guest",
+          id: "guest-local-user", isGuest: true, full_name: lang === "ar" ? "زائر" : "Guest",
           username: "guest", avatar_url: "assets/avatar/avatar-01.svg", coins: 500, xp: 0, level: 1
         }));
       } catch (e) {}
