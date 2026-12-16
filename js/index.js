@@ -466,6 +466,12 @@
   let quoteIndex = 0;
   let activeChapter = 0;
   let gsapCtx = null;
+  let gsapMM = null;
+  // Set once after load. Lets the hook below be called from code that runs before the scroll layer exists.
+  let refreshScroll = () => {};
+
+  // The hero headline plays its word-by-word intro once; later language switches must not replay it.
+  window.setTimeout(() => document.documentElement.classList.add("intro-done"), 3200);
 
   const isReduced = () =>
     document.documentElement.getAttribute("data-motion") === "reduce" ||
@@ -479,8 +485,8 @@
       const words = text.split(/\s+/);
       el.innerHTML = words
         .map(
-          (w) =>
-            `<span class="word-mask"><span class="word-inner">${w
+          (w, i) =>
+            `<span class="word-mask"><span class="word-inner" style="--i:${i}">${w
               .replace(/&/g, "&amp;")
               .replace(/</g, "&lt;")
               .replace(/>/g, "&gt;")}</span></span>`
@@ -500,6 +506,11 @@
   const stageProgressFill = document.getElementById("stageProgressFill");
   const stageVisualBoxEl = document.querySelector(".stage-visual-box");
 
+  // Write text only when it changes, so per-frame scroll updates don't touch the DOM needlessly.
+  function setText(el, value) {
+    if (el && el.textContent !== value) el.textContent = value;
+  }
+
   function setStoryChapter(idx, updateBarWidth) {
     const safeIdx = Math.max(0, Math.min(STORY_CHAPTERS.length - 1, Number(idx) || 0));
     const changed = safeIdx !== activeChapter;
@@ -507,17 +518,19 @@
     const item = STORY_CHAPTERS[safeIdx];
     const copy = item[currentLang] || item.en;
 
-    storyChapters.forEach((ch) => {
-      ch.classList.toggle("is-active", Number(ch.getAttribute("data-chapter")) === safeIdx);
-    });
-    stageDots.forEach((dot) => {
-      dot.classList.toggle("active", Number(dot.getAttribute("data-dot")) === safeIdx);
-    });
+    if (changed) {
+      storyChapters.forEach((ch) => {
+        ch.classList.toggle("is-active", Number(ch.getAttribute("data-chapter")) === safeIdx);
+      });
+      stageDots.forEach((dot) => {
+        dot.classList.toggle("active", Number(dot.getAttribute("data-dot")) === safeIdx);
+      });
+    }
 
-    if (stageBadge) stageBadge.textContent = copy.badge;
-    if (stageMetric) stageMetric.textContent = copy.metric;
-    if (stageTitle) stageTitle.textContent = copy.title;
-    if (stageCaption) stageCaption.textContent = copy.caption;
+    setText(stageBadge, copy.badge);
+    setText(stageMetric, copy.metric);
+    setText(stageTitle, copy.title);
+    setText(stageCaption, copy.caption);
     if (changed && window.gsap && !isReduced()) {
       const visualBox = document.querySelector(".stage-visual-box");
       if (visualBox) {
@@ -828,6 +841,7 @@
     setStoryChapter(activeChapter);
     if (typeof window.applyBrand === "function") window.applyBrand();
     initCinematicScrollytelling();
+    refreshScroll();
 
     try {
       localStorage.setItem("lang", lang);
@@ -917,6 +931,12 @@
       gsapCtx.revert();
       gsapCtx = null;
     }
+    // gsap.context does not own matchMedia instances, so each rebuild (language switch,
+    // Fast Mode toggle) would otherwise leave the previous desktop pin registered.
+    if (gsapMM) {
+      gsapMM.revert();
+      gsapMM = null;
+    }
 
     // Clear inline state written by the previous build (translate is set by hand,
     // so GSAP's revert does not restore it).
@@ -935,6 +955,7 @@
     gsap.registerPlugin(ScrollTrigger);
 
     const mm = gsap.matchMedia();
+    gsapMM = mm;
 
     gsapCtx = gsap.context(() => {
       // 1. Scroll-scrubbed typography. Each heading's words and subtitle are driven by
@@ -1083,7 +1104,8 @@
               const idx = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
               setStoryChapter(idx, false);
               if (stageProgressFill) {
-                stageProgressFill.style.width = `${Math.max(12, Math.round(p * 100))}%`;
+                const w = `${Math.max(12, Math.round(p * 100))}%`;
+                if (stageProgressFill.style.width !== w) stageProgressFill.style.width = w;
               }
               if (stageVisualBoxEl) {
                 const ry = ((p - 0.5) * 16).toFixed(2);
@@ -1185,23 +1207,27 @@
   const topbar = document.getElementById("topbar");
   const scrollProgress = document.getElementById("scrollProgress");
   const storyRailFill = document.getElementById("storyRailFill");
-  const railDots = [...document.querySelectorAll(".rail-dot")];
   const parallaxEls = [...document.querySelectorAll(".parallax-layer[data-speed]")];
+  const parallaxOffsets = new WeakMap();
+  const railDots = [...document.querySelectorAll(".rail-dot")];
   const links = [...document.querySelectorAll(".nav-links a")];
 
-  const railSections = railDots
-    .map((dot) => {
-      const target = dot.getAttribute("data-rail-target") || "";
-      return target.startsWith("#") ? document.querySelector(target) : null;
-    })
-    .filter(Boolean);
+  // Each control is paired with the section it points at. Active state is derived
+  // from these pairs in document order rather than from two competing observers.
+  function pairControls(controls, attr) {
+    return controls
+      .map((node) => {
+        const target = node.getAttribute(attr) || "";
+        const section = target.length > 1 && target.startsWith("#") ? document.querySelector(target) : null;
+        return section ? { node, section } : null;
+      })
+      .filter(Boolean);
+  }
 
-  const navSections = links
-    .map((a) => {
-      const href = a.getAttribute("href") || "";
-      return href.startsWith("#") && href.length > 1 ? document.querySelector(href) : null;
-    })
-    .filter(Boolean);
+  const railPairs = pairControls(railDots, "data-rail-target");
+  const navPairs = pairControls(links, "href");
+  const railSections = railPairs.map((p) => p.section);
+  const navSections = navPairs.map((p) => p.section);
 
   const ambient = document.createElement("div");
   ambient.className = "ambient-depth";
@@ -1210,82 +1236,104 @@
   document.body.prepend(ambient);
 
   let scrollRaf = 0;
+  let lastScrolled = null;
+  let lastProgress = "";
+  let lastRailPct = -1;
+  let activeRail = -2;
+  let activeNav = -2;
+
+  // Index of the last section whose top has crossed the probe line. Sections are in
+  // document order, so the scan stops at the first one that is still below the line.
+  function sectionIndexAt(sections, probe, atBottom) {
+    if (atBottom) return sections.length - 1;
+    let idx = -1;
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top > probe) break;
+      idx = i;
+    }
+    return idx;
+  }
+
+  function setActiveRail(idx) {
+    if (idx === activeRail) return;
+    activeRail = idx;
+    railPairs.forEach((p, i) => p.node.classList.toggle("active", i === idx));
+  }
+
+  function setActiveNav(idx) {
+    if (idx === activeNav) return;
+    activeNav = idx;
+    navPairs.forEach((p, i) => {
+      const on = i === idx;
+      p.node.classList.toggle("active", on);
+      if (on) p.node.setAttribute("aria-current", "location");
+      else p.node.removeAttribute("aria-current");
+    });
+  }
+
+  function setParallax(el, offset) {
+    const value = Number(offset.toFixed(1));
+    if (parallaxOffsets.get(el) === value) return;
+    parallaxOffsets.set(el, value);
+    el.style.setProperty("--py", value + "px");
+  }
+
   function updateScroll() {
     scrollRaf = 0;
     const y = window.scrollY;
     const vh = window.innerHeight || 800;
-    if (topbar) topbar.classList.toggle("scrolled", y > 16);
+    const docH = document.documentElement.scrollHeight;
 
-    const max = Math.max(1, document.documentElement.scrollHeight - vh);
-    const ratio = Math.min(1, Math.max(0, y / max));
-    if (scrollProgress) {
-      scrollProgress.style.transform = `scaleX(${ratio})`;
+    const scrolled = y > 16;
+    if (topbar && scrolled !== lastScrolled) {
+      topbar.classList.toggle("scrolled", scrolled);
+      lastScrolled = scrolled;
     }
-    if (storyRailFill) {
-      storyRailFill.style.height = `${Math.max(12, Math.round(ratio * 100))}%`;
+
+    const ratio = Math.min(1, Math.max(0, y / Math.max(1, docH - vh)));
+    const progress = ratio.toFixed(4);
+    if (scrollProgress && progress !== lastProgress) {
+      scrollProgress.style.transform = `scaleX(${progress})`;
+      lastProgress = progress;
     }
+    const railPct = Math.max(12, Math.round(ratio * 100));
+    if (storyRailFill && railPct !== lastRailPct) {
+      storyRailFill.style.height = `${railPct}%`;
+      lastRailPct = railPct;
+    }
+
+    // A section becomes active when its top crosses a probe line 36% down the viewport
+    // and stays active until the next one crosses. Deterministic, so neighbours cannot flicker.
+    const probe = vh * 0.36;
+    const atBottom = y + vh >= docH - 4;
+    setActiveRail(sectionIndexAt(railSections, probe, atBottom));
+    setActiveNav(sectionIndexAt(navSections, probe, atBottom));
 
     const noMotion = isReduced() || window.innerWidth < 768;
-    if (ambient) {
-      ambient.style.setProperty("--amb-ratio", noMotion ? "0" : ratio.toFixed(4));
-    }
+    if (ambient) ambient.style.setProperty("--amb-ratio", noMotion ? "0" : ratio.toFixed(4));
     parallaxEls.forEach((el) => {
-      if (noMotion) {
-        el.style.setProperty("--py", "0px");
-        return;
+      let offset = 0;
+      if (!noMotion) {
+        const speed = Number(el.getAttribute("data-speed") || 0);
+        // getBoundingClientRect includes the translate applied on the previous frame.
+        // Subtract it so the offset is measured from the layout position, not from itself.
+        const previous = parallaxOffsets.get(el) || 0;
+        const rect = el.getBoundingClientRect();
+        const centerDelta = rect.top + rect.height / 2 - previous - vh / 2;
+        offset = Math.max(-48, Math.min(48, centerDelta * speed));
       }
-      const speed = Number(el.getAttribute("data-speed") || 0);
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom < -180 || rect.top > vh + 180) return;
-      const centerDelta = rect.top + rect.height / 2 - vh / 2;
-      const offset = Math.max(-48, Math.min(48, centerDelta * speed));
-      el.style.setProperty("--py", offset.toFixed(1) + "px");
+      setParallax(el, offset);
     });
   }
 
-  window.addEventListener("scroll", () => {
+  function scheduleScroll() {
     if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScroll);
-  }, { passive: true });
-  window.addEventListener("resize", () => {
-    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScroll);
-  }, { passive: true });
-
-  if ("IntersectionObserver" in window && navSections.length) {
-    const navIo = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        const activeId = "#" + visible.target.id;
-        links.forEach((link) => {
-          const active = link.getAttribute("href") === activeId;
-          link.classList.toggle("active", active);
-          if (active) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
-      },
-      { rootMargin: "-22% 0px -58% 0px", threshold: [0, 0.2, 0.5] }
-    );
-    navSections.forEach((s) => navIo.observe(s));
   }
+  refreshScroll = scheduleScroll;
 
-  if ("IntersectionObserver" in window && railSections.length) {
-    const railIo = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        const activeId = "#" + visible.target.id;
-        railDots.forEach((dot) => {
-          dot.classList.toggle("active", dot.getAttribute("data-rail-target") === activeId);
-        });
-      },
-      { rootMargin: "-25% 0px -45% 0px", threshold: [0.1, 0.35, 0.65] }
-    );
-    railSections.forEach((s) => railIo.observe(s));
-  }
+  window.addEventListener("scroll", scheduleScroll, { passive: true });
+  window.addEventListener("resize", scheduleScroll, { passive: true });
+  window.addEventListener("load", scheduleScroll, { once: true });
 
   initCinematicScrollytelling();
   updateScroll();
@@ -1293,6 +1341,7 @@
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      refreshScroll();
     });
   }
 })();
