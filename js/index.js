@@ -926,6 +926,7 @@
     const gsap = window.gsap;
     const ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
+    gsap.defaults({ force3D: false });
 
     const mm = gsap.matchMedia();
     gsapMM = mm;
@@ -977,7 +978,7 @@
         el.classList.add("is-scrubbed");
         const drift = !el.classList.contains("parallax-layer");
         const applyDrift = (progress) => {
-          if (drift) el.style.translate = `0px ${((1 - progress) * 34).toFixed(1)}px`;
+          if (drift) el.style.translate = `0px ${Math.round((1 - progress) * 34)}px`;
         };
 
         gsap.fromTo(
@@ -1215,7 +1216,7 @@
   }
 
   function setParallax(el, offset) {
-    const value = Number(offset.toFixed(1));
+    const value = Math.round(offset);
     if (parallaxOffsets.get(el) === value) return;
     parallaxOffsets.set(el, value);
     el.style.setProperty("--py", value + "px");
