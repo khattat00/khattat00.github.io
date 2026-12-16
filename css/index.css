@@ -1297,3 +1297,151 @@ html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: v
   body { background: #fff; color: #000; }
   .reveal, .anim-rise { opacity: 1; transform: none; }
 }
+
+/* ---------------------------------------------------------------------
+   9.6. HORIZONTAL STORY DECK (Responsive All-Screen Cards)
+   --------------------------------------------------------------------- */
+.story-deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
+  align-items: stretch;
+}
+
+.story-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: clamp(22px, 2.5vw, 30px);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.story-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+.story-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.story-card-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cobalt-text);
+  background: var(--cobalt-soft);
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+}
+
+.story-card-metric {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.story-card-orb {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--cobalt-soft);
+  color: var(--cobalt-text);
+  display: grid;
+  place-items: center;
+  margin-top: 4px;
+  border: 1px solid var(--border-strong);
+}
+
+.story-card h3 {
+  font-size: clamp(18px, 1.8vw, 21px);
+  line-height: 1.25;
+}
+
+.story-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  flex: 1;
+}
+
+.story-card-foot {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story-card-caption {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.story-card-bar {
+  height: 5px;
+  border-radius: var(--r-pill);
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.story-card-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cobalt), #60A5FA);
+}
+
+/* Featured Center Cobalt Card */
+.story-card-featured {
+  background: linear-gradient(155deg, #06168C 0%, #1F44E0 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow: 0 28px 56px -22px rgba(20, 50, 210, 0.58);
+}
+.story-card-featured:hover {
+  border-color: rgba(94, 234, 212, 0.45);
+  box-shadow: 0 34px 66px -22px rgba(20, 50, 210, 0.72);
+}
+.story-card-featured .story-card-num {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+.story-card-featured .story-card-metric {
+  color: #99F6E4;
+}
+.story-card-featured .story-card-orb {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+.story-card-featured h3 { color: #fff; }
+.story-card-featured p { color: rgba(255, 255, 255, 0.84); }
+.story-card-featured .story-card-foot { border-top-color: rgba(255, 255, 255, 0.16); }
+.story-card-featured .story-card-caption { color: rgba(255, 255, 255, 0.9); }
+.story-card-featured .story-card-bar { background: rgba(255, 255, 255, 0.16); }
+.story-card-featured .story-card-bar i { background: linear-gradient(90deg, #60A5FA, #5EEAD4); }
+
+@media (max-width: 1024px) {
+  .story-deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story-deck .story-card:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .story-deck { grid-template-columns: 1fr; }
+  .story-deck .story-card:last-child { grid-column: auto; }
+}
