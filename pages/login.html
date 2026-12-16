@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07060B">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#2D4BFF">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="Log in or create your KHATAT account to plan tasks, track habits and study with focus.">
   <title>{{BRAND}} | Log in</title>
   <link rel="icon" href="../logo/logo.png" type="image/png">
@@ -12,12 +12,11 @@
   <script src="../js/brand.js" defer></script>
   <script src="../js/prefs.js"></script>
   <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#2D4BFF">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="KHATTAT">
-<link rel="apple-touch-icon" href="../logo/apple-touch-icon.png">
-<script src="../js/pwa.js" defer></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KHATTAT">
+  <link rel="apple-touch-icon" href="../logo/apple-touch-icon.png">
+  <script src="../js/pwa.js" defer></script>
   <script>
     (function () {
       var h = document.documentElement;
@@ -25,6 +24,8 @@
         var l = localStorage.getItem("lang");
         if (l !== "ar" && l !== "en") l = (navigator.language || "").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
         h.lang = l; h.dir = l === "ar" ? "rtl" : "ltr";
+        var th = localStorage.getItem("khatat_landing_theme");
+        if (th === "dark" || th === "light") h.setAttribute("data-theme", th);
       } catch (e) {}
       h.classList.add("pending");
       setTimeout(function () { h.classList.remove("pending"); }, 2500);
@@ -45,6 +46,8 @@
     <defs>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
       <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
       <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
       <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 5.2A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.6 3.5M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20"/></symbol>
       <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
@@ -55,8 +58,17 @@
   <main class="stage">
     <section class="auth-card" id="card" aria-labelledby="title">
 
-      <!-- ===== Dark Violet Showcase Panel ===== -->
+      <!-- ===== Royal Cobalt Fluted Showcase Panel ===== -->
       <aside class="art" aria-hidden="true">
+        <div class="art-flutes"></div>
+        <div class="art-halo"></div>
+        <div class="art-particles">
+          <span class="pt p1"></span>
+          <span class="pt p2"></span>
+          <span class="pt p3"></span>
+          <span class="pt p4"></span>
+        </div>
+
         <a href="index.html" class="art-brand" tabindex="-1">
           <img data-brand-logo="icon" src="../logo/logo2.png" alt="KHATAT" class="brand-img">
           <img data-brand-logo="text" src="../logo/text.png" alt="KHATAT" class="brand-wordmark">
@@ -66,46 +78,46 @@
           <svg class="scene" viewBox="0 0 420 320">
             <defs>
               <radialGradient id="artGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.38"/>
-                <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#4562FF" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#4562FF" stop-opacity="0"/>
               </radialGradient>
               <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#7C3AED"/>
-                <stop offset="100%" stop-color="#C084FC"/>
+                <stop offset="0%" stop-color="#4B68FF"/>
+                <stop offset="100%" stop-color="#5EEAD4"/>
               </linearGradient>
             </defs>
 
             <circle cx="210" cy="160" r="145" fill="url(#artGlow)"/>
 
             <g class="sh">
-              <rect x="64" y="64" width="248" height="172" rx="16" fill="#11101B" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
-              <rect x="64" y="64" width="248" height="30" rx="16" fill="rgba(255,255,255,0.03)"/>
-              <circle cx="84" cy="79" r="3.5" fill="rgba(255,255,255,0.22)"/>
-              <circle cx="96" cy="79" r="3.5" fill="rgba(255,255,255,0.22)"/>
-              <circle cx="108" cy="79" r="3.5" fill="rgba(255,255,255,0.22)"/>
-              <rect x="84" y="112" width="110" height="8" rx="4" fill="#A78BFA" opacity="0.85"/>
-              <rect x="84" y="130" width="176" height="7" rx="3.5" fill="rgba(255,255,255,0.18)"/>
-              <rect x="84" y="146" width="142" height="7" rx="3.5" fill="rgba(255,255,255,0.12)"/>
-              <rect x="84" y="172" width="204" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
+              <rect x="64" y="64" width="248" height="172" rx="16" fill="#08123F" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+              <rect x="64" y="64" width="248" height="30" rx="16" fill="rgba(255,255,255,0.05)"/>
+              <circle cx="84" cy="79" r="3.5" fill="rgba(255,255,255,0.28)"/>
+              <circle cx="96" cy="79" r="3.5" fill="rgba(255,255,255,0.28)"/>
+              <circle cx="108" cy="79" r="3.5" fill="rgba(255,255,255,0.28)"/>
+              <rect x="84" y="112" width="110" height="8" rx="4" fill="#60A5FA" opacity="0.9"/>
+              <rect x="84" y="130" width="176" height="7" rx="3.5" fill="rgba(255,255,255,0.2)"/>
+              <rect x="84" y="146" width="142" height="7" rx="3.5" fill="rgba(255,255,255,0.14)"/>
+              <rect x="84" y="172" width="204" height="8" rx="4" fill="rgba(255,255,255,0.1)"/>
               <rect x="84" y="172" width="148" height="8" rx="4" fill="url(#barGrad)"/>
-              <rect x="84" y="196" width="74" height="20" rx="10" fill="rgba(124,58,237,0.25)" stroke="rgba(167,139,250,0.4)"/>
-              <rect x="168" y="196" width="64" height="20" rx="10" fill="rgba(45,212,191,0.16)" stroke="rgba(45,212,191,0.35)"/>
+              <rect x="84" y="196" width="74" height="20" rx="10" fill="rgba(45,75,255,0.32)" stroke="rgba(96,165,250,0.5)"/>
+              <rect x="168" y="196" width="64" height="20" rx="10" fill="rgba(45,212,191,0.18)" stroke="rgba(94,234,212,0.45)"/>
             </g>
 
             <g class="sh">
-              <rect x="242" y="42" width="132" height="76" rx="14" fill="#171526" stroke="rgba(167,139,250,0.38)" stroke-width="1.2"/>
-              <circle cx="265" cy="66" r="10" fill="rgba(45,212,191,0.2)"/>
-              <path d="M261 66l3 3 6-6" stroke="#2DD4BF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="284" y="61" width="70" height="7" rx="3.5" fill="#E2E8F0" opacity="0.85"/>
-              <circle cx="265" cy="95" r="10" fill="rgba(124,58,237,0.25)"/>
-              <rect x="284" y="90" width="52" height="7" rx="3.5" fill="#9EA4BA" opacity="0.7"/>
+              <rect x="242" y="42" width="132" height="76" rx="14" fill="#0B1B66" stroke="rgba(96,165,250,0.45)" stroke-width="1.2"/>
+              <circle cx="265" cy="66" r="10" fill="rgba(45,212,191,0.22)"/>
+              <path d="M261 66l3 3 6-6" stroke="#5EEAD4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="284" y="61" width="70" height="7" rx="3.5" fill="#F2F5FF" opacity="0.9"/>
+              <circle cx="265" cy="95" r="10" fill="rgba(75,104,255,0.32)"/>
+              <rect x="284" y="90" width="52" height="7" rx="3.5" fill="#CBD4F2" opacity="0.75"/>
             </g>
 
             <g class="sh">
-              <rect x="44" y="212" width="128" height="46" rx="12" fill="#171526" stroke="rgba(167,139,250,0.35)" stroke-width="1.2"/>
-              <circle cx="67" cy="235" r="9" fill="#7C3AED"/>
-              <rect x="85" y="226" width="64" height="7" rx="3.5" fill="#F8FAFC" opacity="0.9"/>
-              <rect x="85" y="239" width="42" height="5" rx="2.5" fill="#2DD4BF" opacity="0.85"/>
+              <rect x="44" y="212" width="128" height="46" rx="12" fill="#0B1B66" stroke="rgba(96,165,250,0.42)" stroke-width="1.2"/>
+              <circle cx="67" cy="235" r="9" fill="#2D4BFF"/>
+              <rect x="85" y="226" width="64" height="7" rx="3.5" fill="#F8FAFC" opacity="0.92"/>
+              <rect x="85" y="239" width="42" height="5" rx="2.5" fill="#5EEAD4" opacity="0.9"/>
             </g>
           </svg>
 
@@ -120,7 +132,13 @@
       <div class="panel">
         <div class="panel-top">
           <a class="chip" href="index.html"><svg class="ico dir-arrow" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="back">Back to home</span></a>
-          <button type="button" class="chip" id="lang" aria-label="Switch language" data-i18n-aria="aria_lang"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span id="ll" lang="ar">العربية</span></button>
+          <div class="panel-actions">
+            <button type="button" class="chip icon-only-sm" id="themeToggle" aria-label="Toggle theme" data-i18n-aria="aria_theme" aria-pressed="false">
+              <svg class="ico theme-sun-ico" aria-hidden="true"><use href="#i-sun"/></svg>
+              <svg class="ico theme-moon-ico" aria-hidden="true"><use href="#i-moon"/></svg>
+            </button>
+            <button type="button" class="chip" id="lang" aria-label="Switch language" data-i18n-aria="aria_lang"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span id="ll" lang="ar">العربية</span></button>
+          </div>
         </div>
 
         <!-- Auth Login / Signup View -->
