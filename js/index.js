@@ -531,14 +531,16 @@
     setText(stageMetric, copy.metric);
     setText(stageTitle, copy.title);
     setText(stageCaption, copy.caption);
+    // Crossfade the stage copy on chapter change instead of swapping it in one frame.
     if (changed && window.gsap && !isReduced()) {
-      const visualBox = document.querySelector(".stage-visual-box");
-      if (visualBox) {
-        window.gsap.fromTo(
-          visualBox,
-          { opacity: 0.35, y: 10 },
-          { opacity: 1, y: 0, duration: 0.45, ease: "power2.out", overwrite: "auto" }
-        );
+      const textParts = [stageMetric, stageTitle, stageCaption].filter(Boolean);
+      window.gsap.fromTo(
+        textParts,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.07, overwrite: true }
+      );
+      if (stageIconOrb) {
+        window.gsap.fromTo(stageIconOrb, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out", overwrite: "auto" });
       }
     }
     if (updateBarWidth !== false && stageProgressFill) {
