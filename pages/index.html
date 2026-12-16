@@ -460,7 +460,7 @@
       </div>
     </section>
 
-    <!-- CHAPTER 3: PINNED SCROLLYTELLING 2.0 (Scroll-Scrubbed Narrative Journey) -->
+    <!-- CHAPTER 3: HORIZONTAL STORY DECK (Individual Right-to-Left Card Flow) -->
     <section class="section-block scrolly-section scrolly-scene" id="story">
       <div class="container">
         <div class="section-center-head reveal">
@@ -469,52 +469,54 @@
           <p class="section-sub line-reveal" data-i18n="storySub">Scroll to watch how KHATAT transforms daily chaos into steady mastery</p>
         </div>
 
-        <div class="scrolly-grid" id="scrollyGrid">
-          <div class="scrolly-chapters" id="scrollyChapters">
-            <article class="story-chapter is-active reveal" data-chapter="0">
-              <span class="chapter-num num-tab">01</span>
-              <h3 data-i18n="ch1Title">Clarity Before Action</h3>
-              <p data-i18n="ch1Desc">Map out your entire semester in minutes. Break heavy exams and lab deadlines into calm, bite-sized daily blocks so you always know what comes next.</p>
-            </article>
-
-            <article class="story-chapter reveal" style="--d:.08s" data-chapter="1">
-              <span class="chapter-num num-tab">02</span>
-              <h3 data-i18n="ch2Title">Flow-State Coding &amp; Notes</h3>
-              <p data-i18n="ch2Desc">Jump straight into C++, Python, or Web practice alongside your lecture summaries—zero tab-switching, zero setup friction, everything synced.</p>
-            </article>
-
-            <article class="story-chapter reveal" style="--d:.16s" data-chapter="2">
-              <span class="chapter-num num-tab">03</span>
-              <h3 data-i18n="ch3Title">Momentum That Compounds</h3>
-              <p data-i18n="ch3Desc">Every completed task fuels your streak, unlocks XP milestones and custom themes, and keeps you climbing the leaderboard with friends.</p>
-            </article>
-          </div>
-
-          <div class="scrolly-sticky-wrap">
-            <div class="scrolly-stage" id="scrollyStage">
-              <div class="stage-top-bar">
-                <span class="stage-badge num-tab" id="stageBadge">CHAPTER 01</span>
-                <div class="stage-dots" aria-hidden="true">
-                  <span class="s-dot active" data-dot="0"></span>
-                  <span class="s-dot" data-dot="1"></span>
-                  <span class="s-dot" data-dot="2"></span>
-                </div>
-              </div>
-
-              <div class="stage-visual-box">
-                <div class="stage-icon-orb" id="stageIconOrb">
-                  <i data-lucide="compass" class="feat-ico" aria-hidden="true"></i>
-                </div>
-                <strong class="stage-metric num-tab" id="stageMetric" dir="ltr">5 Views · 100% Sync</strong>
-                <h3 class="stage-title" id="stageTitle" data-i18n="ch1Title">Clarity Before Action</h3>
-                <p class="stage-caption" id="stageCaption" data-i18n="ch1Caption">Smart Planner aligns yearly goals with today's top priorities.</p>
-              </div>
-
-              <div class="stage-progress-track">
-                <div class="stage-progress-fill" id="stageProgressFill" style="width: 33%"></div>
-              </div>
+        <div class="story-deck" id="storyDeck">
+          <article class="story-card" data-story-card="0">
+            <div class="story-card-top">
+              <span class="story-card-num num-tab">01</span>
+              <span class="story-card-metric num-tab" data-i18n="ch1Metric">5 Views · 100% Sync</span>
             </div>
-          </div>
+            <div class="story-card-orb">
+              <i data-lucide="compass" class="feat-ico" aria-hidden="true"></i>
+            </div>
+            <h3 data-i18n="ch1Title">Clarity Before Action</h3>
+            <p data-i18n="ch1Desc">Map out your entire semester in minutes. Break heavy exams and lab deadlines into calm, bite-sized daily blocks so you always know what comes next.</p>
+            <div class="story-card-foot">
+              <span class="story-card-caption" data-i18n="ch1Caption">Smart Planner aligns yearly goals with today's top priorities.</span>
+              <div class="story-card-bar" aria-hidden="true"><i style="width: 33%"></i></div>
+            </div>
+          </article>
+
+          <article class="story-card story-card-featured" data-story-card="1">
+            <div class="story-card-top">
+              <span class="story-card-num num-tab">02</span>
+              <span class="story-card-metric num-tab" data-i18n="ch2Metric">144+ Labs · Zero Setup</span>
+            </div>
+            <div class="story-card-orb">
+              <i data-lucide="code-2" class="feat-ico" aria-hidden="true"></i>
+            </div>
+            <h3 data-i18n="ch2Title">Flow-State Coding &amp; Notes</h3>
+            <p data-i18n="ch2Desc">Jump straight into C++, Python, or Web practice alongside your lecture summaries—zero tab-switching, zero setup friction, everything synced.</p>
+            <div class="story-card-foot">
+              <span class="story-card-caption" data-i18n="ch2Caption">Run C++, Python, and Web practice right beside your lecture notes.</span>
+              <div class="story-card-bar" aria-hidden="true"><i style="width: 66%"></i></div>
+            </div>
+          </article>
+
+          <article class="story-card" data-story-card="2">
+            <div class="story-card-top">
+              <span class="story-card-num num-tab">03</span>
+              <span class="story-card-metric num-tab" data-i18n="ch3Metric">XP · Streaks · Ranks</span>
+            </div>
+            <div class="story-card-orb">
+              <i data-lucide="trending-up" class="feat-ico" aria-hidden="true"></i>
+            </div>
+            <h3 data-i18n="ch3Title">Momentum That Compounds</h3>
+            <p data-i18n="ch3Desc">Every completed task fuels your streak, unlocks XP milestones and custom themes, and keeps you climbing the leaderboard with friends.</p>
+            <div class="story-card-foot">
+              <span class="story-card-caption" data-i18n="ch3Caption">Turn daily consistency into streaks, levels, and friendly competition.</span>
+              <div class="story-card-bar" aria-hidden="true"><i style="width: 100%"></i></div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
