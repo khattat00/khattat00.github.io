@@ -482,6 +482,21 @@
     if (el && el.textContent !== value) el.textContent = value;
   }
 
+  function applyStageContent(item, copy, updateBarWidth) {
+    setText(stageBadge, copy.badge);
+    setText(stageMetric, copy.metric);
+    setText(stageTitle, copy.title);
+    setText(stageCaption, copy.caption);
+    if (updateBarWidth !== false && stageProgressFill) {
+      stageProgressFill.style.width = item.progress;
+    }
+    if (stageIconOrb) {
+      stageIconOrb.dataset.init = "1";
+      stageIconOrb.innerHTML = `<i data-lucide="${item.icon}" class="feat-ico" aria-hidden="true"></i>`;
+      refreshIcons();
+    }
+  }
+
   function setStoryChapter(idx, updateBarWidth) {
     const safeIdx = Math.max(0, Math.min(STORY_CHAPTERS.length - 1, Number(idx) || 0));
     const changed = safeIdx !== activeChapter;
@@ -498,29 +513,34 @@
       });
     }
 
-    setText(stageBadge, copy.badge);
-    setText(stageMetric, copy.metric);
-    setText(stageTitle, copy.title);
-    setText(stageCaption, copy.caption);
-    // Crossfade the stage copy on chapter change instead of swapping it in one frame.
     if (changed && window.gsap && !isReduced()) {
-      const textParts = [stageMetric, stageTitle, stageCaption].filter(Boolean);
-      window.gsap.fromTo(
-        textParts,
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.07, overwrite: true }
-      );
-      if (stageIconOrb) {
-        window.gsap.fromTo(stageIconOrb, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out", overwrite: "auto" });
-      }
-    }
-    if (updateBarWidth !== false && stageProgressFill) {
-      stageProgressFill.style.width = item.progress;
-    }
-    if (stageIconOrb && (changed || !stageIconOrb.dataset.init)) {
-      stageIconOrb.dataset.init = "1";
-      stageIconOrb.innerHTML = `<i data-lucide="${item.icon}" class="feat-ico" aria-hidden="true"></i>`;
-      refreshIcons();
+      const stageParts = [stageIconOrb, stageBadge, stageMetric, stageTitle, stageCaption].filter(Boolean);
+      window.gsap.killTweensOf(stageParts);
+      window.gsap.to(stageParts, {
+        x: -54,
+        opacity: 0,
+        duration: 0.2,
+        ease: "power2.in",
+        stagger: 0.02,
+        force3D: false,
+        onComplete: () => {
+          applyStageContent(item, copy, updateBarWidth);
+          window.gsap.fromTo(
+            stageParts,
+            { x: 64, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.45,
+              ease: "power3.out",
+              stagger: 0.055,
+              force3D: false
+            }
+          );
+        }
+      });
+    } else {
+      applyStageContent(item, copy, updateBarWidth);
     }
   }
 
@@ -1061,8 +1081,48 @@
           });
         }
 
-        // Pinned Scrollytelling 2.0 Journey (#story)
+        // Pinned Scrollytelling 2.0 Journey (#story) — Enter from Right, Exit to Left
+        const scrollySection = document.getElementById("story");
         const scrollyGrid = document.getElementById("scrollyGrid");
+        if (scrollySection && scrollyGrid) {
+          const scrollyPanels = scrollyGrid.querySelectorAll(".scrolly-chapters, .scrolly-sticky-wrap");
+          gsap.fromTo(
+            scrollyPanels,
+            { x: 90, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              ease: "power2.out",
+              stagger: 0.08,
+              force3D: false,
+              scrollTrigger: {
+                trigger: scrollySection,
+                start: "top 92%",
+                end: "top 28%",
+                scrub: 0.55
+              }
+            }
+          );
+          gsap.fromTo(
+            scrollyPanels,
+            { x: 0, opacity: 1 },
+            {
+              x: -90,
+              opacity: 0,
+              ease: "power2.in",
+              stagger: 0.06,
+              immediateRender: false,
+              force3D: false,
+              scrollTrigger: {
+                trigger: scrollySection,
+                start: "bottom 55%",
+                end: "bottom 5%",
+                scrub: 0.55
+              }
+            }
+          );
+        }
+
         if (scrollyGrid && storyChapters.length === 3) {
           ScrollTrigger.create({
             trigger: scrollyGrid,
