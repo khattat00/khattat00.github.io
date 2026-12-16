@@ -1009,7 +1009,6 @@
           gsap.to(heroCopy, {
             y: -36,
             opacity: 0.3,
-            scale: 0.97,
             ease: "none",
             scrollTrigger: {
               trigger: "#top",
@@ -1022,7 +1021,6 @@
 
         if (heroCenterFrame) {
           gsap.to(heroCenterFrame, {
-            scale: 1.03,
             y: -18,
             ease: "none",
             scrollTrigger: {
@@ -1080,34 +1078,8 @@
                 const w = `${Math.max(12, Math.round(p * 100))}%`;
                 if (stageProgressFill.style.width !== w) stageProgressFill.style.width = w;
               }
-              if (stageVisualBoxEl) {
-                const ry = ((p - 0.5) * 16).toFixed(2);
-                const rx = (Math.sin(p * Math.PI) * -5).toFixed(2);
-                stageVisualBoxEl.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-              }
-              if (stageIconOrb) {
-                const rot = Math.round((p - 0.5) * 14);
-                const scl = 1 + Math.sin(p * Math.PI) * 0.08;
-                stageIconOrb.style.transform = `scale(${scl.toFixed(3)}) rotate(${rot}deg)`;
-              }
             }
           });
-        }
-
-        // 3D depth: hero triptych tilts back in space as you leave the hero.
-        const heroTriptych = document.getElementById("heroStage");
-        if (heroTriptych) {
-          gsap.fromTo(
-            heroTriptych,
-            { rotateX: 0, rotateY: 0, z: 0 },
-            {
-              rotateX: 12,
-              rotateY: -6,
-              z: -120,
-              ease: "none",
-              scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: 0.8 }
-            }
-          );
         }
 
         // 3D page fold: each section container rolls in from slightly below and
@@ -1116,9 +1088,8 @@
         gsap.utils.toArray(".section-block:not(.scrolly-section) > .container").forEach((box) => {
           gsap.fromTo(
             box,
-            { rotateX: 4, y: 40, transformOrigin: "50% 0%" },
+            { y: 40 },
             {
-              rotateX: 0,
               y: 0,
               ease: "none",
               scrollTrigger: { trigger: box, start: "top 100%", end: "top 40%", scrub: 0.8 }
@@ -1131,9 +1102,8 @@
         if (quoteBox) {
           gsap.fromTo(
             quoteBox,
-            { scale: 0.94, opacity: 0.75 },
+            { opacity: 0.75 },
             {
-              scale: 1,
               opacity: 1,
               ease: "none",
               scrollTrigger: {
