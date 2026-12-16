@@ -967,17 +967,12 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
   border-radius: var(--r-lg);
   padding: 28px 26px;
   box-shadow: var(--shadow-card);
-  opacity: 0.56;
-  transform: scale(0.985);
   cursor: pointer;
-  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+  transition: border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
-.story-chapter:hover { opacity: 0.88; }
+.story-chapter:hover { border-color: var(--border-strong); }
 .story-chapter.is-active {
-  opacity: 1;
-  transform: scale(1);
   border-color: var(--cobalt);
-  border-inline-start: 4px solid var(--cobalt);
   box-shadow: var(--shadow-lift);
 }
 
@@ -1007,6 +1002,7 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
 .scrolly-sticky-wrap { position: sticky; top: 96px; }
 
 .scrolly-stage {
+  min-height: min(600px, 74vh);
   border-radius: var(--r-xl);
   padding: 28px;
   background: linear-gradient(155deg, #06168C 0%, #1F44E0 100%);
@@ -1039,8 +1035,10 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
   padding-block: 14px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
   gap: 12px;
+  flex: 1;
 }
 
 .stage-icon-orb {
@@ -1165,8 +1163,13 @@ html[dir="rtl"] .feature-card:hover .card-link .ui-ico { transform: translateX(-
 .reveal.is-scrubbed { transition: opacity 0.8s var(--ease) var(--d, 0s), transform 0.8s var(--ease) var(--d, 0s); }
 /* .reveal.in sets transform: none, which would otherwise cancel the card hover lift. */
 .feature-card.reveal.in:hover { transform: translateY(-5px); }
-.story-chapter.reveal.in { opacity: 0.56; transform: scale(0.985); }
-.story-chapter.reveal.in.is-active { opacity: 1; transform: scale(1); }
+/* Keep the entrance fade and delay, but do not let it delay the active-state change. */
+.story-chapter.reveal.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.8s var(--ease) var(--d, 0s), transform 0.8s var(--ease) var(--d, 0s),
+              border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
 
 .footer-bar { padding-block: 30px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); background: var(--surface); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
