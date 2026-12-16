@@ -151,12 +151,23 @@ html[dir="rtl"] .dir-arrow { transform: scaleX(-1); }
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-block: 0.12em 0.08em;
+  margin-block: -0.12em -0.08em;
 }
 .word-inner {
   display: inline-block;
   will-change: transform, opacity;
+}
+
+/* Hero intro: headline words rise through their masks once on first load.
+   The base state is fully visible, so reduced motion and no-JS never hide the headline. */
+html:not(.intro-done) .hero-title .word-inner {
+  animation: wordRise 1s var(--ease) both;
+  animation-delay: calc(0.32s + var(--i, 0) * 0.07s);
+}
+@keyframes wordRise {
+  from { transform: translate3d(0, 110%, 0); opacity: 0; }
+  to   { transform: none; opacity: 1; }
 }
 
 .container {
@@ -432,6 +443,20 @@ html[dir="rtl"] .rail-tip { transform: translateY(-50%) translateX(-6px); }
   overflow: hidden;
 }
 
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 42% at 50% 34%, rgba(96, 165, 250, 0.24), transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+  animation: heroAtmos 2.4s var(--ease) 0.1s both;
+}
+@keyframes heroAtmos {
+  from { opacity: 0; transform: scale(1.08); }
+  to   { opacity: 1; transform: none; }
+}
+
 .hero-flutes {
   position: absolute;
   inset: 0;
@@ -649,6 +674,17 @@ html[dir="rtl"] .btn-cta-pill:hover .cta-arrow-circle { transform: translateX(-3
 /* ---------------------------------------------------------------------
    7. 3-CARD FLOATING TRIPTYCH + FAUX 3D LEVITATION
    --------------------------------------------------------------------- */
+/* Hero preview settles into place after the copy. The individual translate and scale
+   properties are animated (not transform), and `backwards` fill means the animation
+   releases control once it ends, so GSAP and parallax resume unchanged. */
+@keyframes heroSettle {
+  from { opacity: 0; translate: 0 48px; scale: 0.965; }
+  to   { opacity: 1; translate: 0 0;    scale: 1; }
+}
+.hero-triptych .stage-left  { animation: heroSettle 1.2s var(--ease) 0.42s backwards; }
+.hero-app-frame             { animation: heroSettle 1.3s var(--ease) 0.52s backwards; }
+.hero-triptych .stage-right { animation: heroSettle 1.2s var(--ease) 0.62s backwards; }
+
 .hero-triptych {
   width: 100%;
   margin-top: clamp(32px, 5vw, 50px);
@@ -1244,6 +1280,10 @@ html[data-motion="reduce"] .hero-radial,
 html[data-motion="reduce"] .hero-particles .pt,
 html[data-motion="reduce"] .anim-pulse-soft { animation: none !important; }
 html[data-motion="reduce"] .svg-draw-path { stroke-dashoffset: 0; animation: none; }
+html[data-motion="reduce"] .hero-section::before,
+html[data-motion="reduce"] .hero-triptych > *,
+html[data-motion="reduce"] .hero-app-frame,
+html[data-motion="reduce"] .hero-title .word-inner { animation: none !important; }
 html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: var(--w); }
 
 @media print {
