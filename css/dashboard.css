@@ -2036,7 +2036,7 @@ html.modal-open .pill i::after { animation-play-state: paused; }
 }
 
 
-/* ---------- Monthly Habit & Productivity Tracker (Analytics) ---------- */
+/* ---------- Monthly Habit & Productivity Tracker (Habits) ---------- */
 .ht-wrap {
   --ht-ok: var(--ok, #1fa463);
   --ht-curve: var(--coral, #e63946);
