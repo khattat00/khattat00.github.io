@@ -1822,6 +1822,7 @@
         '</div>' +
       '</div>';
     }).join('') : emptyOrSearch('No habits yet — add your first one', 'لا توجد عادات بعد — أضف أول عادة');
+    renderHabitTracker();
   }
 
   /* ---------- Focus timer ---------- */
@@ -2112,7 +2113,6 @@
     $('anSmartList').innerHTML = advice.map(function(i){
       return '<div class="db-pop-item ' + (i.type === 'warn' ? 'warn' : '') + '"><strong>' + esc(i.title) + '</strong><small>' + esc(i.text) + '</small></div>';
     }).join('');
-    renderHabitTracker();
   }
 
   /* ==================== 9B. MONTHLY HABIT & PRODUCTIVITY TRACKER ==================== */
