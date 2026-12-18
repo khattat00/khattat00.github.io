@@ -2311,6 +2311,16 @@
     }
     h += '<td class="tt num-tab">' + Math.round(c.pct * 100) + '%</td></tr></tfoot></table>';
     $('htGrid').innerHTML = h;
+    if (isCur && window.innerWidth <= 640){
+      var todayTh = $('htGrid').querySelector('th.today');
+      if (todayTh){
+        var scEl = $('htGrid');
+        var targetLeft = todayTh.offsetLeft - Math.round(scEl.clientWidth / 2);
+        if (Math.abs(scEl.scrollLeft) < 4){
+          scEl.scrollLeft = targetLeft;
+        }
+      }
+    }
   }
 
   function renderReviews(){
