@@ -569,6 +569,46 @@ document.documentElement.classList.add('js');
             <div id="anSmartList"></div>
           </div>
         </div>
+
+        <!-- Monthly Habit & Productivity Tracker -->
+        <div class="ht-wrap" id="htSection">
+          <div class="card ht-head">
+            <div class="ht-head-title">
+              <h2 data-i18n="ht.title">Habit & Productivity Tracker</h2>
+              <small data-i18n="ht.sub">Click any day to mark it done — curve and stats update instantly</small>
+            </div>
+            <div class="ht-nav">
+              <button type="button" class="ht-nb" id="htPrev" data-i18n="ht.prev">Prev</button>
+              <b id="htMonthLabel" class="num-tab"></b>
+              <button type="button" class="ht-nb" id="htNext" data-i18n="ht.next">Next</button>
+              <button type="button" class="ht-nb" id="htToday" data-i18n="ht.today">Today</button>
+            </div>
+          </div>
+
+          <div class="ht-top">
+            <aside class="card ht-side">
+              <input id="htName" type="text" data-i18n-ph="ht.namePh" data-i18n-aria="ht.nameAria" placeholder="Your name here" aria-label="Your name">
+              <div class="ht-stats" id="htStats"></div>
+              <label for="htNotes" class="ht-notes-lbl" data-i18n="ht.notesLbl">Monthly Goal / Notes</label>
+              <textarea id="htNotes" data-i18n-ph="ht.notesPh" placeholder="Write your monthly goal here..."></textarea>
+            </aside>
+            <div class="card ht-chart">
+              <div class="db-ch"><h2 data-i18n="ht.chartTitle">Daily Completion Curve</h2></div>
+              <div id="htChart"></div>
+            </div>
+          </div>
+
+          <div class="card ht-gc">
+            <div class="ht-gh">
+              <h2 data-i18n="ht.myHabits">My Habits</h2>
+              <div class="ht-add">
+                <input id="htNewHabit" type="text" data-i18n-ph="ht.newPh" data-i18n-aria="ht.newAria" placeholder="Type a new habit" aria-label="New habit">
+                <button type="button" id="htAddBtn" data-i18n="ht.addBtn">Add</button>
+              </div>
+            </div>
+            <div class="ht-sc" id="htGrid"></div>
+          </div>
+        </div>
       </section>
 
       <!-- ================= VIEW 7: REVIEWS ================= -->
