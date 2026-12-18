@@ -31,7 +31,8 @@
       "fm.pomo":"Pomodoro (25m)","fm.deep":"Deep Work (50m)","fm.short":"Short Break (5m)","fm.long":"Long Break (15m)","focus.history":"Focus Sessions Log",
       "an.title":"Performance Analytics","ah.daily":"Daily","ah.weekly":"Weekly","ah.monthly":"Monthly","ah.yearly":"Yearly","an.cats":"Category Breakdown","an.planVsActual":"Planned vs Actual Time","an.habits":"Consistency & Weekly Trend","an.insights":"Smart Insights",
       "rev.daily":"Daily Review","rev.q1":"What went well today?","rev.q2":"What blocked me & how to improve tomorrow?","rev.saveDaily":"Save Daily Review (+25 XP)",
-      "rev.weekly":"Weekly Review","rev.wq1":"Biggest win this week:","rev.wq2":"Top 3 priorities for next week:","rev.wq3":"Plan adjustments:","rev.saveWeekly":"Save Weekly Review (+50 XP)"
+      "rev.weekly":"Weekly Review","rev.wq1":"Biggest win this week:","rev.wq2":"Top 3 priorities for next week:","rev.wq3":"Plan adjustments:","rev.saveWeekly":"Save Weekly Review (+50 XP)",
+      "ht.title":"Habit & Productivity Tracker","ht.sub":"Click any day to mark it done — curve and stats update instantly","ht.prev":"Prev","ht.next":"Next","ht.today":"Today","ht.namePh":"Your name here","ht.nameAria":"Your name","ht.notesLbl":"Monthly Goal / Notes","ht.notesPh":"Write your monthly goal here...","ht.chartTitle":"Daily Completion Curve","ht.myHabits":"My Habits","ht.newPh":"Type a new habit","ht.newAria":"New habit","ht.addBtn":"Add"
     },
     ar: {
       "skip":"انتقل إلى المحتوى","nav.command":"القائمة","nav.dashboard":"الرئيسية","nav.planner":"المخطط الذكي","nav.goals":"الأهداف (SMART)",
@@ -61,7 +62,8 @@
       "fm.pomo":"بومودورو (25 د)","fm.deep":"عمل عميق (50 د)","fm.short":"راحة قصيرة (5 د)","fm.long":"راحة طويلة (15 د)","focus.history":"سجل جلسات التركيز",
       "an.title":"تحليلات الأداء","ah.daily":"يومي","ah.weekly":"أسبوعي","ah.monthly":"شهري","ah.yearly":"سنوي","an.cats":"توزيع التصنيفات","an.planVsActual":"الوقت المخطط مقابل الفعلي","an.habits":"الالتزام والمنحنى الأسبوعي","an.insights":"رؤى ذكية للأسبوع القادم",
       "rev.daily":"المراجعة اليومية","rev.q1":"ما الذي أنجزته بشكل جيد اليوم؟","rev.q2":"ما الذي عطلني وكيف أتفاداه غداً؟","rev.saveDaily":"حفظ المراجعة اليومية (⁦+25⁩ نقطة)",
-      "rev.weekly":"المراجعة الأسبوعية","rev.wq1":"أهم إنجاز في الأسبوع:","rev.wq2":"أهم 3 أولويات للأسبوع القادم:","rev.wq3":"تعديلات الخطة:","rev.saveWeekly":"حفظ المراجعة الأسبوعية (⁦+50⁩ نقطة)"
+      "rev.weekly":"المراجعة الأسبوعية","rev.wq1":"أهم إنجاز في الأسبوع:","rev.wq2":"أهم 3 أولويات للأسبوع القادم:","rev.wq3":"تعديلات الخطة:","rev.saveWeekly":"حفظ المراجعة الأسبوعية (⁦+50⁩ نقطة)",
+      "ht.title":"متتبع العادات والإنتاجية","ht.sub":"اضغط على خانة اليوم لتعلّمها أو تلغي العلامة — يتحدث المنحنى والإحصائيات فورًا","ht.prev":"السابق","ht.next":"التالي","ht.today":"اليوم","ht.namePh":"اسمك هنا","ht.nameAria":"الاسم","ht.notesLbl":"هدف الشهر / ملاحظات","ht.notesPh":"اكتب هدفك هنا...","ht.chartTitle":"منحنى الإنجاز اليومي","ht.myHabits":"عاداتي","ht.newPh":"اكتب عادة جديدة","ht.newAria":"عادة جديدة","ht.addBtn":"إضافة"
     }
   };
 
@@ -411,7 +413,8 @@
       dailyReviews: [],
       weeklyReviews: [],
       smartPlans: [],
-      orConfig: { startDate: TODAY, endDate: isoDate(6), planMode: "hours", dailyHours: 4, dailyTasks: 3, startHour: "09:00", strategy: "balanced" }
+      orConfig: { startDate: TODAY, endDate: isoDate(6), planMode: "hours", dailyHours: 4, dailyTasks: 3, startHour: "09:00", strategy: "balanced" },
+      habitTracker: { name: "", notes: "", habits: [], checks: {} }
     };
   }
 
@@ -421,6 +424,13 @@
     if (typeof s.updatedAt !== 'number') s.updatedAt = 0;
     s.user = Object.assign({}, d.user, s.user || {});
     s.orConfig = Object.assign({}, d.orConfig, s.orConfig || {});
+    if (!s.habitTracker || typeof s.habitTracker !== 'object') {
+      s.habitTracker = { name: '', notes: '', habits: [], checks: {} };
+    }
+    if (typeof s.habitTracker.name !== 'string') s.habitTracker.name = '';
+    if (typeof s.habitTracker.notes !== 'string') s.habitTracker.notes = '';
+    if (!Array.isArray(s.habitTracker.habits)) s.habitTracker.habits = [];
+    if (!s.habitTracker.checks || typeof s.habitTracker.checks !== 'object') s.habitTracker.checks = {};
     s.week = Object.assign({}, d.week, s.week || {});
     ['categories', 'goals', 'tasks', 'habits', 'focusSessions', 'dailyReviews', 'weeklyReviews', 'smartPlans'].forEach(function(k){
       if (!Array.isArray(s[k])) s[k] = d[k];
@@ -2102,6 +2112,205 @@
     $('anSmartList').innerHTML = advice.map(function(i){
       return '<div class="db-pop-item ' + (i.type === 'warn' ? 'warn' : '') + '"><strong>' + esc(i.title) + '</strong><small>' + esc(i.text) + '</small></div>';
     }).join('');
+    renderHabitTracker();
+  }
+
+  /* ==================== 9B. MONTHLY HABIT & PRODUCTIVITY TRACKER ==================== */
+  var HT_MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var HT_MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var HT_WD_AR = ['ح','ن','ث','ر','خ','ج','س'];
+  var HT_WD_EN = ['S','M','T','W','T','F','S'];
+  var HT_SUG_AR = ['شرب مياه','رياضة 30 دقيقة','قراءة','أذكار','النوم بدري','تركيز عميق ساعتين'];
+  var HT_SUG_EN = ['Drink water','30m workout','Reading','Adhkar','Sleep early','2h deep work'];
+  var htNow = new Date();
+  var htY = htNow.getFullYear(), htM = htNow.getMonth(), htDel = null, htDelTimer = 0, htMigrated = false;
+
+  function htEnsure(){
+    if (!state.habitTracker || typeof state.habitTracker !== 'object'){
+      state.habitTracker = { name: '', notes: '', habits: [], checks: {} };
+    }
+    if (!htMigrated){
+      htMigrated = true;
+      if (!state.habitTracker.habits.length && !Object.keys(state.habitTracker.checks || {}).length){
+        try {
+          var legacy = localStorage.getItem('habit-tracker-v1');
+          if (legacy){
+            var parsed = JSON.parse(legacy);
+            if (parsed && typeof parsed === 'object'){
+              if (typeof parsed.name === 'string' && !state.habitTracker.name) state.habitTracker.name = parsed.name;
+              if (typeof parsed.notes === 'string' && !state.habitTracker.notes) state.habitTracker.notes = parsed.notes;
+              if (Array.isArray(parsed.habits) && parsed.habits.length) state.habitTracker.habits = parsed.habits;
+              if (parsed.checks && typeof parsed.checks === 'object') state.habitTracker.checks = parsed.checks;
+              saveState();
+            }
+          }
+        } catch (e){}
+      }
+    }
+    return state.habitTracker;
+  }
+
+  function htYm(){ return htY + '-' + htM; }
+  function htDaysInMonth(){ return new Date(htY, htM + 1, 0).getDate(); }
+  function htElapsed(){
+    var a = htY * 12 + htM, b = htNow.getFullYear() * 12 + htNow.getMonth();
+    return a < b ? htDaysInMonth() : (a === b ? htNow.getDate() : 0);
+  }
+  function htGot(hid, d){
+    var ht = htEnsure();
+    var mObj = ht.checks[htYm()];
+    return !!(mObj && Array.isArray(mObj[hid]) && mObj[hid].indexOf(d) > -1);
+  }
+  function htToggle(hid, d){
+    var ht = htEnsure();
+    var key = htYm();
+    ht.checks[key] = ht.checks[key] || {};
+    var arr = ht.checks[key][hid] = Array.isArray(ht.checks[key][hid]) ? ht.checks[key][hid] : [];
+    var idx = arr.indexOf(d);
+    if (idx < 0) arr.push(d); else arr.splice(idx, 1);
+    saveState();
+    renderHabitTracker();
+  }
+  function htAddHabit(text){
+    var tName = String(text || '').trim();
+    if (!tName) return;
+    var ht = htEnsure();
+    ht.habits.push({ id: 'h' + Date.now() + Math.floor(Math.random() * 999), name: tName });
+    saveState();
+    renderHabitTracker();
+  }
+  function htCalc(){
+    var ht = htEnsure(), e = htElapsed(), H = ht.habits, daily = [], tot = 0;
+    for (var d = 1; d <= e; d++){
+      var c = 0;
+      for (var i = 0; i < H.length; i++){ if (htGot(H[i].id, d)) c++; }
+      tot += c;
+      daily.push(H.length ? c / H.length : 0);
+    }
+    var run = 0, best = 0;
+    daily.forEach(function(p){ run = p === 1 ? run + 1 : 0; best = Math.max(best, run); });
+    var top = '-', mx = 0;
+    H.forEach(function(h){
+      var c = 0;
+      for (var d = 1; d <= e; d++){ if (htGot(h.id, d)) c++; }
+      if (c > mx){ mx = c; top = h.name; }
+    });
+    var poss = H.length * e;
+    return { daily: daily, tot: tot, poss: poss, pct: poss ? tot / poss : 0, perfect: daily.filter(function(p){ return p === 1; }).length, best: best, top: top };
+  }
+  function htSmooth(p){
+    if (p.length < 2) return '';
+    function cl(y){ return Math.min(190, Math.max(20, y)); }
+    var s = 'M' + p[0][0].toFixed(1) + ',' + p[0][1].toFixed(1);
+    for (var i = 0; i < p.length - 1; i++){
+      var a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c;
+      var cx1 = b[0] + (c[0] - a[0]) / 6, cy1 = cl(b[1] + (c[1] - a[1]) / 6);
+      var cx2 = c[0] - (d[0] - b[0]) / 6, cy2 = cl(c[1] - (d[1] - b[1]) / 6);
+      s += ' C' + cx1.toFixed(1) + ',' + cy1.toFixed(1) + ' ' + cx2.toFixed(1) + ',' + cy2.toFixed(1) + ' ' + c[0].toFixed(1) + ',' + c[1].toFixed(1);
+    }
+    return s;
+  }
+  function htChartSvg(daily){
+    var ht = htEnsure(), n = htDaysInMonth(), isAr = lang === 'ar';
+    var W = 640, Lpad = isAr ? 14 : 44, Rpad = isAr ? 44 : 14, T = 20, B = 190;
+    function x(d){
+      if (isAr) return W - Rpad - ((d - 1) / Math.max(1, n - 1)) * (W - Lpad - Rpad);
+      return Lpad + ((d - 1) / Math.max(1, n - 1)) * (W - Lpad - Rpad);
+    }
+    function y(p){ return B - p * (B - T); }
+    var g = '';
+    [0, 0.5, 1].forEach(function(p){
+      var ly = y(p);
+      var lx1 = isAr ? Lpad : Lpad - 6;
+      var lx2 = isAr ? W - Rpad + 6 : W - Rpad;
+      var tx = isAr ? W - Rpad + 10 : Lpad - 10;
+      var anchor = isAr ? 'start' : 'end';
+      g += '<line x1="' + lx1 + '" x2="' + lx2 + '" y1="' + ly + '" y2="' + ly + '" stroke="var(--bd)" stroke-dasharray="' + (p === 0 ? 'none' : '3 3') + '"/>' +
+           '<text x="' + tx + '" y="' + (ly + 4) + '" font-size="11" text-anchor="' + anchor + '" fill="var(--tx2)">' + Math.round(p * 100) + '%</text>';
+    });
+    for (var d = 1; d <= n; d += (d === 1 ? 4 : 5)){
+      g += '<text x="' + x(d).toFixed(1) + '" y="212" font-size="11" text-anchor="middle" fill="var(--tx2)">' + d + '</text>';
+    }
+    if (!ht.habits.length || !daily.length){
+      return '<svg viewBox="0 0 ' + W + ' 220" role="img" aria-label="' + esc(L('Daily Completion Curve', 'منحنى الإنجاز اليومي')) + '">' + g +
+        '<text x="' + (W / 2) + '" y="110" text-anchor="middle" fill="var(--tx2)" font-size="13.5">' +
+        esc(L('Add a habit and check your first day to see the curve here', 'أضف عادة وعلّم أول يوم، وهيظهر المنحنى هنا')) +
+        '</text></svg>';
+    }
+    var pts = daily.map(function(v, i){ return [x(i + 1), y(v)]; });
+    var path = htSmooth(pts);
+    var area = path ? (path + ' L' + pts[pts.length - 1][0].toFixed(1) + ',' + B + ' L' + pts[0][0].toFixed(1) + ',' + B + 'Z') : '';
+    var dots = pts.map(function(q, i){
+      var label = L('Day ', 'يوم ') + (i + 1) + ': ' + Math.round(daily[i] * 100) + '%';
+      return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.6" fill="var(--ht-curve)"><title>' + esc(label) + '</title></circle>';
+    }).join('');
+    return '<svg viewBox="0 0 ' + W + ' 220" role="img" aria-label="' + esc(L('Daily Completion Curve', 'منحنى الإنجاز اليومي')) + '">' + g +
+      (area ? '<path d="' + area + '" fill="var(--ht-curve)" opacity=".12"/>' : '') +
+      (path ? '<path d="' + path + '" fill="none" stroke="var(--ht-curve)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' : '') +
+      dots + '</svg>';
+  }
+  function renderHabitTracker(){
+    if (!$('htSection') || !$('htGrid')) return;
+    htNow = new Date();
+    var ht = htEnsure(), n = htDaysInMonth(), e = htElapsed(), c = htCalc();
+    var isCur = (htY === htNow.getFullYear() && htM === htNow.getMonth());
+    var isAr = lang === 'ar';
+    var months = isAr ? HT_MONTHS_AR : HT_MONTHS_EN;
+    var wds = isAr ? HT_WD_AR : HT_WD_EN;
+    var sugs = isAr ? HT_SUG_AR : HT_SUG_EN;
+
+    if ($('htMonthLabel')) $('htMonthLabel').textContent = months[htM] + ' ' + htY;
+    if ($('htName') && document.activeElement !== $('htName')) $('htName').value = ht.name || '';
+    if ($('htNotes') && document.activeElement !== $('htNotes')) $('htNotes').value = ht.notes || '';
+
+    if ($('htStats')){
+      var pctTxt = Math.round(c.pct * 100) + '%';
+      $('htStats').innerHTML =
+        '<div class="ht-st big"><small>' + L('Completion Rate', 'نسبة الإنجاز') + '</small><b class="num-tab">' + pctTxt + '</b></div>' +
+        '<div class="ht-st"><small>' + L('Completed', 'عدد الإنجازات') + '</small><b class="num-tab">' + c.tot + ' ' + L('of', 'من') + ' ' + c.poss + '</b></div>' +
+        '<div class="ht-st"><small>' + L('Perfect Days', 'أيام كاملة') + '</small><b class="num-tab">' + c.perfect + '</b></div>' +
+        '<div class="ht-st"><small>' + L('Best Streak', 'أطول سلسلة') + '</small><b class="num-tab">' + c.best + ' ' + L('d', 'يوم') + '</b></div>' +
+        '<div class="ht-st"><small>' + L('Top Habit', 'أقوى عادة') + '</small><b style="font-size:.9rem" title="' + esc(c.top) + '">' + esc(c.top) + '</b></div>';
+    }
+    if ($('htChart')) $('htChart').innerHTML = htChartSvg(c.daily);
+
+    if (!ht.habits.length){
+      $('htGrid').innerHTML = '<div class="ht-empty"><p>' +
+        esc(L('Start by adding your first habit, or pick a suggestion:', 'ابدأ بإضافة أول عادة، أو اختر من الاقتراحات:')) +
+        '</p><div class="ht-chips">' +
+        sugs.map(function(s){ return '<button type="button" class="ht-chip" data-ht-s="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') +
+        '</div></div>';
+      return;
+    }
+
+    var checkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+    var h = '<table><thead><tr><th class="hn">' + esc(L('Habit', 'العادة')) + '</th>';
+    for (var d = 1; d <= n; d++){
+      var wd = new Date(htY, htM, d).getDay();
+      h += '<th class="' + (isCur && d === htNow.getDate() ? 'today' : '') + '">' + d + '<small>' + wds[wd] + '</small></th>';
+    }
+    h += '<th>' + esc(L('Done', 'المنجز')) + '</th></tr></thead><tbody>';
+
+    ht.habits.forEach(function(b){
+      var cnt = 0;
+      var delLbl = htDel === b.id ? L('Sure?', 'تأكيد؟') : '×';
+      h += '<tr><th class="hn"><div><input type="text" value="' + esc(b.name) + '" data-ht-r="' + esc(b.id) + '" aria-label="' + esc(L('Habit name', 'اسم العادة')) + '">' +
+           '<button type="button" class="x' + (htDel === b.id ? ' sure' : '') + '" data-ht-x="' + esc(b.id) + '" aria-label="' + esc(L('Delete habit', 'حذف العادة')) + '">' + delLbl + '</button></div></th>';
+      for (var d = 1; d <= n; d++){
+        var on = htGot(b.id, d), w = new Date(htY, htM, d).getDay(), fut = d > e;
+        if (on && !fut) cnt++;
+        h += '<td class="' + (fut ? 'off' : (w === 5 || w === 6 ? 'wk' : '')) + '">' +
+             '<button type="button" data-ht-h="' + esc(b.id) + '" data-ht-d="' + d + '" class="' + (on ? 'on' : '') + '"' + (fut ? ' disabled' : '') + ' aria-label="' + esc(L('Day ', 'يوم ') + d) + '">' + (on ? checkSvg : '') + '</button></td>';
+      }
+      h += '<td class="tt num-tab">' + cnt + '/' + e + '</td></tr>';
+    });
+
+    h += '</tbody><tfoot><tr><td class="hn" style="text-align:start;padding:2px 10px">' + esc(L('Daily %', 'نسبة اليوم')) + '</td>';
+    for (var d2 = 1; d2 <= n; d2++){
+      h += '<td class="num-tab">' + (d2 <= e && ht.habits.length ? Math.round(c.daily[d2 - 1] * 100) + '%' : '') + '</td>';
+    }
+    h += '<td class="tt num-tab">' + Math.round(c.pct * 100) + '%</td></tr></tfoot></table>';
+    $('htGrid').innerHTML = h;
   }
 
   function renderReviews(){
@@ -3068,6 +3277,77 @@
         renderAnalytics();
       });
     }
+
+    if ($('htGrid')){
+      $('htGrid').addEventListener('click', function(e){
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        if (btn.dataset.htH){
+          htToggle(btn.dataset.htH, parseInt(btn.dataset.htD, 10));
+        } else if (btn.dataset.htS){
+          htAddHabit(btn.dataset.htS);
+        } else if (btn.dataset.htX){
+          var hid = btn.dataset.htX;
+          if (htDel === hid){
+            var ht = htEnsure();
+            ht.habits = ht.habits.filter(function(b){ return b.id !== hid; });
+            htDel = null;
+            clearTimeout(htDelTimer);
+            saveState();
+          } else {
+            htDel = hid;
+            clearTimeout(htDelTimer);
+            htDelTimer = setTimeout(function(){ if (htDel === hid){ htDel = null; renderHabitTracker(); } }, 3000);
+          }
+          renderHabitTracker();
+        }
+      });
+      $('htGrid').addEventListener('change', function(e){
+        var rid = e.target.dataset.htR;
+        if (!rid) return;
+        var ht = htEnsure();
+        var item = ht.habits.find(function(b){ return b.id === rid; });
+        var val = e.target.value.trim();
+        if (item && val){ item.name = val; saveState(); }
+        renderHabitTracker();
+      });
+    }
+    if ($('htAddBtn') && $('htNewHabit')){
+      $('htAddBtn').addEventListener('click', function(){
+        htAddHabit($('htNewHabit').value);
+        $('htNewHabit').value = '';
+        $('htNewHabit').focus();
+      });
+      $('htNewHabit').addEventListener('keydown', function(e){
+        if (e.key === 'Enter'){ e.preventDefault(); $('htAddBtn').click(); }
+      });
+    }
+    if ($('htName')){
+      $('htName').addEventListener('input', function(e){
+        htEnsure().name = e.target.value;
+        saveState();
+      });
+    }
+    if ($('htNotes')){
+      $('htNotes').addEventListener('input', function(e){
+        htEnsure().notes = e.target.value;
+        saveState();
+      });
+    }
+    function htGo(delta){
+      htM += delta;
+      if (htM < 0){ htM = 11; htY--; }
+      if (htM > 11){ htM = 0; htY++; }
+      renderHabitTracker();
+    }
+    if ($('htPrev')) $('htPrev').addEventListener('click', function(){ htGo(-1); });
+    if ($('htNext')) $('htNext').addEventListener('click', function(){ htGo(1); });
+    if ($('htToday')) $('htToday').addEventListener('click', function(){
+      htNow = new Date();
+      htY = htNow.getFullYear();
+      htM = htNow.getMonth();
+      renderHabitTracker();
+    });
     $('goalHorizonTabs').addEventListener('click', function(e){
       var b = e.target.closest('button[data-gh]'); if (!b) return;
       goalHorizonFilter = b.dataset.gh;
