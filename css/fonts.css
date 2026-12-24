@@ -1,17 +1,10 @@
 /* =====================================================================
    KHATAT — fonts.css
-   Central @font-face declarations for all local fonts in ../fonts/
+   Streamlined @font-face declarations for critical weights only.
+   Cuts redundant OTF/TTF and unused Stencil weights to speed up loading.
    ===================================================================== */
 
-/* ---------- Thmanyah Serif Display (Arabic + Latin Editorial) ---------- */
-@font-face {
-  font-family: "Thmanyah Serif Display";
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/thmanyahserifdisplay-Light.woff2") format("woff2");
-}
-
+/* ---------- Thmanyah Serif Display (Arabic + Editorial) ---------- */
 @font-face {
   font-family: "Thmanyah Serif Display";
   font-weight: 400;
@@ -36,31 +29,13 @@
   src: url("../fonts/thmanyahserifdisplay-Bold.woff2") format("woff2");
 }
 
-@font-face {
-  font-family: "Thmanyah Serif Display";
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/thmanyahserifdisplay-Black.woff2") format("woff2");
-}
-
-/* ---------- Butler (Latin High-Contrast Editorial Serif) ---------- */
-@font-face {
-  font-family: "Butler";
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Butler-Free-Lgt.otf") format("opentype"),
-       url("../fonts/Butler-Free-Lgt.ttf") format("truetype");
-}
-
+/* ---------- Butler (Latin High-Contrast Editorial Display) ---------- */
 @font-face {
   font-family: "Butler";
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("../fonts/Butler-Free-Rmn.otf") format("opentype"),
-       url("../fonts/Butler-Free-Rmn.ttf") format("truetype");
+  src: url("../fonts/Butler-Free-Rmn.otf") format("opentype");
 }
 
 @font-face {
@@ -68,17 +43,7 @@
   font-weight: 500;
   font-style: normal;
   font-display: swap;
-  src: url("../fonts/Butler-Free-Med.otf") format("opentype"),
-       url("../fonts/Butler-Free-Med.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: "Butler";
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Butler-Free-SBd.otf") format("opentype"),
-       url("../fonts/Butler-Free-SBd.ttf") format("truetype");
+  src: url("../fonts/Butler-Free-Med.otf") format("opentype");
 }
 
 @font-face {
@@ -86,108 +51,14 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url("../fonts/Butler-Free-Bd.otf") format("opentype"),
-       url("../fonts/Butler-Free-Bd.ttf") format("truetype");
+  src: url("../fonts/Butler-Free-Bd.otf") format("opentype");
 }
 
-@font-face {
-  font-family: "Butler";
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Butler-Free-XBd.otf") format("opentype"),
-       url("../fonts/Butler-Free-XBd.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: "Butler";
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Butler-Free-Blk.otf") format("opentype"),
-       url("../fonts/Butler-Free-Blk.ttf") format("truetype");
-}
-
-/* ---------- Butler Stencil (Display Accent & Numerals) ---------- */
-@font-face {
-  font-family: "Butler Stencil";
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Butler-Free-Lgt-St.otf") format("opentype"),
-       url("../fonts/Butler-Free-Lgt-St.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: "Butler Stencil";
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Butler-Free-Rmn-St.otf") format("opentype"),
-       url("../fonts/Butler-Free-Rmn-St.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: "Butler Stencil";
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Butler-Free-Med-St.otf") format("opentype"),
-       url("../fonts/Butler-Free-Med-St.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: "Butler Stencil";
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Butler-Free-SBd-St.otf") format("opentype"),
-       url("../fonts/Butler-Free-SBd-St.ttf") format("truetype");
-}
-
+/* ---------- Butler Stencil (Optional Numeral Accent) ---------- */
 @font-face {
   font-family: "Butler Stencil";
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url("../fonts/Butler-Free-Bd-St.otf") format("opentype"),
-       url("../fonts/Butler-Free-Bd-St.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: "Butler Stencil";
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Butler-Free-XBd-St.otf") format("opentype"),
-       url("../fonts/Butler-Free-XBd-St.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: "Butler Stencil";
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Butler-Free-Blk-St.otf") format("opentype"),
-       url("../fonts/Butler-Free-Blk-St.ttf") format("truetype");
-}
-
-/* ---------- Madiosa (Expressive Accent / Signature Script) ---------- */
-@font-face {
-  font-family: "Madiosa";
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/Madiosa.otf") format("opentype"),
-       url("../fonts/Madiosa.ttf") format("truetype");
-}
-
-/* إخفاء السكرول بار في كل الموقع مع بقاء السكرول شغال */
-* {
-  scrollbar-width: none;      /* Firefox */
-  -ms-overflow-style: none;   /* Edge القديم و IE */
-}
-
-*::-webkit-scrollbar {
-  display: none;              /* Chrome و Safari و Edge و Opera */
+  src: url("../fonts/Butler-Free-Bd-St.otf") format("opentype");
 }
