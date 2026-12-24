@@ -1,4 +1,4 @@
-@import url("./fonts.css");
+@import url("./design-system.css");
 /* =====================================================================
    KHATAT — dashboard.css · Obsidian Atelier (Light · Dark · Auto)
    Rebuilt for speed and polish. Every class, id, data-attribute and
@@ -340,8 +340,8 @@ p { text-wrap: pretty; }
   height: var(--topbar-h);
   padding: 0 var(--pad) 0 0;
   background: var(--surface-glass);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
+  /* glassmorphism removed */
+  /* glassmorphism removed */
   border-bottom: 1px solid var(--bd);
   transition: box-shadow var(--dur-2) var(--ease), border-color var(--dur-3);
 }
@@ -760,7 +760,10 @@ html[dir=rtl].side-collapsed .n.collapse-btn .n-ic .ico, html[dir=rtl].side-coll
 }
 
 /* Keep collapsed sidebar scrollable and collapse/expand button pinned on tablets & short viewports */
-@media (min-width: 901px) and ((hover: none), (pointer: coarse), (max-width: 1200px), (max-height: 840px)) {
+@media (min-width: 901px) and (hover: none),
+       (min-width: 901px) and (pointer: coarse),
+       (min-width: 901px) and (max-width: 1200px),
+       (min-width: 901px) and (max-height: 840px) {
   html.side-collapsed .db-side {
     overflow-x: hidden;
     overflow-y: auto;
@@ -2606,4 +2609,43 @@ html[data-motion="reduce"] .ht-chip {
     padding: 8px 14px;
     font-size: .92rem;
   }
+}
+
+/* =====================================================================
+   EDITORIAL REFACTOR LAYER — Unified Cobalt/Paper System & Flat Surfaces
+   Preserves all 59 shop themes when [data-shop-theme] is active.
+   ===================================================================== */
+:root:not([data-shop-theme]),
+:root:not([data-shop-theme])[data-theme="light"] {
+  --indigo: var(--ds-accent);
+  --indigo-d: var(--ds-accent-hover);
+  --indigo-soft: var(--ds-accent-soft);
+  --ink: var(--ds-ink);
+  --ink2: var(--ds-ink-2);
+  --ink3: var(--ds-muted);
+  --periwinkle-grad: var(--ds-accent);
+  --mesh-grad: none;
+  --mint: var(--ds-pine);
+  --coral: var(--ds-vermilion);
+}
+:root:not([data-shop-theme])[data-theme="dark"] {
+  --indigo: var(--ds-accent);
+  --indigo-d: var(--ds-accent-hover);
+  --indigo-soft: var(--ds-accent-soft);
+  --ink: var(--ds-ink);
+  --ink2: var(--ds-ink-2);
+  --ink3: var(--ds-muted);
+  --periwinkle-grad: var(--ds-accent);
+  --mesh-grad: none;
+}
+/* Opaque architectural dock & header (zero glassmorphism) */
+.topbar, .side-dock, .sidebar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.kpi-card, .card, .panel, .bento-card {
+  box-shadow: var(--ds-shadow-xs);
+}
+.ambient-glow, .bg-orb, .bg-mesh {
+  display: none !important;
 }
