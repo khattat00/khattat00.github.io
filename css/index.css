@@ -1447,10 +1447,13 @@ html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: v
 }
 
 /* =====================================================================
-   EDITORIAL REFACTOR LAYER — Bespoke Human-Crafted System
-   Eliminates glassmorphism, ambient orbs, excessive gradients, and
-   noisy continuous animations. Establishes an asymmetric Swiss-grid
-   hero, crisp hairline surfaces, unified typography, and tactile states.
+   EDITORIAL REFACTOR LAYER — Bespoke Human-Crafted System (Fixed)
+   Fixes:
+   - Removes .hero-section::before residual radial glow
+   - Fixes .btn-menu mobile icon visibility in Light & Dark modes
+   - Fixes .hero-app-frame / .schedule-item / .app-tab Dark Mode contrast
+   - Fixes .nav-links.open mobile drawer background & ink colors
+   - Ensures zero glassmorphism, crisp hairline borders, & balanced hero
    ===================================================================== */
 
 :root {
@@ -1506,7 +1509,7 @@ html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: v
   --shadow-hero-card: var(--ds-shadow-md);
 }
 
-/* Remove decorative AI clichés: blurred orbs, particles, flutes, rainbow bar */
+/* Remove decorative AI clichés & residual pseudo-element glow */
 .ambient-depth,
 .amb-orb,
 .hero-flutes,
@@ -1514,8 +1517,11 @@ html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: v
 .morph-halo,
 .hero-particles,
 .hero-arc-svg,
-.story-rail {
+.story-rail,
+.hero-section::before,
+.hero-section::after {
   display: none !important;
+  content: none !important;
 }
 
 .scroll-progress {
@@ -1523,13 +1529,17 @@ html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: v
   background: var(--ds-accent) !important;
 }
 
-/* Quiet, opaque architectural topbar */
-.topbar {
+/* Quiet, opaque architectural topbar (Light & Dark + Scrolled) */
+.topbar,
+.topbar.scrolled {
   background: var(--ds-surface) !important;
   border-bottom: 1px solid var(--ds-border) !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+.topbar.scrolled {
+  box-shadow: var(--ds-shadow-xs) !important;
 }
 .topbar-inner {
   background: transparent !important;
@@ -1545,8 +1555,12 @@ html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: v
   filter: none;
 }
 :root[data-theme="light"] .topbar .brand-img {
-  filter: brightness(0.1);
+  filter: invert(1) brightness(0.18);
 }
+:root[data-theme="dark"] .topbar .brand-img {
+  filter: none;
+}
+
 .nav-links a {
   color: var(--ds-ink-2) !important;
   font-size: var(--fs-sm);
@@ -1559,6 +1573,19 @@ html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: v
   color: var(--ds-ink) !important;
   background: var(--ds-surface-subtle) !important;
 }
+
+/* Fix mobile menu button visibility on light & dark topbar */
+.btn-menu {
+  background: var(--ds-surface-subtle) !important;
+  color: var(--ds-ink) !important;
+  border: 1px solid var(--ds-border-strong) !important;
+  border-radius: var(--r-sm) !important;
+}
+.btn-menu:hover {
+  background: var(--ds-surface-inset) !important;
+  color: var(--ds-ink) !important;
+}
+
 .btn-ghost {
   background: transparent !important;
   color: var(--ds-ink-2) !important;
@@ -1573,6 +1600,7 @@ html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: v
   border-color: var(--ds-border-strong) !important;
   color: var(--ds-ink) !important;
 }
+
 .btn-primary {
   background: var(--ds-ink) !important;
   color: var(--ds-bg) !important;
@@ -1595,7 +1623,20 @@ html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: v
   transform: scale(0.985) !important;
 }
 
-/* Distinctive Asymmetric Editorial Hero on Subtle Drafting Grid */
+/* Mobile dropdown nav panel */
+@media (max-width: 900px) {
+  .nav-links {
+    background: var(--ds-surface) !important;
+    border: 1px solid var(--ds-border-strong) !important;
+    box-shadow: var(--ds-shadow-md) !important;
+  }
+  .nav-links a {
+    color: var(--ds-ink) !important;
+    width: 100%;
+  }
+}
+
+/* Asymmetric Editorial Hero on Subtle Drafting Grid */
 .hero-section {
   background-color: var(--ds-bg) !important;
   background-image:
@@ -1643,6 +1684,7 @@ html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: v
   height: 6px !important;
 }
 
+.hero-copy h1,
 .hero-title {
   font-family: var(--font-display) !important;
   font-size: var(--fs-display) !important;
@@ -1652,9 +1694,10 @@ html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: v
   margin-bottom: var(--space-5) !important;
   font-weight: 700 !important;
 }
+html[lang="ar"] .hero-copy h1,
 html[lang="ar"] .hero-title {
   font-family: var(--font-display-ar) !important;
-  line-height: 1.22 !important;
+  line-height: 1.25 !important;
   letter-spacing: 0 !important;
 }
 html:not(.intro-done) .hero-title .word-inner {
@@ -1732,7 +1775,7 @@ html:not(.intro-done) .hero-title .word-inner {
   color: var(--ds-pine) !important;
 }
 
-/* Grounded Hero Workspace Preview (replaces floating 3-card triptych) */
+/* Grounded Hero Workspace Preview — Fixed Dark & Light Mode Contrast */
 .hero-triptych {
   display: block !important;
   margin-top: 0 !important;
@@ -1743,6 +1786,7 @@ html:not(.intro-done) .hero-title .word-inner {
 }
 .hero-app-frame {
   background: var(--ds-surface) !important;
+  color: var(--ds-ink) !important;
   border: 1px solid var(--ds-border-strong) !important;
   border-radius: var(--r-lg) !important;
   box-shadow: var(--ds-shadow-md) !important;
@@ -1756,6 +1800,12 @@ html:not(.intro-done) .hero-title .word-inner {
   background: var(--ds-surface-subtle) !important;
   border-bottom: 1px solid var(--ds-border) !important;
 }
+.app-tab {
+  color: var(--ds-muted) !important;
+}
+.app-tab:hover {
+  color: var(--ds-ink) !important;
+}
 .app-tab.active {
   background: var(--ds-surface) !important;
   color: var(--ds-ink) !important;
@@ -1767,10 +1817,17 @@ html:not(.intro-done) .hero-title .word-inner {
   color: var(--ds-accent-ink) !important;
   border: 1px solid var(--ds-border-accent) !important;
 }
+.panel-kicker {
+  color: var(--ds-ink) !important;
+}
+.panel-top-row strong {
+  color: var(--ds-muted) !important;
+}
 .schedule-item {
   border: 1px solid var(--ds-border) !important;
   border-radius: var(--r-sm) !important;
   background: var(--ds-surface) !important;
+  color: var(--ds-ink) !important;
   transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 .schedule-item:hover {
@@ -1778,8 +1835,15 @@ html:not(.intro-done) .hero-title .word-inner {
   background: var(--ds-surface-subtle) !important;
   transform: translateY(-1px);
 }
+.sch-info strong {
+  color: var(--ds-ink) !important;
+}
+.sch-info small,
+.sch-time {
+  color: var(--ds-muted) !important;
+}
 .schedule-item.done {
-  border-color: rgba(26, 110, 92, 0.28) !important;
+  border-color: rgba(26, 110, 92, 0.32) !important;
   background: var(--ds-pine-soft) !important;
 }
 .sch-tag.done {
@@ -1839,7 +1903,7 @@ html:not(.intro-done) .hero-title .word-inner {
   color: var(--ds-bg) !important;
 }
 .story-card:nth-child(2) p {
-  opacity: 0.82;
+  opacity: 0.84;
 }
 
 /* Crisp Footer */
