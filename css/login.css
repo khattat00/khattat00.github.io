@@ -4,7 +4,7 @@
    glow, morphing halo, particles, and animations as index.css.
    ===================================================================== */
 
-@import url("./fonts.css");
+@import url("./design-system.css");
 
 /* ---------------------------------------------------------------------
    1. TOKENS (Royal Cobalt & Crisp Porcelain — Zero Purple)
@@ -1033,3 +1033,37 @@ html[dir="rtl"] .pw input[dir="ltr"] { padding-left: 48px; padding-right: 15px; 
   -ms-overflow-style: none;
 }
 *::-webkit-scrollbar { display: none; }
+
+/* =====================================================================
+   EDITORIAL REFACTOR LAYER — Unified Palette & Flat Architectural Auth
+   ===================================================================== */
+:root {
+  --bg-hero: var(--ds-bg);
+  --surface: var(--ds-surface);
+  --surface-2: var(--ds-surface-subtle);
+  --surface-alt: var(--ds-surface-inset);
+  --ink: var(--ds-ink);
+  --ink-2: var(--ds-ink-2);
+  --soft: var(--ds-muted);
+  --mute: var(--ds-muted);
+  --cobalt: var(--ds-accent);
+  --cobalt-bright: var(--ds-accent-hover);
+  --cobalt-soft: var(--ds-accent-soft);
+  --cobalt-text: var(--ds-accent-ink);
+  --border: var(--ds-border);
+  --border-2: var(--ds-border-strong);
+  --field: var(--ds-surface-subtle);
+  --field-h: var(--ds-surface-inset);
+  --shadow-card: var(--ds-shadow-md);
+  --shadow-lift: var(--ds-shadow-sm);
+}
+body {
+  background-color: var(--ds-bg) !important;
+  background-image:
+    linear-gradient(to right, var(--ds-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ds-grid-line) 1px, transparent 1px) !important;
+  background-size: 48px 48px !important;
+}
+.hero-flutes, .hero-radial, .morph-halo, .hero-particles, .ambient-depth {
+  display: none !important;
+}
