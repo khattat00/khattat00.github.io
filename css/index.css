@@ -6,7 +6,7 @@
    + Slim Tablet/Mobile Buttons
    ===================================================================== */
 
-@import url("./fonts.css");
+@import url("./design-system.css");
 
 /* ---------------------------------------------------------------------
    1. TOKENS
@@ -253,8 +253,8 @@ html[data-fast-mode="true"] .amb-orb { transform: none !important; }
   padding: 13px 8px;
   border-radius: var(--r-pill);
   background: rgba(8, 16, 48, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  /* glassmorphism removed */
+  /* glassmorphism removed */
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 0 16px 36px -12px rgba(4, 10, 42, 0.55);
   transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
@@ -331,8 +331,8 @@ html[dir="rtl"] .rail-tip { transform: translateY(-50%) translateX(-6px); }
 
 .topbar.scrolled {
   background: rgba(5, 10, 36, 0.88);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  /* glassmorphism removed */
+  /* glassmorphism removed */
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.6);
 }
@@ -1444,4 +1444,430 @@ html[data-motion="reduce"] .bar i, html[data-fast-mode="true"] .bar i { width: v
 @media (max-width: 640px) {
   .story-deck { grid-template-columns: 1fr; }
   .story-deck .story-card:last-child { grid-column: auto; }
+}
+
+/* =====================================================================
+   EDITORIAL REFACTOR LAYER — Bespoke Human-Crafted System
+   Eliminates glassmorphism, ambient orbs, excessive gradients, and
+   noisy continuous animations. Establishes an asymmetric Swiss-grid
+   hero, crisp hairline surfaces, unified typography, and tactile states.
+   ===================================================================== */
+
+:root {
+  --font: var(--font-display);
+  --font-ar: var(--font-display-ar);
+  --bg: var(--ds-bg);
+  --surface: var(--ds-surface);
+  --surface-2: var(--ds-surface-subtle);
+  --surface-alt: var(--ds-surface-inset);
+  --ink: var(--ds-ink);
+  --ink-2: var(--ds-ink-2);
+  --muted: var(--ds-muted);
+  --soft: var(--ds-faint);
+  --border: var(--ds-border);
+  --border-2: var(--ds-border-strong);
+  --border-strong: var(--ds-border-accent);
+  --cobalt: var(--ds-accent);
+  --cobalt-bright: var(--ds-accent-hover);
+  --cobalt-deep: #142B96;
+  --cobalt-soft: var(--ds-accent-soft);
+  --cobalt-text: var(--ds-accent-ink);
+  --teal: var(--ds-pine);
+  --teal-soft: var(--ds-pine-soft);
+  --amber: var(--ds-vermilion);
+  --amber-soft: var(--ds-vermilion-soft);
+  --shadow-card: var(--ds-shadow-sm);
+  --shadow-lift: var(--ds-shadow-md);
+  --shadow-hero-card: var(--ds-shadow-md);
+}
+
+:root[data-theme="dark"] {
+  --bg: var(--ds-bg);
+  --surface: var(--ds-surface);
+  --surface-2: var(--ds-surface-subtle);
+  --surface-alt: var(--ds-surface-inset);
+  --ink: var(--ds-ink);
+  --ink-2: var(--ds-ink-2);
+  --muted: var(--ds-muted);
+  --soft: var(--ds-faint);
+  --border: var(--ds-border);
+  --border-2: var(--ds-border-strong);
+  --border-strong: var(--ds-border-accent);
+  --cobalt: var(--ds-accent);
+  --cobalt-bright: var(--ds-accent-hover);
+  --cobalt-soft: var(--ds-accent-soft);
+  --cobalt-text: var(--ds-accent-ink);
+  --teal: var(--ds-pine);
+  --teal-soft: var(--ds-pine-soft);
+  --amber: var(--ds-vermilion);
+  --amber-soft: var(--ds-vermilion-soft);
+  --shadow-card: var(--ds-shadow-sm);
+  --shadow-lift: var(--ds-shadow-md);
+  --shadow-hero-card: var(--ds-shadow-md);
+}
+
+/* Remove decorative AI clichés: blurred orbs, particles, flutes, rainbow bar */
+.ambient-depth,
+.amb-orb,
+.hero-flutes,
+.hero-radial,
+.morph-halo,
+.hero-particles,
+.hero-arc-svg,
+.story-rail {
+  display: none !important;
+}
+
+.scroll-progress {
+  height: 2px;
+  background: var(--ds-accent) !important;
+}
+
+/* Quiet, opaque architectural topbar */
+.topbar {
+  background: var(--ds-surface) !important;
+  border-bottom: 1px solid var(--ds-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.topbar-inner {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding-block: 10px !important;
+}
+.topbar .brand-img {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 0;
+  filter: none;
+}
+:root[data-theme="light"] .topbar .brand-img {
+  filter: brightness(0.1);
+}
+.nav-links a {
+  color: var(--ds-ink-2) !important;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.nav-links a:hover {
+  color: var(--ds-ink) !important;
+  background: var(--ds-surface-subtle) !important;
+}
+.btn-ghost {
+  background: transparent !important;
+  color: var(--ds-ink-2) !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: var(--r-sm) !important;
+  font-size: var(--fs-xs) !important;
+  font-weight: 500 !important;
+  padding: 6px 11px !important;
+}
+.btn-ghost:hover {
+  background: var(--ds-surface-subtle) !important;
+  border-color: var(--ds-border-strong) !important;
+  color: var(--ds-ink) !important;
+}
+.btn-primary {
+  background: var(--ds-ink) !important;
+  color: var(--ds-bg) !important;
+  border: 1px solid var(--ds-ink) !important;
+  border-radius: var(--r-sm) !important;
+  font-weight: 600 !important;
+  font-size: var(--fs-sm) !important;
+  padding: 8px 16px !important;
+  box-shadow: none !important;
+}
+.btn-primary:hover {
+  background: var(--ds-accent) !important;
+  border-color: var(--ds-accent) !important;
+  color: var(--ds-on-accent) !important;
+  transform: translateY(-1px);
+}
+.btn-primary:active,
+.btn-cta-pill:active,
+.btn-hero-ghost:active {
+  transform: scale(0.985) !important;
+}
+
+/* Distinctive Asymmetric Editorial Hero on Subtle Drafting Grid */
+.hero-section {
+  background-color: var(--ds-bg) !important;
+  background-image:
+    linear-gradient(to right, var(--ds-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ds-grid-line) 1px, transparent 1px) !important;
+  background-size: 48px 48px !important;
+  color: var(--ds-ink) !important;
+  padding: clamp(92px, 11vh, 128px) 0 clamp(56px, 8vh, 88px) !important;
+  border-bottom: 1px solid var(--ds-border);
+  min-height: auto !important;
+}
+
+.hero-centered {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+  gap: clamp(32px, 5vw, 64px) !important;
+  align-items: center !important;
+  text-align: start !important;
+}
+
+.hero-copy {
+  max-width: 560px !important;
+  margin: 0 !important;
+  align-items: flex-start !important;
+  text-align: start !important;
+}
+
+.hero-pill {
+  background: var(--ds-surface) !important;
+  color: var(--ds-accent-ink) !important;
+  border: 1px solid var(--ds-border-accent) !important;
+  border-radius: var(--r-pill) !important;
+  font-size: var(--fs-xs) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  padding: 5px 12px !important;
+  box-shadow: var(--ds-shadow-xs) !important;
+  margin-bottom: var(--space-5) !important;
+}
+.pulse-dot {
+  animation: none !important;
+  background: var(--ds-accent) !important;
+  box-shadow: none !important;
+  width: 6px !important;
+  height: 6px !important;
+}
+
+.hero-title {
+  font-family: var(--font-display) !important;
+  font-size: var(--fs-display) !important;
+  line-height: var(--lh-tight) !important;
+  letter-spacing: -0.03em !important;
+  color: var(--ds-ink) !important;
+  margin-bottom: var(--space-5) !important;
+  font-weight: 700 !important;
+}
+html[lang="ar"] .hero-title {
+  font-family: var(--font-display-ar) !important;
+  line-height: 1.22 !important;
+  letter-spacing: 0 !important;
+}
+html:not(.intro-done) .hero-title .word-inner {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.hero-lead {
+  font-family: var(--font-ui) !important;
+  font-size: var(--fs-lg) !important;
+  line-height: var(--lh-body) !important;
+  color: var(--ds-muted) !important;
+  max-width: 48ch !important;
+  margin: 0 0 var(--space-8) 0 !important;
+}
+
+.hero-cta {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  gap: var(--space-3) !important;
+  margin-bottom: var(--space-6) !important;
+}
+
+.btn-cta-pill {
+  background: var(--ds-accent) !important;
+  color: var(--ds-on-accent) !important;
+  border: 1px solid var(--ds-accent) !important;
+  border-radius: var(--r-sm) !important;
+  padding: 12px 22px !important;
+  font-weight: 600 !important;
+  font-size: var(--fs-base) !important;
+  box-shadow: var(--ds-shadow-xs) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.btn-cta-pill:hover {
+  background: var(--ds-accent-hover) !important;
+  border-color: var(--ds-accent-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--ds-shadow-sm) !important;
+}
+.cta-arrow-circle {
+  background: rgba(255, 255, 255, 0.16) !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: var(--r-xs) !important;
+}
+
+.btn-hero-ghost {
+  background: var(--ds-surface) !important;
+  color: var(--ds-ink) !important;
+  border: 1px solid var(--ds-border-strong) !important;
+  border-radius: var(--r-sm) !important;
+  padding: 12px 20px !important;
+  font-weight: 500 !important;
+  font-size: var(--fs-base) !important;
+}
+.btn-hero-ghost:hover {
+  background: var(--ds-surface-subtle) !important;
+  border-color: var(--ds-ink) !important;
+}
+
+.hero-trust {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  gap: var(--space-5) !important;
+  color: var(--ds-muted) !important;
+  font-size: var(--fs-sm) !important;
+}
+.hero-trust .ui-ico {
+  color: var(--ds-pine) !important;
+}
+
+/* Grounded Hero Workspace Preview (replaces floating 3-card triptych) */
+.hero-triptych {
+  display: block !important;
+  margin-top: 0 !important;
+  perspective: none !important;
+}
+.stage-side {
+  display: none !important;
+}
+.hero-app-frame {
+  background: var(--ds-surface) !important;
+  border: 1px solid var(--ds-border-strong) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--ds-shadow-md) !important;
+  transform: none !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden;
+}
+.app-chrome {
+  background: var(--ds-surface-subtle) !important;
+  border-bottom: 1px solid var(--ds-border) !important;
+}
+.app-tab.active {
+  background: var(--ds-surface) !important;
+  color: var(--ds-ink) !important;
+  border: 1px solid var(--ds-border) !important;
+  box-shadow: var(--ds-shadow-xs) !important;
+}
+.chrome-xp {
+  background: var(--ds-accent-soft) !important;
+  color: var(--ds-accent-ink) !important;
+  border: 1px solid var(--ds-border-accent) !important;
+}
+.schedule-item {
+  border: 1px solid var(--ds-border) !important;
+  border-radius: var(--r-sm) !important;
+  background: var(--ds-surface) !important;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.schedule-item:hover {
+  border-color: var(--ds-border-accent) !important;
+  background: var(--ds-surface-subtle) !important;
+  transform: translateY(-1px);
+}
+.schedule-item.done {
+  border-color: rgba(26, 110, 92, 0.28) !important;
+  background: var(--ds-pine-soft) !important;
+}
+.sch-tag.done {
+  background: var(--ds-pine) !important;
+  color: #FFFFFF !important;
+}
+
+/* Tone down continuous decorative motion */
+.float-levitate,
+.anim-pulse-soft,
+.anim-rise {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Crisp Editorial Section Rhythm & Flat Architectural Cards */
+.metrics-band {
+  background: var(--ds-surface) !important;
+  border-bottom: 1px solid var(--ds-border) !important;
+  padding-block: var(--space-10) !important;
+}
+.section-block {
+  padding-block: clamp(56px, 8vw, 96px) !important;
+}
+.feature-card,
+.story-card,
+.step-card,
+.faq-item,
+.ws-card,
+.testimonial-card {
+  background: var(--ds-surface) !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--ds-shadow-xs) !important;
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.feature-card:hover,
+.story-card:hover,
+.step-card:hover {
+  border-color: var(--ds-border-strong) !important;
+  box-shadow: var(--ds-shadow-sm) !important;
+  transform: translateY(-2px);
+}
+
+/* Middle story card: solid architectural ink instead of neon gradient */
+.story-card.featured,
+.story-card:nth-child(2) {
+  background: var(--ds-ink) !important;
+  color: var(--ds-bg) !important;
+  border-color: var(--ds-ink) !important;
+}
+.story-card.featured h3,
+.story-card.featured p,
+.story-card:nth-child(2) h3,
+.story-card:nth-child(2) p {
+  color: var(--ds-bg) !important;
+}
+.story-card:nth-child(2) p {
+  opacity: 0.82;
+}
+
+/* Crisp Footer */
+.footer-bar {
+  background: var(--ds-surface) !important;
+  border-top: 1px solid var(--ds-border) !important;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .hero-centered {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-10) !important;
+  }
+  .hero-copy {
+    max-width: 100% !important;
+  }
+}
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 84px 0 48px !important;
+  }
+  .hero-cta .btn-cta-pill,
+  .hero-cta .btn-hero-ghost {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-trust {
+    gap: var(--space-3) !important;
+  }
 }
