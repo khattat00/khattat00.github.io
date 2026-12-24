@@ -1,3 +1,4 @@
+@import url("./design-system.css");
 /* =====================================================================
    KHATAT — notes.css · Pro Journal & iPad/Samsung-Grade Drawing Studio
    Glassmorphic floating pen dock, 13 illustrated pen nibs, interactive
@@ -180,7 +181,7 @@
   gap: 10px;
   padding: 10px 14px;
   background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(14px);
+  /* glassmorphism removed */
   border-bottom: 1px solid var(--bd);
   z-index: 6;
 }
@@ -371,8 +372,8 @@
   padding: 10px 14px 8px;
   border-radius: 24px;
   background: color-mix(in srgb, var(--surface) 86%, transparent);
-  backdrop-filter: blur(22px) saturate(1.4);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  /* glassmorphism removed */
+  /* glassmorphism removed */
   border: 1px solid color-mix(in srgb, var(--bd-strong) 80%, rgba(255, 255, 255, .4));
   box-shadow: 0 18px 40px -12px rgba(18, 22, 48, .22), inset 0 1px 0 rgba(255, 255, 255, .55);
 }
@@ -470,7 +471,7 @@
   padding: 14px;
   border-radius: 20px;
   background: color-mix(in srgb, var(--surface) 94%, transparent);
-  backdrop-filter: blur(22px);
+  /* glassmorphism removed */
   border: 1px solid var(--bd-strong);
   box-shadow: 0 20px 44px -10px rgba(15, 23, 42, .28);
   display: flex;
@@ -826,3 +827,5 @@
   .quick-colors { max-width: 170px; overflow-x: auto; }
   .dock-popover { position: fixed; bottom: 96px; inset-inline: 14px; margin-inline: auto; }
 }
+
+/* Glassmorphism removed; unified font & scrollbar rules via design-system.css */
